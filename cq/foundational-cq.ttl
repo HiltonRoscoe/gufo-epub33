@@ -1,0 +1,52 @@
+@prefix epub: <https://hiltonroscoe.com/ns/gufo/epub33#> .
+@prefix cq:   <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/epub33#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-EPUB 3.3 competency questions"@en ;
+    rdfs:comment "The gate executes this file. A negative is an inconsistency probe or an asserted disjointness. An expected count of 0 is not used."@en .
+
+epub:cq-imports-gufo a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/epub33#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+epub:cq-imports-markup a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/epub33#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+epub:cq-publication-disjoint-language a cq:Question ;
+    cq:id "publication-disjoint-language" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left epub:EpubPublication ;
+    cq:right epub:EpubLanguage .
+
+epub:cq-reading-system-disjoint-playback a cq:Question ;
+    cq:id "reading-system-disjoint-playback" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left epub:ReadingSystem ;
+    cq:right epub:Playback .
+
+epub:cq-publication-is-not-the-language a cq:Question ;
+    cq:id "publication-is-not-the-language" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix epub: <https://hiltonroscoe.com/ns/gufo/epub33#> .
+        epub:probeBoth a epub:EpubPublication, epub:EpubLanguage .
+        """ .

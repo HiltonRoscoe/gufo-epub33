@@ -1,0 +1,8 @@
+{
+  "title": "EPUB 3.3",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "sections": "sections.ttl",
+    "alignment": "alignment.ttl"
+  }
+}

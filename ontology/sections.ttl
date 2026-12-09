@@ -1,0 +1,908 @@
+@prefix epub: <https://hiltonroscoe.com/ns/gufo/epub33#> .
+@prefix cov:  <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/epub33#sections> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/epub33#> ;
+    dc:title "gUFO-EPUB 3.3 requirement headings"@en ;
+    rdfs:comment "One constraint for each requirement heading that is not already a spine class. Definitions name the heading. They do not copy the recommendation sentence."@en .
+
+epub:Req_epub33_x2_epub_publication_conformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "2. EPUB publication conformance"@en ;
+    skos:definition "A constraint of EPUB under the heading 2. EPUB publication conformance."@en ;
+    cov:clauseNumber "x2-epub-publication-conformance" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x2_1_conformance_checking a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "2.1 Conformance checking"@en ;
+    skos:definition "A constraint of EPUB under the heading 2.1 Conformance checking."@en ;
+    cov:clauseNumber "x2-1-conformance-checking" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x3_5_1_manifest_fallbacks a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "3.5.1 Manifest fallbacks"@en ;
+    skos:definition "A constraint of EPUB under the heading 3.5.1 Manifest fallbacks."@en ;
+    cov:clauseNumber "x3-5-1-manifest-fallbacks" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x3_5_2_1_html_audio_and_video_fallbacks a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "3.5.2.1 HTML audio and video fallbacks"@en ;
+    skos:definition "A constraint of EPUB under the heading 3.5.2.1 HTML audio and video fallbacks."@en ;
+    cov:clauseNumber "x3-5-2-1-html-audio-and-video-fallbacks" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x3_5_2_2_html_img_fallbacks a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "3.5.2.2 HTML img fallbacks"@en ;
+    skos:definition "A constraint of EPUB under the heading 3.5.2.2 HTML img fallbacks."@en ;
+    cov:clauseNumber "x3-5-2-2-html-img-fallbacks" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x3_6_resource_locations a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "3.6 Resource locations"@en ;
+    skos:definition "A constraint of EPUB under the heading 3.6 Resource locations."@en ;
+    cov:clauseNumber "x3-6-resource-locations" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x3_7_data_urls a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "3.7 Data URLs"@en ;
+    skos:definition "A constraint of EPUB under the heading 3.7 Data URLs."@en ;
+    cov:clauseNumber "x3-7-data-urls" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x3_8_file_urls a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "3.8 File URLs"@en ;
+    skos:definition "A constraint of EPUB under the heading 3.8 File URLs."@en ;
+    cov:clauseNumber "x3-8-file-urls" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_2_file_and_directory_structure a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.2 File and directory structure"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.2 File and directory structure."@en ;
+    cov:clauseNumber "x4-2-2-file-and-directory-structure" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_3_file_paths_and_file_names a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.3 File paths and file names"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.3 File paths and file names."@en ;
+    cov:clauseNumber "x4-2-3-file-paths-and-file-names" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_5_urls_in_the_ocf_abstract_container a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.5 URLs in the OCF abstract container"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.5 URLs in the OCF abstract container."@en ;
+    cov:clauseNumber "x4-2-5-urls-in-the-ocf-abstract-container" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_6_1_inclusion_in_ocf_abstract_container a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.6.1 Inclusion in OCF abstract container"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.6.1 Inclusion in OCF abstract container."@en ;
+    cov:clauseNumber "x4-2-6-1-inclusion-in-ocf-abstract-container" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_6_2_parsing_urls_in_the_meta_inf_directory a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.6.2 Parsing URLs in the META-INF directory"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.6.2 Parsing URLs in the META-INF directory."@en ;
+    cov:clauseNumber "x4-2-6-2-parsing-urls-in-the-meta-inf-directory" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_6_3_1_container_file_container_xml a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.6.3.1 Container file ( container.xml )"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.6.3.1 Container file ( container.xml )."@en ;
+    cov:clauseNumber "x4-2-6-3-1-container-file-container-xml" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_6_3_1_1_the_container_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.6.3.1.1 The container element"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.6.3.1.1 The container element."@en ;
+    cov:clauseNumber "x4-2-6-3-1-1-the-container-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_6_3_1_2_the_rootfiles_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.6.3.1.2 The rootfiles element"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.6.3.1.2 The rootfiles element."@en ;
+    cov:clauseNumber "x4-2-6-3-1-2-the-rootfiles-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_6_3_1_3_the_rootfile_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.6.3.1.3 The rootfile element"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.6.3.1.3 The rootfile element."@en ;
+    cov:clauseNumber "x4-2-6-3-1-3-the-rootfile-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_6_3_1_5_the_link_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.6.3.1.5 The link element"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.6.3.1.5 The link element."@en ;
+    cov:clauseNumber "x4-2-6-3-1-5-the-link-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_6_3_2_encryption_file_encryption_xml a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.6.3.2 Encryption file ( encryption.xml )"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.6.3.2 Encryption file ( encryption.xml )."@en ;
+    cov:clauseNumber "x4-2-6-3-2-encryption-file-encryption-xml" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_6_3_2_1_the_encryption_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.6.3.2.1 The encryption element"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.6.3.2.1 The encryption element."@en ;
+    cov:clauseNumber "x4-2-6-3-2-1-the-encryption-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_2_6_3_6_1_the_signatures_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.2.6.3.6.1 The signatures element"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.2.6.3.6.1 The signatures element."@en ;
+    cov:clauseNumber "x4-2-6-3-6-1-the-signatures-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_3_2_zip_file_requirements a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.3.2 ZIP file requirements"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.3.2 ZIP file requirements."@en ;
+    cov:clauseNumber "x4-3-2-zip-file-requirements" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x4_3_3_ocf_zip_container_media_type_identification a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.3.3 OCF ZIP container media type identification"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.3.3 OCF ZIP container media type identification."@en ;
+    cov:clauseNumber "x4-3-3-ocf-zip-container-media-type-identification" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_2_parsing_urls_in_the_package_document a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.2 Parsing URLs in the package document"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.2 Parsing URLs in the package document."@en ;
+    cov:clauseNumber "x5-2-parsing-urls-in-the-package-document" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_3_2_the_href_attribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.3.2 The href attribute"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.3.2 The href attribute."@en ;
+    cov:clauseNumber "x5-3-2-the-href-attribute" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_3_3_the_id_attribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.3.3 The id attribute"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.3.3 The id attribute."@en ;
+    cov:clauseNumber "x5-3-3-the-id-attribute" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_3_6_the_refines_attribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.3.6 The refines attribute"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.3.6 The refines attribute."@en ;
+    cov:clauseNumber "x5-3-6-the-refines-attribute" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_3_7_the_xml_lang_attribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.3.7 The xml:lang attribute"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.3.7 The xml:lang attribute."@en ;
+    cov:clauseNumber "x5-3-7-the-xml-lang-attribute" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_4_the_package_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.4 The package element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.4 The package element."@en ;
+    cov:clauseNumber "x5-4-the-package-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_5_1_the_metadata_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.5.1 The metadata element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.5.1 The metadata element."@en ;
+    cov:clauseNumber "x5-5-1-the-metadata-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_5_2_metadata_values a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.5.2 Metadata values"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.5.2 Metadata values."@en ;
+    cov:clauseNumber "x5-5-2-metadata-values" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_5_3_1_1_the_dc_identifier_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.5.3.1.1 The dc:identifier element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.5.3.1.1 The dc:identifier element."@en ;
+    cov:clauseNumber "x5-5-3-1-1-the-dc-identifier-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_5_3_1_2_the_dc_title_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.5.3.1.2 The dc:title element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.5.3.1.2 The dc:title element."@en ;
+    cov:clauseNumber "x5-5-3-1-2-the-dc-title-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_5_3_1_3_the_dc_language_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.5.3.1.3 The dc:language element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.5.3.1.3 The dc:language element."@en ;
+    cov:clauseNumber "x5-5-3-1-3-the-dc-language-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_5_3_2_4_the_dc_date_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.5.3.2.4 The dc:date element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.5.3.2.4 The dc:date element."@en ;
+    cov:clauseNumber "x5-5-3-2-4-the-dc-date-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_5_3_2_5_the_dc_subject_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.5.3.2.5 The dc:subject element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.5.3.2.5 The dc:subject element."@en ;
+    cov:clauseNumber "x5-5-3-2-5-the-dc-subject-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_5_4_the_meta_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.5.4 The meta element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.5.4 The meta element."@en ;
+    cov:clauseNumber "x5-5-4-the-meta-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_5_5_last_modified_date a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.5.5 Last modified date"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.5.5 Last modified date."@en ;
+    cov:clauseNumber "x5-5-5-last-modified-date" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_5_6_the_link_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.5.6 The link element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.5.6 The link element."@en ;
+    cov:clauseNumber "x5-5-6-the-link-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_6_1_the_manifest_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.6.1 The manifest element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.6.1 The manifest element."@en ;
+    cov:clauseNumber "x5-6-1-the-manifest-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_6_2_the_item_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.6.2 The item element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.6.2 The item element."@en ;
+    cov:clauseNumber "x5-6-2-the-item-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_6_2_1_resource_properties a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.6.2.1 Resource properties"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.6.2.1 Resource properties."@en ;
+    cov:clauseNumber "x5-6-2-1-resource-properties" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_7_1_the_spine_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.7.1 The spine element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.7.1 The spine element."@en ;
+    cov:clauseNumber "x5-7-1-the-spine-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_7_2_the_itemref_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.7.2 The itemref element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.7.2 The itemref element."@en ;
+    cov:clauseNumber "x5-7-2-the-itemref-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x5_8_1_the_collection_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.8.1 The collection element"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.8.1 The collection element."@en ;
+    cov:clauseNumber "x5-8-1-the-collection-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x6_1_3_1_structural_semantics a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "6.1.3.1 Structural semantics"@en ;
+    skos:definition "A constraint of EPUB under the heading 6.1.3.1 Structural semantics."@en ;
+    cov:clauseNumber "x6-1-3-1-structural-semantics" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x6_1_3_2_rdfa a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "6.1.3.2 RDFa"@en ;
+    skos:definition "A constraint of EPUB under the heading 6.1.3.2 RDFa."@en ;
+    cov:clauseNumber "x6-1-3-2-rdfa" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x6_1_4_1_embedded_mathml a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "6.1.4.1 Embedded MathML"@en ;
+    skos:definition "A constraint of EPUB under the heading 6.1.4.1 Embedded MathML."@en ;
+    cov:clauseNumber "x6-1-4-1-embedded-mathml" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x6_2_3_restrictions_on_svg a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "6.2.3 Restrictions on SVG"@en ;
+    skos:definition "A constraint of EPUB under the heading 6.2.3 Restrictions on SVG."@en ;
+    cov:clauseNumber "x6-2-3-restrictions-on-svg" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x6_3_2_2_1_container_constrained_scripts a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "6.3.2.2.1 Container-constrained scripts"@en ;
+    skos:definition "A constraint of EPUB under the heading 6.3.2.2.1 Container-constrained scripts."@en ;
+    cov:clauseNumber "x6-3-2-2-1-container-constrained-scripts" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_confreq_cd_scripted_flbk a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "6.3.2.5 Scripting fallbacks"@en ;
+    skos:definition "A constraint of EPUB under the heading 6.3.2.5 Scripting fallbacks."@en ;
+    cov:clauseNumber "confreq-cd-scripted-flbk" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x7_3_the_nav_element_restrictions a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "7.3 The nav element: restrictions"@en ;
+    skos:definition "A constraint of EPUB under the heading 7.3 The nav element: restrictions."@en ;
+    cov:clauseNumber "x7-3-the-nav-element-restrictions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x7_4_4_the_landmarks_nav_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "7.4.4 The landmarks nav element"@en ;
+    skos:definition "A constraint of EPUB under the heading 7.4.4 The landmarks nav element."@en ;
+    cov:clauseNumber "x7-4-4-the-landmarks-nav-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x7_4_5_other_nav_elements a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "7.4.5 Other nav elements"@en ;
+    skos:definition "A constraint of EPUB under the heading 7.4.5 Other nav elements."@en ;
+    cov:clauseNumber "x7-4-5-other-nav-elements" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x8_2_2_1_layout a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.2.2.1 Layout"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.2.2.1 Layout."@en ;
+    cov:clauseNumber "x8-2-2-1-layout" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x8_2_2_1_1_layout_overrides a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.2.2.1.1 Layout overrides"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.2.2.1.1 Layout overrides."@en ;
+    cov:clauseNumber "x8-2-2-1-1-layout-overrides" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x8_2_2_2_orientation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.2.2.2 Orientation"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.2.2.2 Orientation."@en ;
+    cov:clauseNumber "x8-2-2-2-orientation" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x8_2_2_2_1_orientation_overrides a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.2.2.2.1 Orientation overrides"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.2.2.2.1 Orientation overrides."@en ;
+    cov:clauseNumber "x8-2-2-2-1-orientation-overrides" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x8_2_2_3_synthetic_spreads a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.2.2.3 Synthetic spreads"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.2.2.3 Synthetic spreads."@en ;
+    cov:clauseNumber "x8-2-2-3-synthetic-spreads" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x8_2_2_3_1_synthetic_spread_overrides a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.2.2.3.1 Synthetic spread overrides"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.2.2.3.1 Synthetic spread overrides."@en ;
+    cov:clauseNumber "x8-2-2-3-1-synthetic-spread-overrides" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x8_2_2_4_spread_placement a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.2.2.4 Spread placement"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.2.2.4 Spread placement."@en ;
+    cov:clauseNumber "x8-2-2-4-spread-placement" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x8_2_2_6_content_document_dimensions a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.2.2.6 Content document dimensions"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.2.2.6 Content document dimensions."@en ;
+    cov:clauseNumber "x8-2-2-6-content-document-dimensions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x8_3_1_the_rendition_flow_property a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.3.1 The rendition:flow property"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.3.1 The rendition:flow property."@en ;
+    cov:clauseNumber "x8-3-1-the-rendition-flow-property" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x8_3_1_1_spine_overrides a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.3.1.1 Spine overrides"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.3.1.1 Spine overrides."@en ;
+    cov:clauseNumber "x8-3-1-1-spine-overrides" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x8_3_2_the_rendition_align_x_center_property a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.3.2 The rendition:align-x-center property"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.3.2 The rendition:align-x-center property."@en ;
+    cov:clauseNumber "x8-3-2-the-rendition-align-x-center-property" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x9_2_2_1_the_smil_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.2.2.1 The smil element"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.2.2.1 The smil element."@en ;
+    cov:clauseNumber "x9-2-2-1-the-smil-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x9_2_2_4_the_body_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.2.2.4 The body element"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.2.2.4 The body element."@en ;
+    cov:clauseNumber "x9-2-2-4-the-body-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x9_2_2_5_the_seq_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.2.2.5 The seq element"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.2.2.5 The seq element."@en ;
+    cov:clauseNumber "x9-2-2-5-the-seq-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x9_2_2_6_the_par_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.2.2.6 The par element"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.2.2.6 The par element."@en ;
+    cov:clauseNumber "x9-2-2-6-the-par-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x9_2_2_7_the_text_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.2.2.7 The text element"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.2.2.7 The text element."@en ;
+    cov:clauseNumber "x9-2-2-7-the-text-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x9_2_2_8_the_audio_element a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.2.2.8 The audio element"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.2.2.8 The audio element."@en ;
+    cov:clauseNumber "x9-2-2-8-the-audio-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x9_3_2_1_overlay_structure a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.3.2.1 Overlay structure"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.3.2.1 Overlay structure."@en ;
+    cov:clauseNumber "x9-3-2-1-overlay-structure" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x9_3_4_associating_style_information a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.3.4 Associating style information"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.3.4 Associating style information."@en ;
+    cov:clauseNumber "x9-3-4-associating-style-information" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x9_3_5_1_including_media_overlays a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.3.5.1 Including media overlays"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.3.5.1 Including media overlays."@en ;
+    cov:clauseNumber "x9-3-5-1-including-media-overlays" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_x9_3_5_2_overlays_package_metadata a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.3.5.2 Overlays package metadata"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.3.5.2 Overlays package metadata."@en ;
+    cov:clauseNumber "x9-3-5-2-overlays-package-metadata" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_d_1_3_default_vocabularies a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "D.1.3 Default vocabularies"@en ;
+    skos:definition "A constraint of EPUB under the heading D.1.3 Default vocabularies."@en ;
+    cov:clauseNumber "d-1-3-default-vocabularies" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_d_1_4_the_prefix_attribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "D.1.4 The prefix attribute"@en ;
+    skos:definition "A constraint of EPUB under the heading D.1.4 The prefix attribute."@en ;
+    cov:clauseNumber "d-1-4-the-prefix-attribute" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_d_2_property_field_definitions a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "D.2 Property field definitions"@en ;
+    skos:definition "A constraint of EPUB under the heading D.2 Property field definitions."@en ;
+    cov:clauseNumber "d-2-property-field-definitions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_d_3_meta_properties_vocabulary a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "D.3 Meta properties vocabulary"@en ;
+    skos:definition "A constraint of EPUB under the heading D.3 Meta properties vocabulary."@en ;
+    cov:clauseNumber "d-3-meta-properties-vocabulary" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_d_3_1_alternate_script a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "D.3.1 alternate-script"@en ;
+    skos:definition "A constraint of EPUB under the heading D.3.1 alternate-script."@en ;
+    cov:clauseNumber "d-3-1-alternate-script" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_d_4_1_1_alternate a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "D.4.1.1 alternate"@en ;
+    skos:definition "A constraint of EPUB under the heading D.4.1.1 alternate."@en ;
+    cov:clauseNumber "d-4-1-1-alternate" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_d_4_1_5_record a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "D.4.1.5 record"@en ;
+    skos:definition "A constraint of EPUB under the heading D.4.1.5 record."@en ;
+    cov:clauseNumber "d-4-1-5-record" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_d_4_1_6_voicing a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "D.4.1.6 voicing"@en ;
+    skos:definition "A constraint of EPUB under the heading D.4.1.6 voicing."@en ;
+    cov:clauseNumber "d-4-1-6-voicing" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_d_6_6_svg a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "D.6.6 svg"@en ;
+    skos:definition "A constraint of EPUB under the heading D.6.6 svg."@en ;
+    cov:clauseNumber "d-6-6-svg" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_d_8_2_duration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "D.8.2 duration"@en ;
+    skos:definition "A constraint of EPUB under the heading D.8.2 duration."@en ;
+    cov:clauseNumber "d-8-2-duration" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_epub33_f_2_syntax a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "F.2 Syntax"@en ;
+    skos:definition "A constraint of EPUB under the heading F.2 Syntax."@en ;
+    cov:clauseNumber "f-2-syntax" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x2_1_requirements a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "2.1 Requirements"@en ;
+    skos:definition "A constraint of EPUB under the heading 2.1 Requirements."@en ;
+    cov:clauseNumber "x2-1-requirements" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x3_publication_resource_processing a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "3. Publication resource processing"@en ;
+    skos:definition "A constraint of EPUB under the heading 3. Publication resource processing."@en ;
+    cov:clauseNumber "x3-publication-resource-processing" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x3_4_data_urls a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "3.4 Data URLs"@en ;
+    skos:definition "A constraint of EPUB under the heading 3.4 Data URLs."@en ;
+    cov:clauseNumber "x3-4-data-urls" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x3_5_file_urls a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "3.5 File URLs"@en ;
+    skos:definition "A constraint of EPUB under the heading 3.5 File URLs."@en ;
+    cov:clauseNumber "x3-5-file-urls" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x3_7_internationalization a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "3.7 Internationalization"@en ;
+    skos:definition "A constraint of EPUB under the heading 3.7 Internationalization."@en ;
+    cov:clauseNumber "x3-7-internationalization" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x4_open_container_format_ocf_processing a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4. Open Container Format (OCF) processing"@en ;
+    skos:definition "A constraint of EPUB under the heading 4. Open Container Format (OCF) processing."@en ;
+    cov:clauseNumber "x4-open-container-format-ocf-processing" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x4_1_1_url_of_the_root_directory a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.1.1 URL of the root directory"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.1.1 URL of the root directory."@en ;
+    cov:clauseNumber "x4-1-1-url-of-the-root-directory" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x4_1_3_meta_inf_directory a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "4.1.3 META-INF directory"@en ;
+    skos:definition "A constraint of EPUB under the heading 4.1.3 META-INF directory."@en ;
+    cov:clauseNumber "x4-1-3-meta-inf-directory" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x5_package_document_processing a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5. Package document processing"@en ;
+    skos:definition "A constraint of EPUB under the heading 5. Package document processing."@en ;
+    cov:clauseNumber "x5-package-document-processing" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x5_1_base_direction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.1 Base direction"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.1 Base direction."@en ;
+    cov:clauseNumber "x5-1-base-direction" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x5_3_metadata a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.3 Metadata"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.3 Metadata."@en ;
+    cov:clauseNumber "x5-3-metadata" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x5_4_manifest a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.4 Manifest"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.4 Manifest."@en ;
+    cov:clauseNumber "x5-4-manifest" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x5_5_spine a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.5 Spine"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.5 Spine."@en ;
+    cov:clauseNumber "x5-5-spine" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x5_5_1_spine_overrides a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.5.1 Spine overrides"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.5.1 Spine overrides."@en ;
+    cov:clauseNumber "x5-5-1-spine-overrides" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x5_6_collections a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.6 Collections"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.6 Collections."@en ;
+    cov:clauseNumber "x5-6-collections" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x5_7_legacy_features a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "5.7 Legacy features"@en ;
+    skos:definition "A constraint of EPUB under the heading 5.7 Legacy features."@en ;
+    cov:clauseNumber "x5-7-legacy-features" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x6_1_2_2_mathml a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "6.1.2.2 MathML"@en ;
+    skos:definition "A constraint of EPUB under the heading 6.1.2.2 MathML."@en ;
+    cov:clauseNumber "x6-1-2-2-mathml" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x6_1_2_3_embedded_svg a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "6.1.2.3 Embedded SVG"@en ;
+    skos:definition "A constraint of EPUB under the heading 6.1.2.3 Embedded SVG."@en ;
+    cov:clauseNumber "x6-1-2-3-embedded-svg" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x6_1_2_3_1_embedded_svg_and_css a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "6.1.2.3.1 Embedded SVG and CSS"@en ;
+    skos:definition "A constraint of EPUB under the heading 6.1.2.3.1 Embedded SVG and CSS."@en ;
+    cov:clauseNumber "x6-1-2-3-1-embedded-svg-and-css" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x6_3_cascading_style_sheets_css a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "6.3 Cascading Style Sheets (CSS)"@en ;
+    skos:definition "A constraint of EPUB under the heading 6.3 Cascading Style Sheets (CSS)."@en ;
+    cov:clauseNumber "x6-3-cascading-style-sheets-css" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x7_navigation_document_processing a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "7. Navigation document processing"@en ;
+    skos:definition "A constraint of EPUB under the heading 7. Navigation document processing."@en ;
+    cov:clauseNumber "x7-navigation-document-processing" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x8_1_fixed_layout_documents a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.1 Fixed-layout documents"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.1 Fixed-layout documents."@en ;
+    cov:clauseNumber "x8-1-fixed-layout-documents" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x8_1_1_1_the_rendition_layout_property a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.1.1.1 The rendition:layout property"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.1.1.1 The rendition:layout property."@en ;
+    cov:clauseNumber "x8-1-1-1-the-rendition-layout-property" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x8_1_1_2_the_rendition_orientation_property a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.1.1.2 The rendition:orientation property"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.1.1.2 The rendition:orientation property."@en ;
+    cov:clauseNumber "x8-1-1-2-the-rendition-orientation-property" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x8_1_1_3_the_rendition_spread_property a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.1.1.3 The rendition:spread property"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.1.1.3 The rendition:spread property."@en ;
+    cov:clauseNumber "x8-1-1-3-the-rendition-spread-property" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x8_1_1_4_the_rendition_page_spread_properties a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.1.1.4 The rendition:page-spread-* properties"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.1.1.4 The rendition:page-spread-* properties."@en ;
+    cov:clauseNumber "x8-1-1-4-the-rendition-page-spread-properties" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x8_1_2_initial_containing_block_dimensions a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.1.2 Initial containing block dimensions"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.1.2 Initial containing block dimensions."@en ;
+    cov:clauseNumber "x8-1-2-initial-containing-block-dimensions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x8_2_1_the_rendition_flow_property a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.2.1 The rendition:flow property"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.2.1 The rendition:flow property."@en ;
+    cov:clauseNumber "x8-2-1-the-rendition-flow-property" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x8_2_2_the_rendition_align_x_center_property a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.2.2 The rendition:align-x-center property"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.2.2 The rendition:align-x-center property."@en ;
+    cov:clauseNumber "x8-2-2-the-rendition-align-x-center-property" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x8_3_the_viewport_meta_tag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "8.3 The viewport meta tag"@en ;
+    skos:definition "A constraint of EPUB under the heading 8.3 The viewport meta tag."@en ;
+    cov:clauseNumber "x8-3-the-viewport-meta-tag" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x9_media_overlays_processing a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9. Media overlays processing"@en ;
+    skos:definition "A constraint of EPUB under the heading 9. Media overlays processing."@en ;
+    cov:clauseNumber "x9-media-overlays-processing" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x9_1_loading_the_media_overlay a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.1 Loading the media overlay"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.1 Loading the media overlay."@en ;
+    cov:clauseNumber "x9-1-loading-the-media-overlay" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x9_2_1_timing_and_synchronization a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.2.1 Timing and synchronization"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.2.1 Timing and synchronization."@en ;
+    cov:clauseNumber "x9-2-1-timing-and-synchronization" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x9_2_2_rendering_audio a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.2.2 Rendering audio"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.2.2 Rendering audio."@en ;
+    cov:clauseNumber "x9-2-2-rendering-audio" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x9_3_1_navigation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.3.1 Navigation"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.3.1 Navigation."@en ;
+    cov:clauseNumber "x9-3-1-navigation" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_rs33_x9_4_1_skippability a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.4.1 Skippability"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.4.1 Skippability."@en ;
+    cov:clauseNumber "rs33:x9-4-1-skippability" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_rs33_x9_4_2_escapability a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "9.4.2 Escapability"@en ;
+    skos:definition "A constraint of EPUB under the heading 9.4.2 Escapability."@en ;
+    cov:clauseNumber "rs33:x9-4-2-escapability" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x10_processing_structural_semantics a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "10. Processing structural semantics"@en ;
+    skos:definition "A constraint of EPUB under the heading 10. Processing structural semantics."@en ;
+    cov:clauseNumber "x10-processing-structural-semantics" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_x12_backward_compatibility a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "12. Backward compatibility"@en ;
+    skos:definition "A constraint of EPUB under the heading 12. Backward compatibility."@en ;
+    cov:clauseNumber "x12-backward-compatibility" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_b_2_description a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "B.2 Description"@en ;
+    skos:definition "A constraint of EPUB under the heading B.2 Description."@en ;
+    cov:clauseNumber "b-2-description" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_b_4_1_1_description a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "B.4.1.1 Description"@en ;
+    skos:definition "A constraint of EPUB under the heading B.4.1.1 Description."@en ;
+    cov:clauseNumber "b-4-1-1-description" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:Req_rs33_b_4_1_2_features a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:label "B.4.1.2 Features"@en ;
+    skos:definition "A constraint of EPUB under the heading B.4.1.2 Features."@en ;
+    cov:clauseNumber "b-4-1-2-features" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
