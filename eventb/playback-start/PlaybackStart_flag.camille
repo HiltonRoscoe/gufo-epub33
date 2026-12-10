@@ -1,0 +1,32 @@
+machine PlaybackStart_flag /* Superposition. phase is retained. positioned is new. The gluing invariant is phase = started exactly when positioned is TRUE. */
+
+refines PlaybackStart
+
+sees StartPhase
+
+variables
+  phase /* Retained from PlaybackStart. */
+  positioned /* Playback was placed at the start element. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_positioned positioned∈BOOL
+  @glue phase=started⇔positioned=TRUE /* Gluing invariant. The flag is the concrete view of that placement. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ waiting
+  @init_positioned positioned ≔ FALSE
+  end
+
+  event start /* Same guard as the abstract start. Sets the flag. */
+  refines start
+  where
+  @grd_phase phase=waiting
+  then
+  @act_phase phase ≔ started
+  @act_flag positioned ≔ TRUE
+  end
+
+end

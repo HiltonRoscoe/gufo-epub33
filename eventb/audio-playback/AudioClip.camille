@@ -1,0 +1,13 @@
+context AudioClip /* idle and played are machine state for one overlay clip. They are not gUFO classes. */
+
+sets
+  Phase /* Not yet played, or the clip has been played. Not an OWL class. */
+
+constants
+  idle
+  played
+
+axioms
+  @phases partition(Phase,{idle},{played}) /* The two phases are distinct and exhaust Phase. */
+
+end
