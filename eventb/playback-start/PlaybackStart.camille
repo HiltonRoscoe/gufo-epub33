@@ -1,0 +1,24 @@
+machine PlaybackStart /* Playback begins at the overlay element for the content-document start. The reading system stays distinct from the event. */
+
+sees StartPhase
+
+variables
+  phase /* Whether playback has been positioned at that element. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ waiting
+  end
+
+  event start /* Position playback at the corresponding overlay element. */
+  where
+  @grd_phase phase=waiting
+  then
+  @act_phase phase ≔ started
+  end
+
+end

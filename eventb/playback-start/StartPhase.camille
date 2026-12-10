@@ -1,0 +1,13 @@
+context StartPhase /* waiting and started are machine state for where playback begins. They are not gUFO classes. */
+
+sets
+  Phase /* Not yet positioned, or positioned at the start element. Not an OWL class. */
+
+constants
+  waiting
+  started
+
+axioms
+  @phases partition(Phase,{waiting},{started}) /* The two phases are distinct and exhaust Phase. */
+
+end

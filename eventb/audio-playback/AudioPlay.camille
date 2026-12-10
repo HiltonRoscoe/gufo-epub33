@@ -1,0 +1,24 @@
+machine AudioPlay /* A reading system plays one overlay audio clip. epub:Playback stays the event. This machine does not declare it. */
+
+sees AudioClip
+
+variables
+  phase /* Whether the presented clip has been played. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event play /* The clip runs from its begin offset through its end offset. */
+  where
+  @grd_phase phase=idle
+  then
+  @act_phase phase ≔ played
+  end
+
+end

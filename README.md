@@ -31,6 +31,16 @@ Definitions in the Turtle are original wording. `epub:specQuote` is declared and
 
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
+## Event-B
+
+Read with `skills/eventb-spec-reading/SKILL.md`. A before/after sentence is not a new event class. Camille text under `eventb/` is the source. A Rodin save is not committed. The registry imports `https://hiltonroscoe.com/ns/gufo/eventb-coverage#` and does not import the spine. Ontology text stays [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The closure document for a Reading Systems requirement class is `https://hiltonroscoe.com/ns/gufo/epub33#sections`. That document imports the spine, which imports gUFO, markup, the requirement levels, and `https://hiltonroscoe.com/ns/gufo/xml#`. `markup:alignsWith` and the citation records are not imports.
+
+`eventb/audio-playback/` is the play transition on `epub:Playback`. A reading system presented with an overlay audio element plays that clip, and the phase goes from idle to played. Sequence and parallel completion are that same played phase. The order of co-existing overlay children stays in OWL. `eventb/playback-start/` is the same event class with a different after-state, so it is its own machine: playback starts at the overlay element for the content-document start. `eventb/next-document/` moves the presented content document to the next spine document when an overlay finishes. Those phases are machine state. They do not split `epub:ContentDocument` and they do not identify the reading system with the playback.
+
+Font obfuscation, the obfuscation key, the order of compression and encryption, reading-system deobfuscation, and playback class names have no closure document. Each coverage leaf has no `cov:addressedBy`, and no class carries that clause number, so those sentences stay recorded. The rows are in `eventb/playback-coverage.ttl`.
+
 ## Layout
 
 ```
@@ -46,6 +56,10 @@ ontology/extracted-manifest.txt     re-extraction of references/
 ontology/provisions.tsv             requirement rows from that extraction
 cq/foundational-cq.ttl              competency questions
 docs/clause-map.md                  reference rows, then the leaf table
+eventb/audio-playback/              Camille text: play one overlay clip
+eventb/playback-start/              Camille text: where that playback starts
+eventb/next-document/               Camille text: the next content document
+eventb/playback-coverage.ttl        Event-B coverage rows, outside the reasoner
 ```
 
-Reference rows are in `docs/clause-map.md` and in the comment at the top of `ontology/foundational.ttl`. A before/after sentence is not a new event class. This repository does not yet contain an Event-B machine. A machine, when added, is Camille text, and a Rodin save is not committed.
+Reference rows are in `docs/clause-map.md` and in the comment at the top of `ontology/foundational.ttl`.

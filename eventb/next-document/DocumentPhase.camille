@@ -1,0 +1,13 @@
+context DocumentPhase /* current and advanced are machine state for which content document is presented. They are not gUFO classes. */
+
+sets
+  Phase /* The document in hand, or the next spine document. Not an OWL class. */
+
+constants
+  current
+  advanced
+
+axioms
+  @phases partition(Phase,{current},{advanced}) /* The two phases are distinct and exhaust Phase. */
+
+end

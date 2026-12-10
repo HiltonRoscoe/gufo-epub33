@@ -1,0 +1,32 @@
+machine NextDocument_flag /* Superposition. phase is retained. moved is new. The gluing invariant is phase = advanced exactly when moved is TRUE. */
+
+refines NextDocument
+
+sees DocumentPhase
+
+variables
+  phase /* Retained from NextDocument. */
+  moved /* The next content document is presented. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_moved moved∈BOOL
+  @glue phase=advanced⇔moved=TRUE /* Gluing invariant. The flag is the concrete view of that move. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ current
+  @init_moved moved ≔ FALSE
+  end
+
+  event advance /* Same guard as the abstract advance. Sets the flag. */
+  refines advance
+  where
+  @grd_phase phase=current
+  then
+  @act_phase phase ≔ advanced
+  @act_flag moved ≔ TRUE
+  end
+
+end

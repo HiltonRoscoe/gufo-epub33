@@ -1,0 +1,24 @@
+machine NextDocument /* When an overlay finishes, the presented content document becomes the next spine document. No event class types that step. */
+
+sees DocumentPhase
+
+variables
+  phase /* Whether the presentation has moved to the next content document. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ current
+  end
+
+  event advance /* Move to the next content document after the overlay finishes. */
+  where
+  @grd_phase phase=current
+  then
+  @act_phase phase ≔ advanced
+  end
+
+end

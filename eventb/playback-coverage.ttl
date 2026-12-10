@@ -1,0 +1,208 @@
+@prefix epub: <https://hiltonroscoe.com/ns/gufo/epub33#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+# Behavioral sentences read from EPUB Reading Systems 3.3 (17 October 2024)
+# clauses 9.1, 9.2.1, 9.2.2, and 9.2.3, and from EPUB 3.3 (13 January 2026)
+# clauses 4.2.6.3.2.2, 4.4.3, 4.4.4, and 4.4.5, plus Reading Systems 4.3.
+# Not part of the reasoned ontology. This document imports the coverage
+# vocabulary and does not import the spine or the sections module.
+# License of this ontology text: CC BY 4.0.
+
+<https://hiltonroscoe.com/ns/gufo/epub33#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "EPUB 3.3 Event-B coverage"@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Playback of an overlay clip, the start position of that playback, and the move to the next content document. Phases are machine state. Sentences with no closure document stay recorded."@en .
+
+# --- audio clip: idle to played -------------------------------------------
+
+epub:EventB-AudioClip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-2-rendering-audio" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AudioClip.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration idle played. Machine state. carrier: none. idle and played are not a gUFO class and not an OWL enumeration."@en ;
+    rdfs:label "clip phase"@en .
+
+epub:EventB-play a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-2-rendering-audio" ;
+    ebcov:clauseNumber "x9-2-1-timing-and-synchronization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AudioPlay.bum" ;
+    ebcov:rodinElement "play" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase ≔ played" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/epub33#Playback; carrier: none; class: Transition; claim: phase=idle and phase=played. The closure document is https://hiltonroscoe.com/ns/gufo/epub33#sections, which imports the spine, so Playback is the event and is not redeclared. A reading system presented with an overlay audio element plays that resource from its begin offset through its end offset. A missing begin offset is the start of the resource. A missing end offset, or an end offset past the resource, is the resource duration. A sequence completes when its last child finishes, and a parallel group completes when every child finishes. That completion is this same played phase. The audio resource and the reading system stay distinct individuals. The phase is not a class."@en ;
+    rdfs:label "play an overlay clip"@en .
+
+epub:EventB-play-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-2-rendering-audio" ;
+    ebcov:clauseNumber "x9-2-1-timing-and-synchronization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AudioPlay_flag.bum" ;
+    ebcov:rodinElement "play" ;
+    ebcov:refines "play" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase ≔ played" ;
+    ebcov:action "rendered ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/epub33#Playback; carrier: none; class: Transition; claim: phase=idle and phase=played. The concrete play refines the abstract play and raises the flag."@en ;
+    rdfs:label "play an overlay clip, flag"@en .
+
+epub:EventB-play-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-2-rendering-audio" ;
+    ebcov:clauseNumber "x9-2-1-timing-and-synchronization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AudioPlay_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/epub33#Playback; carrier: none; class: Transition; claim: phase=idle and phase=played. phase = played exactly when rendered is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "played-clip gluing invariant"@en .
+
+epub:EventB-overlay-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-1-timing-and-synchronization" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject epub:MediaOverlay ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/epub33#MediaOverlay; class: Shape; claim: order children of body, then children of seq, with par children together. Those children are present together as parts of one overlay. The shape is not a phase. Completion of that rendering is epub:EventB-play."@en ;
+    rdfs:label "overlay child order"@en .
+
+epub:EventB-timescale a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-2-rendering-audio" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A user-controlled change of playback rate has no single rate. The edition suggests a range from half speed to double speed and does not choose one rate."@en ;
+    rdfs:label "timescale modification"@en .
+
+# --- start position: a different after-state of Playback -------------------
+
+epub:EventB-StartPhase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-loading-the-media-overlay" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "StartPhase.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration waiting started. Machine state. carrier: none. waiting and started are not a gUFO class and not an OWL enumeration."@en ;
+    rdfs:label "start phase"@en .
+
+epub:EventB-start a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-loading-the-media-overlay" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "PlaybackStart.bum" ;
+    ebcov:rodinElement "start" ;
+    ebcov:guard "phase=waiting" ;
+    ebcov:action "phase ≔ started" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/epub33#Playback; carrier: none; class: Transition; claim: phase=waiting and phase=started. Playback begins at the overlay element that corresponds to the content-document starting point. started is not an after-value of epub:EventB-play, so this is its own abstract event and not a refinement of AudioPlay. The content document and the playback stay distinct."@en ;
+    rdfs:label "start playback at the corresponding element"@en .
+
+epub:EventB-start-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-loading-the-media-overlay" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PlaybackStart_flag.bum" ;
+    ebcov:rodinElement "start" ;
+    ebcov:refines "start" ;
+    ebcov:guard "phase=waiting" ;
+    ebcov:action "phase ≔ started" ;
+    ebcov:action "positioned ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/epub33#Playback; carrier: none; class: Transition; claim: phase=waiting and phase=started. The concrete start refines the abstract start and raises the flag."@en ;
+    rdfs:label "start playback, flag"@en .
+
+epub:EventB-start-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-loading-the-media-overlay" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PlaybackStart_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/epub33#Playback; carrier: none; class: Transition; claim: phase=waiting and phase=started. phase = started exactly when positioned is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "start-position gluing invariant"@en .
+
+epub:EventB-discover-overlay a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-loading-the-media-overlay" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject epub:MediaOverlay ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/epub33#MediaOverlay; class: Classification; claim: functional the media-overlay attribute names the overlay of the content document. The manifest item and the overlay are present together. Consulting the attribute adds no phase. The sections constraint keeps the requirement."@en ;
+    rdfs:label "discover the overlay from the manifest"@en .
+
+epub:EventB-svg-playback a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-loading-the-media-overlay" ;
+    ebcov:status "recorded" ;
+    ebcov:subject epub:SvgContentDocument ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/epub33#Playback; carrier: https://hiltonroscoe.com/ns/gufo/epub33#SvgContentDocument; class: Undetermined; claim: unresolved. Support for playback of an SVG content document is optional. The edition does not choose whether that playback occurs. Support for an XHTML content document is the enabling condition of epub:EventB-play, not a second after-state."@en ;
+    rdfs:label "optional SVG playback"@en .
+
+# --- next content document --------------------------------------------------
+
+epub:EventB-DocumentPhase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-loading-the-media-overlay" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DocumentPhase.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration current advanced. Machine state. carrier: none. current and advanced are not a gUFO class and not a split of https://hiltonroscoe.com/ns/gufo/epub33#ContentDocument."@en ;
+    rdfs:label "document phase"@en .
+
+epub:EventB-advance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-loading-the-media-overlay" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "NextDocument.bum" ;
+    ebcov:rodinElement "advance" ;
+    ebcov:guard "phase=current" ;
+    ebcov:action "phase ≔ advanced" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=current and phase=advanced. When an overlay finishes, the presented content document becomes the next document in the spine, and its overlay is loaded when one is given. No class types that occurrence. The two phases are not two carriers for ContentDocument, and the document is not the playback."@en ;
+    rdfs:label "advance to the next content document"@en .
+
+epub:EventB-advance-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-loading-the-media-overlay" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NextDocument_flag.bum" ;
+    ebcov:rodinElement "advance" ;
+    ebcov:refines "advance" ;
+    ebcov:guard "phase=current" ;
+    ebcov:action "phase ≔ advanced" ;
+    ebcov:action "moved ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=current and phase=advanced. The concrete advance refines the abstract advance and raises the flag."@en ;
+    rdfs:label "advance to the next content document, flag"@en .
+
+epub:EventB-advance-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-loading-the-media-overlay" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NextDocument_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=current and phase=advanced. phase = advanced exactly when moved is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "next-document gluing invariant"@en .
+
+# --- no closure document ----------------------------------------------------
+
+epub:EventB-obfuscation-algorithm a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x4-4-4-obfuscation-algorithm" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. The coverage leaf has no cov:addressedBy, and no class under ontology/ carries this clause number, so there is no closure document. No document IRI is listed because none declares the clause."@en ;
+    rdfs:label "font obfuscation algorithm"@en .
+
+epub:EventB-obfuscation-key a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x4-4-3-obfuscation-key" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. The coverage leaf has no cov:addressedBy, and no class under ontology/ carries this clause number, so there is no closure document. No document IRI is listed because none declares the clause."@en ;
+    rdfs:label "obfuscation key"@en .
+
+epub:EventB-compression-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x4-2-6-3-2-2-order-of-compression-and-encryption" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. The coverage leaf has no cov:addressedBy, and no class under ontology/ carries this clause number, so there is no closure document. No document IRI is listed because none declares the clause."@en ;
+    rdfs:label "order of compression and encryption"@en .
+
+epub:EventB-deobfuscation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x4-3-font-obfuscation" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. The coverage leaf has no cov:addressedBy, and no class under ontology/ carries this clause number, so there is no closure document. No document IRI is listed because none declares the clause."@en ;
+    rdfs:label "reading-system deobfuscation"@en .
+
+epub:EventB-class-names a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-3-rendering-epub-content-document-elements" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. The coverage leaf has no cov:addressedBy, and no class under ontology/ carries this clause number, so there is no closure document. No document IRI is listed because none declares the clause."@en ;
+    rdfs:label "playback class names"@en .
+
+epub:EventB-obfuscated-font a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x4-4-5-specifying-obfuscated-fonts" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject epub:ObfuscatedFont ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/epub33#ObfuscatedFont; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/epub33#FontResource. The closure document is the spine, because that is where ObfuscatedFont is declared. An obfuscated font is a font resource named from encryption.xml by the embedding algorithm identifier, and the key is absent from that file. Those facts have no before and no after. The spine keeps the subclass."@en ;
+    rdfs:label "specifying an obfuscated font"@en .
