@@ -1,0 +1,602 @@
+x1-5-conformance	MAY	The key words MAY , MUST , MUST NOT , OPTIONAL , RECOMMENDED , REQUIRED , SHOULD , and SHOULD NOT in this document are to be interpreted as described in BCP 14 [ RFC2119 ] [ RFC8174 ] when, and only when, they appear in all capitals, as shown here.
+x2-epub-publication-conformance	MUST	An EPUB publication : MUST define at least one rendering of its content as follows: MUST contain a package document that conforms to 5.
+x2-epub-publication-conformance	MUST	MUST contain an EPUB navigation document that conforms to 7.
+x2-epub-publication-conformance	SHOULD	SHOULD conform to the accessibility requirements defined in [ epub-a11y-11 ].
+x2-epub-publication-conformance	MUST	MUST be packaged in an EPUB container as defined in 4.
+x2-epub-publication-conformance	MUST	In addition, all publication resources MUST adhere to the requirements in 3.
+x2-1-conformance-checking	MUST	When verifying their EPUB publications, EPUB creators should ensure they do not violate the requirements of this specification (practices identified by the keywords " MUST ", " MUST NOT ", and " REQUIRED ").
+x2-1-conformance-checking	SHOULD	EPUB creators should also ensure that their EPUB publications do not violate the recommendations of this specification (practices identified by the keywords " SHOULD ", " SHOULD NOT ", and " RECOMMENDED ").
+x3-2-core-media-types	MAY	EPUB creators MAY include publication resources that conform to the MIME media type [ rfc2046 ] specifications defined in the following table without fallbacks when they are used in EPUB content documents and foreign content documents .
+x3-2-core-media-types	MUST	With the exception of XHTML content documents and SVG content documents , EPUB creators MUST provide manifest fallbacks for core media type resources referenced directly from the spine .
+x3-3-foreign-resources	MUST	EPUB creators MUST provide fallbacks for foreign resources, where fallbacks take one of the following forms: intrinsic fallback mechanisms provided by the host format (e.g., [ html ] elements often provide the ability to reference more than one media type or to display an alternate embedded message when a media type cannot be rendered); or manifest fallback chains defined on item elements in the package document .
+x3-5-1-manifest-fallbacks	MUST	There are two cases for manifest fallbacks: Spine fallbacks EPUB creators MUST specify a fallback chain for a foreign content document to ensure that reading systems can always render the spine item.
+x3-5-1-manifest-fallbacks	MUST	In this case, the chain MUST contain at least one EPUB content document .
+x3-5-1-manifest-fallbacks	MAY	EPUB creators MAY provide fallbacks for EPUB content documents (e.g., to provide a fallback for scripted content ).
+x3-5-1-manifest-fallbacks	MUST	EPUB creators MUST provide a content fallback for foreign resources when the elements that reference them do not have intrinsic fallback capabilities.
+x3-5-1-manifest-fallbacks	MUST	In this case, the fallback chain MUST contain at least one core media type resource .
+x3-5-1-manifest-fallbacks	MAY	EPUB creators MAY also provide manifest fallbacks for core media type resources (e.g., to allow reading systems to select from more than one image format).
+x3-5-1-manifest-fallbacks	MUST NOT	Regardless of the type of manifest fallback specified, fallback chains MUST NOT contain self-references or circular references to item elements in the chain.
+x3-5-2-1-html-audio-and-video-fallbacks	MUST NOT	EPUB creators MUST NOT use embedded [ html ]&nbsp; flow content within a media element (i.e, audio or video ) as an intrinsic fallback for audio foreign resources .
+x3-5-2-2-html-img-fallbacks	MUST	Due to the variety of sources that EPUB creators can specify in the [ html ] img element, the following fallback conditions apply to its use: If it is the child of a picture element: it MUST reference core media type resources from its src and srcset attributes, when EPUB creators specify those attributes; and each sibling source element MUST reference a core media type resource from its src and srcset attributes unless it specifies the MIME media type [ rfc2046 ] of a foreign resource in its type attribute.
+x3-5-2-2-html-img-fallbacks	MAY	Otherwise, it MAY reference foreign resources in its src and srcset attributes provided EPUB creators define a manifest fallback .
+x3-6-resource-locations	MAY	EPUB creators MAY host the following types of publication resources outside the EPUB container : Audio resources .
+x3-6-resource-locations	MUST	EPUB creators MUST store all other resources within the EPUB container.
+x3-6-resource-locations	RECOMMENDED	When resources have to be located outside the EPUB container, EPUB creators are RECOMMENDED to reference them via the secure https URI scheme [ rfc9110 ] to limit the threat of exposing their publications, and users, to network attacks.
+x3-7-data-urls	MUST NOT	EPUB creators MUST NOT use data URLs in the following scenarios where they can result in a top-level content document or top-level browsing context [ html ]: in href attributes in the package document — this applies both to manifest item elements and metadata link elements; in the href attribute on [ html ] or [ svg ] a elements, except when inside an iframe element&nbsp;[ html ]; in the href attribute on [ html ] area elements, except when inside an iframe element; in calls to [ ecmascript ] window.open or document.open .
+x3-7-data-urls	MUST	EPUB creators MUST therefore encode data URLs as core media type resources or provide a fallback using the intrinsic fallback mechanisms of the host format.
+x3-8-file-urls	MUST NOT	As a consequence, EPUB creators MUST NOT use file URLs in EPUB publications.
+x3-9-xml-conformance	MUST	Any publication resource that is an XML-based media type [ rfc2046 ]: MUST be a conformant XML 1.0 Document as defined in Conformance of Documents [ xml-names ].
+x3-9-xml-conformance	MAY	MAY only specify a document type declaration that references an external identifier appropriate for its media type — as defined in B.
+x3-9-xml-conformance	MUST NOT	MUST NOT contain external entity declarations in the internal DTD subset [ xml ].
+x3-9-xml-conformance	MUST NOT	MUST NOT make use of XInclude [ xinclude ].
+x3-9-xml-conformance	MUST	MUST be encoded in UTF-8 or UTF-16&nbsp;[ unicode ], with UTF-8 as the RECOMMENDED encoding.
+x4-2-2-file-and-directory-structure	MUST	The virtual file system for the OCF abstract container MUST have a single common root directory for all the contents of the container.
+x4-2-2-file-and-directory-structure	MUST	The OCF abstract container MUST include a directory for configuration files named META-INF that is a direct child of the container's root directory.
+x4-2-2-file-and-directory-structure	MUST NOT	Files in the META-INF directory and the mimetype file are not publication resources so MUST NOT be listed in the manifest .
+x4-2-2-file-and-directory-structure	MAY	EPUB creators MAY locate all other files within the OCF abstract container in any location descendant from the root directory, provided they are not within the META-INF directory.
+x4-2-2-file-and-directory-structure	MUST NOT	EPUB creators MUST NOT reference files in the META-INF directory from an EPUB publication .
+x4-2-3-file-paths-and-file-names	MUST NOT	In addition, the following restrictions are designed to allow file paths and file names to be used without modification on most operating systems: File names MUST NOT exceed 255 bytes.
+x4-2-3-file-paths-and-file-names	MUST NOT	The file paths for any directory or file within the OCF abstract container MUST NOT exceed 65535 bytes.
+x4-2-3-file-paths-and-file-names	MUST NOT	File names MUST NOT use the following [ unicode ] characters, as commonly used operating systems may not support these characters consistently: SOLIDUS: / ( U+002F ) QUOTATION MARK: " ( U+0022 ) ASTERISK: * ( U+002A ) FULL STOP as the last character: .
+x4-2-3-file-paths-and-file-names	SHOULD NOT	For compatibility with older reading systems , file names SHOULD NOT contain SPACE (U+0020) characters.
+x4-2-3-file-paths-and-file-names	MUST	All file names within the same directory MUST be unique following Unicode canonical normalization [ uax15 ] and then full case folding [ unicode ].
+x4-2-5-urls-in-the-ocf-abstract-container	MUST	It is implementation-specific, but EPUB creators MUST assume it has the following properties: The result of parsing " / " with the container root URL as base is the container root URL .
+x4-2-5-urls-in-the-ocf-abstract-container	MUST	In the OCF abstract container, any URL string MUST be an absolute-url-with-fragment string or a valid-relative-ocf-URL-with-fragment string .
+x4-2-5-urls-in-the-ocf-abstract-container	MUST	In addition, all relative-URL-with-fragment strings &nbsp;[ url ] MUST , after parsing , be equal to the content URL of an existing file in the OCF abstract container.
+x4-2-6-1-inclusion-in-ocf-abstract-container	MUST	All OCF abstract containers MUST include a directory called META-INF in their root directory .
+x4-2-6-2-parsing-urls-in-the-meta-inf-directory	MUST	To parse a URL string url used in files located in the META-INF directory the URL parser MUST be applied to url , with the container root URL as base .
+x4-2-6-3-1-container-file-container-xml	REQUIRED	The REQUIRED container.xml file in the META-INF directory identifies the package documents available in the OCF abstract container .
+x4-2-6-3-1-container-file-container-xml	MUST	The contents of this file MUST be valid to the definition in this section after removing all elements and attributes from other namespaces (including all attributes and contents of such elements).
+x4-2-6-3-1-1-the-container-element	REQUIRED	Element Name: container Usage: REQUIRED root element [ xml ] of the container.xml file.
+x4-2-6-3-1-1-the-container-element	MUST	Attributes: version [required] This attribute MUST have the value " 1.0 ".
+x4-2-6-3-1-2-the-rootfiles-element	REQUIRED	Element Name: rootfiles Usage: REQUIRED first child of container .
+x4-2-6-3-1-3-the-rootfile-element	MUST	The value of the attribute MUST be a path-relative-scheme-less-URL string [ url ].
+x4-2-6-3-1-3-the-rootfile-element	MUST	The value of the attribute MUST be " application/oebps-package+xml ".
+x4-2-6-3-1-3-the-rootfile-element	MUST	Content Model: Empty If an EPUB creator defines more than one rootfile element, each MUST reference a package document that conforms to the same version of EPUB.
+x4-2-6-3-1-4-the-links-element	OPTIONAL	Element Name: links Usage: OPTIONAL second child of container .
+x4-2-6-3-1-5-the-link-element	MUST	The value of the link element href attribute MUST be a path-relative-scheme-less-URL string [ url ].
+x4-2-6-3-1-5-the-link-element	MUST	The value of the attribute MUST be a media type [ rfc2046 ].
+x4-2-6-3-1-5-the-link-element	MUST	The value of the attribute MUST be a space-separated list of tokens.
+x4-2-6-3-2-encryption-file-encryption-xml	OPTIONAL	The OPTIONAL encryption.xml file in the META-INF directory holds all encryption information on the contents of the container.
+x4-2-6-3-2-encryption-file-encryption-xml	MUST	If an EPUB creator encrypts any resources within the container, they MUST include an encryption.xml file to provide information about the encryption used.
+x4-2-6-3-2-1-the-encryption-element	REQUIRED	Element Name: encryption Namespace: urn:oasis:names:tc:opendocument:xmlns:container Usage: REQUIRED root element [ xml ] of the encryption.xml file.
+x4-2-6-3-2-1-the-encryption-element	MUST NOT	EPUB creators MUST NOT encrypt the encryption.xml file when present.
+x4-2-6-3-2-1-the-encryption-element	SHOULD	Within the ZIP directory, EPUB creators SHOULD store encrypted files rather than Deflate-compress them.
+x4-2-6-3-2-1-the-encryption-element	MUST NOT	EPUB creators MUST NOT encrypt the following files: mimetype META-INF/container.xml META-INF/encryption.xml META-INF/manifest.xml META-INF/metadata.xml META-INF/rights.xml META-INF/signatures.xml [= package document =] EPUB creators MAY subsequently encrypt signed resources using the Decryption Transform for XML Signature&nbsp;[ xmlenc-decrypt ].
+x4-2-6-3-2-2-order-of-compression-and-encryption	SHOULD	When stored in an OCF ZIP container , EPUB creators SHOULD compress streams of data with non-codec content types before encrypting them.
+x4-2-6-3-2-2-order-of-compression-and-encryption	MUST	EPUB creators MUST use Deflate compression.
+x4-2-6-3-2-2-order-of-compression-and-encryption	SHOULD NOT	EPUB creators SHOULD NOT compress streams of data with codec content types before encrypting them.
+x4-2-6-3-2-2-order-of-compression-and-encryption	SHOULD	When EPUB creators compress streams of data before encrypting, they SHOULD provide additional EncryptionProperties metadata to specify the size of the initial resource (i.e., before compression and encryption), as per the Compression XML element defined below.
+x4-2-6-3-2-2-order-of-compression-and-encryption	MAY	When EPUB creators do not compress streams of data before encrypting, they MAY provide the additional EncryptionProperties metadata to specify the size of the initial resource (i.e., before encryption).
+x4-2-6-3-2-2-order-of-compression-and-encryption	OPTIONAL	Element Name: Compression Namespace: http://www.idpf.org/2016/encryption#compression Usage: OPTIONAL child of EncryptionProperty .
+x4-2-6-3-3-manifest-file-manifest-xml	OPTIONAL	The OPTIONAL manifest.xml file in the META-INF directory provides a manifest of files in the container.
+x4-2-6-3-4-metadata-file-metadata-xml	OPTIONAL	The OPTIONAL metadata.xml file in the META-INF directory is only for container-level metadata.
+x4-2-6-3-4-metadata-file-metadata-xml	SHOULD	If EPUB creators include a metadata.xml file, they SHOULD use only namespace-qualified elements [ xml-names ] in it.
+x4-2-6-3-4-metadata-file-metadata-xml	SHOULD	The file SHOULD contain the root element [ xml ] metadata in the namespace http://www.idpf.org/2013/metadata , but this specification allows other root elements for backwards compatibility.
+x4-2-6-3-4-metadata-file-metadata-xml	MAY	Future versions of this specification MAY define container-level metadata.
+x4-2-6-3-5-rights-management-file-rights-xml	OPTIONAL	This specification reserves the OPTIONAL rights.xml file in the META-INF directory for the trusted exchange of EPUB publications among rights holders, intermediaries, and users.
+x4-2-6-3-6-digital-signatures-file-signatures-xml	OPTIONAL	The OPTIONAL signatures.xml file in the META-INF directory holds digital signatures for the container and its contents.
+x4-2-6-3-6-1-the-signatures-element	REQUIRED	Element Name: signatures Namespace: urn:oasis:names:tc:opendocument:xmlns:container Usage: REQUIRED root element [ xml ] of the signature.xml file.
+x4-2-6-3-6-1-the-signatures-element	SHOULD	When an EPUB creator creates a data signature for the OCF abstract container, they SHOULD add the signature as the last child Signature element of the signatures element.
+x4-2-6-3-6-1-the-signatures-element	SHOULD NOT	If the EPUB creator wants to allow signatures to be added or removed from the OCF abstract container without invalidating their signature, they SHOULD NOT sign the signatures.xml file.
+x4-3-2-zip-file-requirements	MUST	An OCF ZIP container uses the ZIP format as specified by [ zip ], but with the following constraints and clarifications: The contents of the OCF ZIP container MUST be a conforming OCF abstract container .
+x4-3-2-zip-file-requirements	MUST NOT	OCF ZIP containers MUST NOT use the features in the ZIP application note [ zip ] that allow ZIP files to be spanned across multiple storage media or be split into multiple files.
+x4-3-2-zip-file-requirements	MUST	OCF ZIP containers MUST include only stored (uncompressed) and Deflate-compressed ZIP entries within the ZIP archive.
+x4-3-2-zip-file-requirements	MAY	OCF ZIP containers MAY use the ZIP64 extensions defined as "Version 1" in section V, subsection G of the application note [ zip ] and SHOULD use only those extensions when the content requires them.
+x4-3-2-zip-file-requirements	MUST NOT	OCF ZIP containers MUST NOT use the encryption features defined by the ZIP format; instead, encryption MUST be done using the features described in 4.2.6.3.2 Encryption file ( encryption.xml ) .
+x4-3-2-zip-file-requirements	MUST	OCF ZIP containers MUST encode file system names using UTF-8 [ unicode ].
+x4-3-2-zip-file-requirements	MUST	The following constraints apply to specific fields in the OCF ZIP container archive: In the local file header table, EPUB creators MUST set the version needed to extract fields to the values 10 , 20 or 45 to match the maximum version level needed by the given file (e.g., 20 for Deflate, 45 for ZIP64).
+x4-3-2-zip-file-requirements	MUST	In the local file header table, EPUB creators MUST set the compression method field to the values 0 or 8 .
+x4-3-3-ocf-zip-container-media-type-identification	MUST	EPUB creators MUST include the mimetype file as the first file in the OCF ZIP container .
+x4-3-3-ocf-zip-container-media-type-identification	MUST	In addition: The contents of the mimetype file MUST be the MIME media type [ rfc2046 ] string application/epub+zip encoded in US-ASCII [ us-ascii ].
+x4-3-3-ocf-zip-container-media-type-identification	MUST NOT	The mimetype file MUST NOT contain any leading or trailing padding or whitespace.
+x4-3-3-ocf-zip-container-media-type-identification	MUST NOT	The mimetype file MUST NOT begin with the Unicode byte order mark U+FEFF.
+x4-3-3-ocf-zip-container-media-type-identification	MUST NOT	EPUB creators MUST NOT compress or encrypt the mimetype file.
+x4-3-3-ocf-zip-container-media-type-identification	MUST NOT	EPUB creators MUST NOT include an extra field in its ZIP header.
+x4-4-3-obfuscation-key	MUST	EPUB creators MUST derive the key used in the obfuscation algorithm from the unique identifier .
+x4-4-3-obfuscation-key	MUST	All whitespace characters, as defined in section 2.3 of the XML 1.0 specification [ xml ], MUST be removed from this identifier — specifically, the Unicode code points U+0020 , U+0009 , U+000D and U+000A .
+x4-4-3-obfuscation-key	MUST	EPUB creators MUST generate a SHA-1 digest of the UTF-8 representation of the resulting string as specified by the Secure Hash Standard [ fips-180-4 ].
+x4-4-4-obfuscation-algorithm	MUST	EPUB creators MUST obfuscate fonts before compressing and adding them to the OCF ZIP container .
+x4-4-5-specifying-obfuscated-fonts	MUST	Although not technically encrypted data, all obfuscated fonts MUST have an entry in the encryption.xml file accompanying the EPUB publication (see 4.2.6.3.2 Encryption file ( encryption.xml ) ).
+x4-4-5-specifying-obfuscated-fonts	MUST	EPUB creators MUST specify an EncryptedData element for each obfuscated font.
+x4-4-5-specifying-obfuscated-fonts	MUST	Each EncryptedData element MUST contain a child EncryptionMethod element whose Algorithm attribute has the value http://www.idpf.org/2008/embedding .
+x4-4-5-specifying-obfuscated-fonts	MUST	EPUB creators MUST list the path to the obfuscated font in the CipherReference child of the CipherData element.
+x4-4-5-specifying-obfuscated-fonts	MUST	As the obfuscation algorithm is restricted to fonts, the URI attribute of the CipherReference element MUST reference a Font core media type resource .
+x4-4-5-specifying-obfuscated-fonts	MUST NOT	Example 10 : An entry for an obfuscated font < encryption xmlns = "urn:oasis:names:tc:opendocument:xmlns:container" xmlns:enc = "http://www.w3.org/2001/04/xmlenc#" > < enc:EncryptedData > < enc:EncryptionMethod Algorithm = "http://www.idpf.org/2008/embedding" /> < enc:CipherData > < enc:CipherReference URI = "EPUB/Fonts/BKANT.TTF" /> </ enc:CipherData > </ enc:EncryptedData > </ encryption > To prevent trivial copying of the embedded font to other EPUB publications, EPUB creators MUST NOT provide the obfuscation key in the encryption.xml file.
+x5-2-parsing-urls-in-the-package-document	MUST	To parse a URL string url used in the package document , the URL parser &nbsp;[ url ] MUST be applied to url , with the content URL of the package document as base .
+x5-3-2-the-href-attribute	MUST NOT	The URL string MUST NOT reference resources via elements in the package document (e.g., via a manifest item or spine itemref declaration).
+x5-3-3-the-id-attribute	MUST	The ID [ xml ] of the element, which MUST be unique within the document scope.
+x5-3-6-the-refines-attribute	MUST	EPUB creators MUST use as the value a path-relative-scheme-less-URL string , optionally followed by U+0023&nbsp;(#) and a URL-fragment string that references the resource or element they are describing.
+x5-3-6-the-refines-attribute	OPTIONAL	Shepard </ dc:creator > < meta refines = "#creator02" property = "role" scheme = "marc:relators" > ill </ meta > … </ metadata > … </ package > The refines attribute is OPTIONAL depending on the type of metadata expressed.
+x5-3-6-the-refines-attribute	SHOULD	When creating expressions about a publication resource , the refines attribute SHOULD specify a fragment identifier that references the ID [ xml ] of the resource's manifest entry .
+x5-3-6-the-refines-attribute	MUST NOT	Refinement chains MUST NOT contain circular references or self-references.
+x5-3-7-the-xml-lang-attribute	MUST	The value of each xml:lang attribute MUST be a well-formed language tag [ bcp47 ].
+x5-4-the-package-element	REQUIRED	Element Name: package Usage: REQUIRED root element [ xml ] of the package document.
+x5-4-the-package-element	MUST	The attribute MUST have the value " 3.0 " to indicate conformance with EPUB 3.
+x5-5-1-the-metadata-element	REQUIRED	Element Name: metadata Usage: REQUIRED first child of package .
+x5-5-1-the-metadata-element	MUST	In keeping with this philosophy, the package document only has the following minimal metadata requirements: it MUST contain the [ dcterms ] dc:title , dc:identifier , and dc:language elements together with the [ dcterms ] dcterms:modified property.
+x5-5-1-the-metadata-element	OPTIONAL	All other metadata is OPTIONAL .
+x5-5-1-the-metadata-element	MAY	Although EPUB creators MAY use this mechanism for any metadata purposes, they will typically use it to include rendering metadata defined in EPUB specifications.
+x5-5-2-metadata-values	MUST	These elements MUST have non-empty values after leading and trailing ASCII whitespace &nbsp;[ infra ] is stripped (i.e., they must consist of at least one non-whitespace character).
+x5-5-3-1-1-the-dc-identifier-element	REQUIRED	Element Name: dc:identifier Namespace: http://purl.org/dc/elements/1.1/ Usage: REQUIRED child of metadata .
+x5-5-3-1-1-the-dc-identifier-element	MUST	Attributes: id [conditionally required] Content Model: Text The EPUB creator MUST provide an identifier that is unique to one and only one EPUB publication — its unique identifier — in an dc:identifier element.
+x5-5-3-1-1-the-dc-identifier-element	MUST	This dc:identifier element MUST specify an id attribute whose value is referenced from the package element's unique-identifier attribute .
+x5-5-3-1-1-the-dc-identifier-element	MAY	EPUB creators MAY specify additional identifiers.
+x5-5-3-1-1-the-dc-identifier-element	MAY	EPUB creators MAY use the identifier-type property to indicate that the value of a dc:identifier element conforms to an established system or an issuing authority granted it.
+x5-5-3-1-2-the-dc-title-element	REQUIRED	Element Name: dc:title Namespace: http://purl.org/dc/elements/1.1/ Usage: REQUIRED child of metadata .
+x5-5-3-1-3-the-dc-language-element	REQUIRED	Element Name: dc:language Namespace: http://purl.org/dc/elements/1.1/ Usage: REQUIRED child of metadata .
+x5-5-3-1-3-the-dc-language-element	MUST	Attributes: id [optional] Content Model: Text The value of each dc:language element MUST be a well-formed language tag [ bcp47 ].
+x5-5-3-1-3-the-dc-language-element	MAY	English as the language of the EPUB publication < metadata …> … < dc:language > en-US </ dc:language > … </ metadata > Although EPUB creators MAY specify additional dc:language elements for multilingual Publications, reading systems will treat the first dc:language element in document order as the primary language of the EPUB publication.
+x5-5-3-2-1-general-definition	OPTIONAL	All [ dcterms ] elements except for dc:identifier , dc:language , and dc:title are designated as OPTIONAL .
+x5-5-3-2-1-general-definition	OPTIONAL	These elements conform to the following generalized definition: Element Name: dc:contributor | dc:coverage | dc:creator | dc:date | dc:description | dc:format | dc:publisher | dc:relation | dc:rights | dc:source | dc:subject | dc:type Namespace: http://purl.org/dc/elements/1.1/ Usage: OPTIONAL child of metadata .
+x5-5-3-2-3-the-dc-creator-element	MAY	EPUB creators MAY associate a role property with the element to indicate the function the creator played.
+x5-5-3-2-3-the-dc-creator-element	MAY	EPUB creators MAY use the file-as property to associate a normalized form of the creator's name, and the alternate-script property to represent the creator's name in another language or script.
+x5-5-3-2-4-the-dc-date-element	RECOMMENDED	It is RECOMMENDED that the date string conform to [ iso8601-1 ], particularly the subset expressed in W3C Date and Time Formats [ datetime ], as such strings are both human and machine readable.
+x5-5-3-2-4-the-dc-date-element	MUST NOT	EPUB publications MUST NOT contain more than one dc:date element.
+x5-5-3-2-5-the-dc-subject-element	MAY	EPUB creators MAY identify the system or scheme they drew the element's value from using the authority property .
+x5-5-3-2-5-the-dc-subject-element	MUST	When a scheme is identified, EPUB creators MUST associate a subject code using the term property .
+x5-5-3-2-5-the-dc-subject-element	MUST NOT	Example 28 : Specifying a BISAC code and heading < metadata …> < dc:subject id = "subject01" > FICTION / Occult &amp; Supernatural </ dc:subject > < meta refines = "#subject01" property = "authority" > BISAC </ meta > < meta refines = "#subject01" property = "term" > FIC024000 </ meta > </ metadata > Example 29 : Specifying a URL for the scheme < metadata …> < dc:subject id = "sbj01" > Number Theory </ dc:subject > < meta refines = "#sbj01" property = "authority" > http://www.ams.org/msc/msc2010.html </ meta > < meta refines = "#sbj01" property = "term" > 11 </ meta > </ metadata > The term property MUST NOT be associated with a dc:subject element that does not specify a scheme.
+x5-5-3-2-6-the-dc-type-element	MAY	EPUB creators MAY use any text string as a value .
+x5-5-4-the-meta-element	MAY	EPUB creators MAY use subexpressions to refine the meaning of other subexpressions, thereby creating chains of information.
+x5-5-4-the-meta-element	MAY	EPUB creators MAY add terms from other vocabularies as defined in D.1 Vocabulary association mechanisms .
+x5-5-4-the-meta-element	MUST	The value of the attribute MUST be a property data type value that resolves to the resource that defines the scheme.
+x5-5-5-last-modified-date	MUST	The metadata section MUST contain exactly one dcterms:modified property [ dcterms ] containing the last modification date.
+x5-5-5-last-modified-date	MUST	The value of this property MUST be an [ iso8601-1 ] complete representation of a date and time of day matching the extended format: YYYY-MM-DDThh:mm:ssZ EPUB creators MUST express the last modification date in Coordinated Universal Time (UTC) and MUST terminate it with the " Z " (Zulu) time zone indicator.
+x5-5-5-last-modified-date	MAY	EPUB creators MAY specify additional modified properties in the package document metadata, but they MUST have a different subject (i.e., they require a refines attribute that references an element or resource).
+x5-5-6-the-link-element	MAY	Attributes: href [required] hreflang [optional] id [optional] media-type [conditionally required] properties [optional] refines [optional] rel [required] Content Model: Empty The metadata element MAY contain zero or more link elements, each of which identifies the location of a publication resource or a linked resource in its REQUIRED href attribute.
+x5-5-6-the-link-element	MUST NOT	In all other cases (e.g., when linking to standalone [ onix ] records), the resources referenced are not publication resources (i.e., are not subject to core media type requirements ) and EPUB creators MUST NOT list them in the manifest .
+x5-5-6-the-link-element	MAY	Package document : < package …> < metadata …> … < link rel = "record" href = "front.xhtml#meta-json" media-type = "application/xhtml+xml" hreflang = "en" /> … </ metadata > … </ package > XHTML : < html …> < head > … < script id = "meta-json" type = "application/ld+json" > "@context" : "http://schema.org" , "name" : "…" , … </ script > … </ head > < body > … </ body > </ html > EPUB creators MAY locate linked resources within the EPUB container or externally, but should consider that reading systems are not required to retrieve resources outside the EPUB container.
+x5-5-6-the-link-element	OPTIONAL	The media-type attribute is OPTIONAL when a linked resource is located outside the EPUB container, as more than one media type could be served from the same URL [ url ].
+x5-5-6-the-link-element	MUST	EPUB creators MUST specify the attribute for all linked resources within the EPUB container.
+x5-5-6-the-link-element	OPTIONAL	The OPTIONAL hreflang attribute identifies the language of the linked resource.
+x5-5-6-the-link-element	MUST	The value MUST be a well-formed language tag [ bcp47 ].
+x5-5-6-the-link-element	REQUIRED	The REQUIRED rel attribute takes a space-separated list of property values that establish the relationship the linked resource has with the EPUB publication.
+x5-5-6-the-link-element	MAY	To aid reading systems in the identification of such generic resources, EPUB creators MAY specify a semantic identifier in the properties attribute.
+x5-5-6-the-link-element	MAY	EPUB creators MAY add relationships and properties from other vocabularies as defined in D.1 Vocabulary association mechanisms .
+x5-5-6-the-link-element	MAY	< package … prefix = "foaf: http://xmlns.com/foaf/spec/" > < metadata …> … < link refines = "#creator01" rel = "foaf:homepage" href = "http://example.org/book-info/12389347" /> … </ metadata > … </ package > EPUB creators MAY provide one or more linked metadata records .
+x5-5-6-the-link-element	MAY	In addition to full records, EPUB creators MAY also use the link element to identify individual metadata properties available in an alternative format.
+x5-6-1-the-manifest-element	REQUIRED	Element Name: manifest Usage: REQUIRED second child of package , following metadata .
+x5-6-1-the-manifest-element	MUST	Attributes: id [optional] Content Model: item [1 or more] With the exception of the package document , the manifest MUST list all publication resources regardless of whether they are container resources or remote resources .
+x5-6-1-the-manifest-element	MUST NOT	As the package document is already identified by the container.xml file , the manifest MUST NOT specify an item element for it (i.e., a self-reference serves no purpose).
+x5-6-2-the-item-element	MUST	The value MUST be an absolute- or path-relative-scheme-less-URL string&nbsp;[ url ].
+x5-6-2-the-item-element	MUST	EPUB creators MUST ensure each URL is unique within the manifest scope after parsing .
+x5-6-2-the-item-element	MUST	The publication resource identified by an item element MUST conform to the applicable specification(s) as inferred from the MIME media type [ rfc2046 ] provided in the media-type attribute .
+x5-6-2-the-item-element	MUST	For core media type resources , EPUB creators MUST use the media type designated in 3.2 Core media types .
+x5-6-2-the-item-element	MUST	The fallback attribute's IDREF [ xml ] value MUST resolve to another item in the manifest .
+x5-6-2-the-item-element	MAY	The fallback for one item MAY specify a fallback to another item , and so on, creating a chain of fallback options.
+x5-6-2-1-resource-properties	MUST	EPUB creators MUST set the following properties whenever a resource referenced by an item element matches their respective definitions: mathml remote-resources scripted svg switch Example 39 : Identifying a scripted content document with embedded MathML <item properties="scripted mathml" id="c2" href="c2.xhtml" media-type="application/xhtml+xml" /> These properties do not apply recursively to content included into a resource (e.g., via the [ html ] iframe element).
+x5-6-2-1-resource-properties	MUST	EPUB creators MUST declare exactly one item as the EPUB navigation document using the nav property .
+x5-6-2-1-resource-properties	OPTIONAL	Example 40 : Identifying the EPUB navigation document <item properties="nav" id="c1" href="c1.xhtml" media-type="application/xhtml+xml" /> If an EPUB publication contains a cover image, it is recommended to set the cover-image property , but setting this property is OPTIONAL .
+x5-6-2-1-resource-properties	MAY	Example 41 : Identifying the cover image <item properties="cover-image" id="ci" href="cover.svg" media-type="image/svg+xml" /> EPUB creators MAY add terms from other vocabularies as defined in D.1 Vocabulary association mechanisms .
+x5-7-1-the-spine-element	REQUIRED	Element Name: spine Usage: REQUIRED third child of package , following manifest .
+x5-7-1-the-spine-element	MUST	Attributes: id [optional] page-progression-direction [optional] toc [optional] (legacy) Content Model: itemref [1 or more] The spine MUST specify at least one EPUB content document or foreign content document .
+x5-7-1-the-spine-element	MUST	EPUB creators MUST list in the spine all EPUB and foreign content documents that are hyperlinked to from publication resources in the spine , where hyperlinking encompasses any linking mechanism that requires the user to navigate away from the current resource.
+x5-7-1-the-spine-element	MUST	EPUB creators also MUST list in the spine all EPUB and foreign content documents hyperlinked to from the EPUB navigation document , regardless of whether EPUB creators include the EPUB navigation document in the spine .
+x5-7-1-the-spine-element	MAY	Although the page-progression-direction attribute sets the global flow direction, individual EPUB content documents and parts of EPUB content documents MAY override this setting (e.g., via the writing-mode CSS property).
+x5-7-2-the-itemref-element	MUST	Attributes: id [optional] idref [required] linear [optional] properties [optional] Content Model: Empty Each itemref element MUST reference the ID [ xml ] of an item in the manifest via the IDREF &nbsp;[ xml ] in its idref attribute.
+x5-7-2-the-itemref-element	MUST NOT	item element IDs MUST NOT be referenced more than once.
+x5-7-2-the-itemref-element	MUST	Each referenced manifest item MUST be either a) an EPUB content document or b) a foreign content document that includes an EPUB content document in its manifest fallback chain .
+x5-7-2-the-itemref-element	MUST	The spine MUST contain at least one linear itemref element.
+x5-7-2-the-itemref-element	MUST	EPUB creators MUST provide a means of accessing all non-linear content (e.g., hyperlinks in the content or from the EPUB navigation document ).
+x5-7-2-the-itemref-element	MAY	EPUB creators MAY add terms from other vocabularies as defined in D.1 Vocabulary association mechanisms .
+x5-8-1-the-collection-element	OPTIONAL	Element Name: collection Usage: OPTIONAL sixth element of package .
+x5-8-1-the-collection-element	MUST	EPUB creators MUST identify the role of each collection element in its role attribute, whose value MUST be one or more NMTOKENs [ xmlschema-2 ] and/or absolute-URL-with-fragment strings [ url ].
+x5-9-2-support	MAY	EPUB creators MAY include the legacy features defined in this section for compatibility purposes with EPUB 2 reading systems.
+x6-1-2-xhtml-requirements	MUST	An XHTML content document : MUST be an [ html ] document that conforms to the XML syntax.
+x6-1-2-xhtml-requirements	MUST	MUST conform to the conformance criteria for all document constructs defined by [ html ] unless explicitly overridden in 6.1.4 HTML deviations and constraints .
+x6-1-2-xhtml-requirements	MAY	MAY include extensions to the [ html ] grammar as defined in 6.1.3 HTML extensions , and MUST conform to all content conformance constraints defined therein.
+x6-1-3-1-structural-semantics	MAY	EPUB creators MAY use the epub:type attribute in XHTML content documents to express structural semantics .
+x6-1-3-1-structural-semantics	MUST NOT	The attribute MUST NOT be used on the head element or metadata content [ html ].
+x6-1-3-2-rdfa	MAY	The [ html-rdfa ] specification defines a set of attributes that EPUB creators MAY use in XHTML content documents to semantically enrich the content.
+x6-1-3-2-rdfa	MUST	The use of these attributes MUST conform to the requirements defined in [ html-rdfa ].
+x6-1-3-5-custom-attributes	MAY	XHTML content documents MAY contain custom attributes, which are prefixed [ xml-names ] attributes whose namespace URL does not include either of the following strings in its domain [ url ]: w3.org idpf.org When using custom attributes, the content MUST remain consumable by a user without any information loss or other significant deterioration, regardless of the reading system it is rendered on.
+x6-1-4-1-embedded-mathml	MUST	Occurrences of MathML markup MUST conform to the constraints expressed in the MathML specification [ mathml3 ], with the following additional restrictions: Presentation MathML The math element MUST contain only Presentation MathML , except within the annotation-xml element.
+x6-1-4-1-embedded-mathml	MAY	Content MathML EPUB creators MAY include Content MathML within MathML markup in XHTML content documents, and, when present, MUST include it within an annotation-xml child element of a semantics element.
+x6-1-4-1-embedded-mathml	MUST	When EPUB creators include Content MathML per the previous condition, they MUST set the given annotation-xml element's encoding attribute to either of the functionally-equivalent values MathML-Content or application/mathml-content+xml , and the name attribute to contentequiv .
+x6-2-2-svg-requirements	MUST	An SVG content document MUST be a conforming SVG stand-alone file [ svg ] and conform to all content conformance constraints expressed in 6.2.3 Restrictions on SVG .
+x6-2-3-restrictions-on-svg	MUST	This specification restricts the content model of SVG content documents and SVG embedded by inclusion in XHTML content documents as follows: The [ svg ] foreignObject element: MUST contain either [ html ] flow content or exactly one [ html ] body element.
+x6-2-3-restrictions-on-svg	MUST	MUST contain a valid document fragment that conforms to the XHTML content document model defined in 6.1.2 XHTML requirements .
+x6-2-3-restrictions-on-svg	MUST	If the [ svg ] title element contains marked-up text, the markup MUST contain only elements declared in the HTML namespace [ infra ].
+x6-2-3-restrictions-on-svg	MUST	When specified, the epub:type attribute MUST only be included on renderable elements [ svg ].
+x6-3-1-2-css-requirements	MAY	A CSS style sheet: MAY include any CSS properties, with the following exceptions: It MUST NOT include the direction property [ css-writing-modes-3 ].
+x6-3-1-2-css-requirements	MUST NOT	It MUST NOT include the unicode-bidi property [ css-writing-modes-3 ].
+x6-3-1-2-css-requirements	MAY	MAY include the prefixed properties defined in 6.3.1.3 Prefixed properties .
+x6-3-1-2-css-requirements	MUST	MUST be encoded in UTF-8 or UTF-16&nbsp;[ unicode ], with UTF-8 as the RECOMMENDED encoding.
+x6-3-2-1-script-inclusion	MAY	EPUB content documents MAY contain scripting using the facilities defined for this in the respective underlying specifications ([ html ] and [ svg ]).
+x6-3-2-2-1-container-constrained-scripts	MUST NOT	A container-constrained script MUST NOT contain instructions for modifying the DOM of the EPUB content document that embeds it (i.e., the one that contains the iframe element).
+x6-3-2-2-1-container-constrained-scripts	MUST NOT	It also MUST NOT contain instructions for manipulating the size of its containing rectangle.
+x6-3-2-2-2-spine-level-scripts	SHOULD	Top-level content documents that include spine-level scripting SHOULD remain consumable by the user without any information loss or other significant deterioration when scripting is disabled or not available (e.g., by employing progressive enhancement techniques or fallbacks ).
+x6-3-2-4-scripting-accessibility	SHOULD	EPUB content documents that contain scripting SHOULD employ relevant [ wai-aria ] accessibility techniques to ensure that the content remains consumable by all users.
+confreq-cd-scripted-flbk	MAY	EPUB content documents that contain scripting MAY provide fallbacks for such content, either by using intrinsic fallback mechanisms (such as those available for the [ html ] object and canvas elements) or, when an intrinsic fallback is not applicable, by using a manifest-level fallback .
+confreq-cd-scripted-flbk	MUST	EPUB creators MUST ensure that scripts only generate core media type resources or fragments thereof.
+x7-2-navigation-document-requirements	MUST	A valid EPUB navigation document: MUST conform to the content conformance constraints for XHTML content documents defined in 6.1.2 XHTML requirements ; MUST conform to the nav element constraints defined 7.3 The nav element: restrictions ; MUST include exactly one toc nav element as defined in 7.4.2 The toc nav element .
+x7-3-the-nav-element-restrictions	MUST	The child a or span element MUST provide a non-zero-length text label after concatenation of all child content and application of whitespace normalization rules.
+x7-3-the-nav-element-restrictions	MUST	When determining compliance with this requirement, the concatenated label MUST include text content contained in title or alt attributes for non-textual descendant elements.
+x7-3-the-nav-element-restrictions	MUST	If an a or span element contains instances of HTML embedded content [ html ] that do not provide intrinsic text alternatives, the element MUST also contain a title attribute with an alternate text rendering of the link label.
+x7-3-the-nav-element-restrictions	MUST	The URL [ url ] reference provided in the href attribute of the a element: MUST , in the case of the toc nav , landmarks nav and page-list nav , resolve to a top-level content document or fragment therein.
+x7-3-the-nav-element-restrictions	MAY	MAY , for all other nav types, also reference content outside the EPUB container (e.g., web-hosted resources).
+x7-3-the-nav-element-restrictions	MAY	An ol (ordered list) element representing a subsidiary content level (e.g., all the subsection headings of a section) MAY follow an a element.
+x7-3-the-nav-element-restrictions	MUST	An ol (ordered list) element MUST follow a span element ( span elements cannot occur in "leaf" li elements).
+x7-3-the-nav-element-restrictions	MUST	Regardless of whether an a or span element precedes it, every sublist MUST adhere to the content requirements defined in this section for constructing the primary navigation list.
+x7-3-the-nav-element-restrictions	MAY	As a conforming XHTML content document , EPUB creators MAY include the EPUB navigation document in the spine .
+x7-3-the-nav-element-restrictions	MAY	EPUB creators MAY specify alternative list styling using CSS for rendering of the document in the spine.
+x7-4-2-the-toc-nav-element	SHOULD	EPUB creators SHOULD order the references in the toc nav element such that they reflect both: the order of the referenced EPUB content documents in the spine ; and the order of the targeted elements within their respective EPUB content documents .
+x7-4-3-the-page-list-nav-element	OPTIONAL	The page-list nav element is OPTIONAL in EPUB navigation documents and MUST NOT occur more than once.
+x7-4-3-the-page-list-nav-element	SHOULD	The page-list nav element SHOULD contain only a single ol descendant (i.e., no nested sublists).
+x7-4-3-the-page-list-nav-element	MAY	EPUB creators MAY identify the destinations of the page-list references in their respective EPUB content documents using the pagebreak term [ epub-ssv-11 ].
+x7-4-4-the-landmarks-nav-element	OPTIONAL	The landmarks nav element is OPTIONAL in EPUB navigation documents and MUST NOT occur more than once.
+x7-4-4-the-landmarks-nav-element	SHOULD	The landmarks nav element SHOULD contain only a single ol descendant (i.e., no nested sublists).
+x7-4-4-the-landmarks-nav-element	REQUIRED	The epub:type attribute is REQUIRED on a element descendants of the landmarks nav element.
+x7-4-4-the-landmarks-nav-element	MUST NOT	< nav epub:type = "landmarks" > < h2 > Guide </ h2 > < ol > < li > < a epub:type = "toc" href = "#toc" > Table of Contents </ a > </ li > < li > < a epub:type = "loi" href = "content.html#loi" > List of Illustrations </ a > </ li > < li > < a epub:type = "bodymatter" href = "content.html#bodymatter" > Start of Content </ a > </ li > </ ol > </ nav > The landmarks nav MUST NOT include multiple entries with the same epub:type value that reference the same resource, or fragment thereof.
+x7-4-5-other-nav-elements	MAY	EPUB navigation documents MAY contain one or more nav elements in addition to the toc , page-list , and landmarks nav elements defined in the preceding sections.
+x7-4-5-other-nav-elements	MUST	If these nav elements are intended for reading system processing, they MUST have an epub:type attribute and are subject to the content model restrictions defined in 7.3 The nav element: restrictions .
+x7-4-5-other-nav-elements	MAY	This specification imposes no restrictions on the semantics of any additional nav elements: they MAY represent navigational semantics for any information domain, and they MAY contain link targets with homogeneous or heterogeneous semantics.
+x8-2-2-1-layout	MUST	EPUB creators MUST use one of the following values with the rendition:layout property: reflowable The content is not pre-paginated (i.e., reading systems apply dynamic pagination when rendering).
+x8-2-2-1-layout	MUST	When the property is set to pre-paginated for a spine item, its content dimensions MUST be set as defined in 8.2.2.6 Content document dimensions .
+x8-2-2-1-layout	MUST NOT	EPUB creators MUST NOT declare the rendition:layout property more than once.
+x8-2-2-1-layout	MUST NOT	They also MUST NOT declare the property using the refines attribute .
+x8-2-2-1-1-layout-overrides	MAY	EPUB creators MAY specify the following properties locally on spine itemref elements to override the global value for the given spine item: rendition:layout-pre-paginated Specifies that the given spine item is pre-paginated.
+x8-2-2-1-1-layout-overrides	MUST NOT	EPUB creators MUST NOT use more than one of these overrides on any given spine item.
+x8-2-2-2-orientation	MUST	EPUB creators MUST use one of the following values with the rendition:orientation property: landscape Reading systems should render the content in landscape orientation.
+x8-2-2-2-orientation	MUST NOT	EPUB creators MUST NOT declare the rendition:orientation property more than once.
+x8-2-2-2-orientation	MUST NOT	They also MUST NOT declare the property using the refines attribute .
+x8-2-2-2-1-orientation-overrides	MAY	EPUB creators MAY specify the following properties locally on spine itemref elements to override the global value for the given spine item: rendition:orientation-auto Specifies that the reading system determines the orientation to render the spine item in.
+x8-2-2-2-1-orientation-overrides	MUST NOT	EPUB creators MUST NOT use more than one of these overrides on any given spine item.
+x8-2-2-3-synthetic-spreads	MUST	EPUB creators MUST use one of the following values with the rendition:spread property: none Do not incorporate spine items in a synthetic spread.
+x8-2-2-3-synthetic-spreads	MUST NOT	EPUB creators MUST NOT declare the rendition:spread property more than once.
+x8-2-2-3-synthetic-spreads	MUST NOT	They also MUST NOT declare the property using the refines attribute .
+x8-2-2-3-1-synthetic-spread-overrides	MAY	EPUB creators MAY specify the following properties locally on spine itemref elements to override the global value for the given spine item: rendition:spread-auto Specifies the reading system determines when to render a synthetic spread for the spine item.
+x8-2-2-3-1-synthetic-spread-overrides	MUST NOT	EPUB creators MUST NOT use more than one of these overrides on any given spine item.
+x8-2-2-4-spread-placement	MAY	An EPUB creator MAY override this automatic population behavior and force reading systems to place a document in a particular viewport by specifying one of the following properties on its spine itemref element: rendition:page-spread-center The rendition:page-spread-center property is an alias of the spread-none property for centering a spine item.
+x8-2-2-4-spread-placement	SHOULD	To indicate that two consecutive pages represent a true spread, EPUB creators SHOULD use the rendition:page-spread-left and rendition:page-spread-right properties on the spine items for the two adjacent EPUB content documents, and omit the properties on spine items where one-up or two-up presentation is equally acceptable.
+x8-2-2-4-spread-placement	MUST NOT	EPUB creators MUST NOT declare more than one rendition:page-spread-* property, and/or their unprefixed equivalents, on any given spine item (e.g., it is valid to specify both " rendition:page-spread-left page-spread-left " in case reading systems only support one of properties).
+x8-2-2-6-content-document-dimensions	REQUIRED	Fixed-layout documents specify their initial containing block [ css2 ] in the manner applicable to their format: Expressing in XHTML For XHTML fixed-layout documents , the initial containing block [ css2 ] is obtained from the REQUIRED height and width definitions in a viewport meta tag , where: the height property MUST have as its value a positive number [ css2 ] or the keyword device-height ; and the width property MUST have as its value a positive number [ css2 ] or the keyword device-width .
+x8-2-2-6-content-document-dimensions	MUST	The height and width definitions MUST be specified in the first viewport meta tag in document order in the [ html ] head element.
+x8-2-2-6-content-document-dimensions	MUST NOT	EPUB creators MUST NOT specify more than one height or width definition within a viewport meta tag.
+x8-2-2-6-content-document-dimensions	MUST	Example 64 : Specifying the initial containing block in a viewport meta tag < html …> < head > … < meta name = "viewport" content = "width=1200, height=600" /> … </ head > … </ html > Expressing in SVG For SVG fixed-layout documents , the initial containing block&nbsp;[ css2 ] dimensions MUST be expressed using the viewBox attribute [ svg ].
+x8-3-1-the-rendition-flow-property	MAY	EPUB creators MAY indicate a preference for dynamic pagination or scrolling.
+x8-3-1-the-rendition-flow-property	MUST	EPUB creators MUST use one of the following values with the rendition:flow property: paginated Dynamically paginate all overflow content.
+x8-3-1-the-rendition-flow-property	SHOULD NOT	Note that EPUB creators SHOULD NOT create publications in which different resources have different block flow directions, as continuous scrolled rendition in EPUB reading systems would be problematic.
+x8-3-1-the-rendition-flow-property	MAY	In addition to using the rendition:flow property, EPUB creators MAY override this behavior through an appropriate style sheet declaration, if the reading system supports such overrides.
+x8-3-1-the-rendition-flow-property	MUST NOT	EPUB creators MUST NOT declare the rendition:flow property more than once.
+x8-3-1-the-rendition-flow-property	MUST NOT	They also MUST NOT declare the property using the refines attribute .
+x8-3-1-1-spine-overrides	MAY	EPUB creators MAY specify the following properties locally on spine itemref elements to override the global value for the given spine item: rendition:flow-auto Indicates no preference for overflow content handling by the EPUB creator.
+x8-3-1-1-spine-overrides	MUST NOT	EPUB creators MUST NOT use more than one of these overrides on any given spine item.
+x8-3-2-the-rendition-align-x-center-property	MUST NOT	The property MUST NOT be set globally for all EPUB content documents (i.e., in a meta element without a refines attribute ).
+x9-2-1-media-overlay-document-requirements	MUST	A media overlay document : MUST be valid to the media overlays schema as defined in G.3 Media overlays schema and conform to all content conformance constraints expressed in 9.2.2 Media overlay document definition .
+x9-2-1-media-overlay-document-requirements	MAY	MAY refer to more than one EPUB content document , but more than one media overlay document MUST NOT reference the same EPUB content document.
+x9-2-2-1-the-smil-element	REQUIRED	Element Name: smil Usage: REQUIRED root element [ xml ] of the media overlay document.
+x9-2-2-1-the-smil-element	MUST	This attribute MUST have the value " 3.0 ".
+x9-2-2-1-the-smil-element	MUST	id [optional] The ID [ xml ] of the element, which MUST be unique within the document scope.
+x9-2-2-2-the-head-element	OPTIONAL	Element Name: head Usage: The head element is the OPTIONAL first child of the smil element.
+x9-2-2-2-the-head-element	OPTIONAL	Attributes: None Content Model: metadata [0 or 1] As this specification does not define any metadata properties that must occur in the media overlay document, the head element is OPTIONAL .
+x9-2-2-4-the-body-element	REQUIRED	Element Name: body Usage: The body element is a REQUIRED child of the smil element.
+x9-2-2-4-the-body-element	MUST	id [optional] The ID [ xml ] of the element, which MUST be unique within the document scope.
+x9-2-2-4-the-body-element	MUST	The value MUST be a path-relative-scheme-less-URL string , optionally followed by U+0023&nbsp;(#) and a URL-fragment string .
+x9-2-2-4-the-body-element	MUST	Content Model: In any order: seq [0 or more] par [0 or more] MUST include at least one par or seq .
+x9-2-2-5-the-seq-element	MAY	Element Name: seq Usage: One or more seq elements MAY occur as children of the body element and of the seq element.
+x9-2-2-5-the-seq-element	MUST	id [optional] The ID [ xml ] of the element, which MUST be unique within the document scope.
+x9-2-2-5-the-seq-element	MUST	The value MUST be a path-relative-scheme-less-URL string , optionally followed by U+0023&nbsp;(#) and a URL-fragment string .
+x9-2-2-5-the-seq-element	MUST	Content Model: In any order: seq [0 or more] par [0 or more] MUST include at least one par or seq .
+x9-2-2-6-the-par-element	MAY	Element Name: par Usage: One or more par elements MAY occur as children of the body and seq elements.
+x9-2-2-6-the-par-element	MUST	id [optional] The ID [ xml ] of the element, which MUST be unique within the document scope.
+x9-2-2-7-the-text-element	REQUIRED	Element Name: text Usage: As a REQUIRED child of the par element.
+x9-2-2-7-the-text-element	MUST	The value MUST be a path-relative-scheme-less-URL string , optionally followed by U+0023&nbsp;(#) and a URL-fragment string .
+x9-2-2-7-the-text-element	MUST	id [optional] The ID [ xml ] of the element, which MUST be unique within the document scope.
+x9-2-2-8-the-audio-element	OPTIONAL	Element Name: audio Usage: An OPTIONAL child of the par element.
+x9-2-2-8-the-audio-element	MUST	Attributes: id [optional] The ID [ xml ] of the element, which MUST be unique within the document scope.
+x9-2-2-8-the-audio-element	MUST	The audio file MUST be one of the audio formats listed in the core media type resources table.
+x9-2-2-8-the-audio-element	MUST	MUST be a [ smil3 ] clock value .
+x9-2-2-8-the-audio-element	MUST	MUST be a [ smil3 ] clock value .
+x9-2-2-8-the-audio-element	MUST	The chronological offset of the terminating position MUST be after the starting offset specified in the clipBegin attribute.
+x9-3-1-introduction	OPTIONAL	The audio element src attribute similarly references the location of the corresponding audio clip and adds the OPTIONAL clipBegin and clipEnd attributes to indicate a specific offset within the clip.
+x9-3-2-1-overlay-structure	MUST	The seq element MUST contain an epub:textref attribute .
+x9-3-2-2-referencing-document-fragments	SHOULD	For XHTML and SVG content documents , the URL-fragment string SHOULD be a reference to a specific element via its ID, or an SVG Fragment Identifier [ svg ], respectively.
+x9-3-2-2-referencing-document-fragments	MAY	EPUB creators MAY use other fragment identifier schemes, but reading systems may not support such identifiers.
+x9-3-3-structural-semantics-in-overlays	MAY	To express structural semantics in media overlay documents , EPUB creators MAY specify the epub:type attribute on par , seq , and body elements.
+x9-3-3-structural-semantics-in-overlays	MAY	Media overlay documents MAY use the applicable vocabulary association mechanisms for the epub:type attribute to define additional semantics.
+x9-3-4-associating-style-information	MAY	EPUB creators MAY express visual rendering information for the currently playing EPUB content document element in a CSS Style Sheet using author-defined classes.
+x9-3-4-associating-style-information	MUST	When used, EPUB creators MUST declare the class names in the package document using the active-class and playback-active-class properties.
+x9-3-4-associating-style-information	MUST	EPUB creators MUST define exactly one CSS class name in each property they define.
+x9-3-4-associating-style-information	MUST	Each property MUST define a valid CSS class name not including any selectors [ css2 ].
+x9-3-4-associating-style-information	MAY	EPUB creators MAY define any CSS properties for the specified CSS classes but must ensure that each EPUB content document with an associated media overlay document includes a CSS stylesheet (either embedded or linked) containing the class definitions.
+x9-3-4-associating-style-information	MUST NOT	EPUB creators MUST NOT use the active-class and playback-active-class properties in conjunction with a refines attribute as they always apply to the entire EPUB publication .
+x9-3-5-1-including-media-overlays	MUST	If an EPUB content document is wholly or partially referenced by a media overlay document , then its manifest item element MUST specify a media-overlay attribute.
+x9-3-5-1-including-media-overlays	MUST	The attribute MUST reference the ID [ xml ] of the manifest item for the corresponding media overlay document.
+x9-3-5-1-including-media-overlays	MUST	EPUB creators MUST only specify the media-overlay attribute on manifest item elements that reference EPUB content documents.
+x9-3-5-1-including-media-overlays	MUST	Manifest items for media overlay documents MUST have the media type application/smil+xml .
+x9-3-5-2-overlays-package-metadata	MUST	EPUB creators MUST specify the duration of the entire EPUB publication in the package document using a meta element with the duration property .
+x9-3-5-2-overlays-package-metadata	MUST	In addition, EPUB creators MUST provide the duration of each media overlay document .
+x9-3-5-2-overlays-package-metadata	MUST	EPUB creators MUST use the refines attribute to associate each duration declaration to the corresponding manifest item .
+x9-3-5-2-overlays-package-metadata	SHOULD	The sum of the durations for each media overlay document SHOULD equal the total duration plus or minus one second.
+x9-3-5-2-overlays-package-metadata	MAY	EPUB creators MAY also specify narrator information in the package document, as well as author-defined CSS class names to apply to the currently playing EPUB content document element.
+x9-4-1-skippability	MAY	EPUB creators MAY use the following semantics to enable skippability: footnote [ epub-ssv-11 ] endnote [ epub-ssv-11 ] pagebreak [ epub-ssv-11 ] This list is non-exhaustive, however.
+x9-4-2-escapability	MAY	EPUB creators MAY use the following semantics to enable escapability: table [ epub-ssv-11 ] list [ epub-ssv-11 ] figure [ epub-ssv-11 ] aside [ epub-ssv-11 ] This list is non-exhaustive list, however.
+x11-3-recommendations	SHOULD NOT	Ideally, EPUB creators SHOULD NOT track their users, but this is not realistic for all types of publishing.
+x11-3-recommendations	SHOULD	When EPUB creators have to track users, they SHOULD obtain the approval of the user to collect information prior to opening the EPUB publication (e.g., in educational course work).
+x11-3-recommendations	SHOULD	If this is not possible, they SHOULD obtain permission when users access the EPUB publication for the first time.
+x11-3-recommendations	SHOULD	EPUB creators SHOULD also allow users to opt out of tracking, and provide users the ability to manage and delete any data that is collected about them.
+x11-3-recommendations	SHOULD NOT	Consequently, EPUB creators SHOULD NOT store sensitive user data in persistent storage.
+x11-3-recommendations	SHOULD	If EPUB creators must store sensitive data, they SHOULD encrypt the data to prevent trivial access to it in the case of an exploit.
+x11-3-recommendations	SHOULD	To maximally reduce security and privacy risks, EPUB creators SHOULD produce their EPUB publications with the goal of long-term preservation.
+a-1-under-implemented-features	MAY	If this specification designates a feature as under-implemented, EPUB creators MAY use the features as described.
+a-2-deprecated-features	SHOULD NOT	If this specification designates a feature as deprecated, EPUB creators SHOULD NOT use the feature in their EPUB publications.
+b-allowed-external-identifiers	MAY	[ xml ] EPUB creators MAY use these external identifiers only in publication resources with the listed media types [ rfc2046 ] specified in their manifest declarations.
+c-2-the-epub-type-attribute	MAY	EPUB creators MAY include unprefixed terms that are not part of this vocabulary, but the preferred method for adding custom semantics is to use prefixes for them.
+d-1-2-the-property-data-type	OPTIONAL	The property data type is a compact means of expressing a URL [ url ] and consists of an OPTIONAL prefix separated from a reference by a colon.
+d-1-3-default-vocabularies	MUST NOT	EPUB creators MUST NOT add a prefix to terms and properties from a default vocabulary.
+d-1-3-default-vocabularies	MUST NOT	EPUB creators MUST NOT assign a prefix to the URLs associated with these vocabularies using the prefix attribute.
+d-1-4-the-prefix-attribute	MUST	; &nbsp; space = #x20 ; &nbsp; whitespace = (#x20 | #x9 | #xD | #xA) ; &nbsp; With the exception of reserved prefixes , EPUB creators MUST declare all prefixes used in a document.
+d-1-4-the-prefix-attribute	MUST	EPUB creators MUST only specify the prefix attribute on the root element [ xml ] of the respective format.
+d-1-4-the-prefix-attribute	MUST	< package … prefix = "foaf: http://xmlns.com/foaf/spec/ dbp: http://dbpedia.org/ontology/" > … </ package > EPUB creators MUST declare the attribute in the namespace http://www.idpf.org/2007/ops in EPUB content documents and media overlay documents .
+d-1-4-the-prefix-attribute	MUST	< html … prefix = "…" xmlns:epub = "http://www.idpf.org/2007/ops" epub:prefix = "…" > … </ html > Note that for SVG embedded by inclusion , prefixes MUST be declared on the [ html ] root html element.
+d-1-4-the-prefix-attribute	MUST NOT	To avoid conflicts, EPUB creators MUST NOT use the prefix attribute to declare a prefix that maps to a default vocabulary .
+d-1-4-the-prefix-attribute	MUST NOT	EPUB creators MUST NOT declare the prefix '_' as this specification reserves this prefix for future compatibility with RDFa [ rdfa-core ] processing.
+d-1-4-the-prefix-attribute	MUST NOT	For future compatibility with alternative serializations of the package document, EPUB creators MUST NOT declare a prefix for the Dublin Core /elements/1.1/ namespace [ dcterms ].
+d-1-4-the-prefix-attribute	MUST	EPUB creators MUST use only the [ dcterms ] elements allowed in the package document metadata .
+d-1-5-reserved-prefixes	MAY	EPUB creators MAY use reserved prefixes in attributes that expect a property value without declaring them in a prefix attribute .
+d-1-5-reserved-prefixes	SHOULD NOT	EPUB creators SHOULD NOT override reserved prefixes in the prefix attribute .
+d-1-5-reserved-prefixes	MAY	The reserved prefixes an EPUB creators can use depends on the context: Package document EPUB creators MAY use the following prefixes in package document attributes without having to declare them.
+d-1-5-reserved-prefixes	MAY	Prefix URL a11y http://www.idpf.org/epub/vocab/package/a11y/# dcterms http://purl.org/dc/terms/ marc http://id.loc.gov/vocabulary/ media http://www.idpf.org/epub/vocab/overlays/# onix http://www.editeur.org/ONIX/book/codelists/current.html# rendition http://www.idpf.org/vocab/rendition/# schema http://schema.org/ xsd http://www.w3.org/2001/XMLSchema# Structural Semantics EPUB creators MAY use the following reserved prefixes in the epub:type attribute without having to declare them.
+d-2-property-field-definitions	REQUIRED	The fields in the vocabulary definition tables have the following implicit requirements: Allowed Values Specifies the REQUIRED type of value using [ xmlschema-2 ] datatypes.
+d-2-property-field-definitions	MAY	Applies To Specifies which publication resource type(s) EPUB creators MAY specify the property on.
+d-2-property-field-definitions	MAY	Cardinality Specifies the number of times EPUB creators MAY specify the property, whether globally or attached to another element or property.
+d-2-property-field-definitions	MUST	Properties with a minimum cardinality of one MUST be specified.
+d-2-property-field-definitions	MAY	Extends Identifies what EPUB creators MAY associate the property with.
+d-2-property-field-definitions	MUST	Name Specifies the name of the property as it MUST appear in the metadata.
+d-3-meta-properties-vocabulary	MUST	Unless indicated otherwise in its "Extends" field, the properties defined in this section are used to define subexpressions : in other words, a meta element carrying a property defined in this section MUST have a refines attribute referencing a resource or expression being augmented.
+d-3-1-alternate-script	MUST NOT	The language tags of the alternate-script property and its associated property&nbsp;— as expressed by their respective in-scope xml:lang attributes&nbsp;— MUST NOT be the same.
+d-3-3-belongs-to-collection	MAY	An EPUB publication MAY belong to one or more collections.
+d-3-3-belongs-to-collection	SHOULD	To allow reading systems to organize collections and avoid naming collisions (e.g., unrelated collections might share a similar name, or different editions of a collection could be released), EPUB creators SHOULD provide an identifier that uniquely identifies the instance of the collection.
+d-3-3-belongs-to-collection	MAY	The collection MAY more precisely define its nature by attaching a collection-type property.
+d-3-3-belongs-to-collection	MAY	The position of the EPUB publication within the collection MAY be provided by attaching a group-position property .
+d-3-4-collection-type	SHOULD	When the collection-type value is drawn from a code list or other formal enumeration, EPUB creators SHOULD attach a scheme attribute to identify its source.
+d-3-8-identifier-type	SHOULD	When the identifier-type value is drawn from a code list or other formal enumeration, EPUB creators SHOULD attach a scheme attribute to identify its source.
+d-3-10-role	SHOULD	When the role value is drawn from a code list or other formal enumeration, EPUB creators SHOULD attach a scheme attribute to identify its source.
+d-3-13-title-type	SHOULD	When the title-type value is drawn from a code list or other formal enumeration, EPUB creators SHOULD attach a scheme attribute to identify its source.
+d-3-13-title-type	SHOULD	When a scheme is not specified, reading systems SHOULD recognize the following title type values: main , subtitle , short , collection , edition and expanded .
+d-4-1-1-alternate	MUST NOT	It differs as follows: It MUST NOT be paired with other keywords.
+d-4-1-1-alternate	MUST NOT	MUST NOT be used when the refines attribute is present.
+d-4-1-5-record	MUST	The media type of the record MUST be identified in the media-type attribute when this keyword is specified.
+d-4-1-5-record	MUST NOT	MUST NOT be used when the refines attribute is present.
+d-4-1-6-voicing	MUST	The media type of the audio file MUST be identified in the media-type attribute when this keyword is specified.
+d-4-1-6-voicing	MUST	The refines attribute MUST be present when this value is used.
+d-5-1-custom-rendering-properties	MAY	To facilitate this experimentation, EPUB creators MAY include custom properties and spine overrides for use in the package document provided they do not use the rendition: prefix.
+d-6-6-svg	MUST	This property MUST be set when SVG markup is included directly in the resource and MAY be set when the SVG is referenced from the resource (e.g., from an [ html ] img , object or iframe element).
+d-8-2-duration	MUST	Allowed value(s): MUST be a [ smil3 ] clock value .
+f-2-syntax	MUST	For fixed-layout documents , a viewport meta tag [ html ] MUST have name and content attributes that conform to the following definition: name The value of the name attribute [ html ] after whitespace normalization &nbsp;[ xml ] MUST be viewport .
+f-2-syntax	MUST	content The value of the content attribute [ html ] after whitespace normalization &nbsp;[ xml ] MUST be of the following form: (EBNF productions ISO/IEC 14977 ) All terminal symbols are in the Unicode Block 'Basic Latin' (U+0000 to U+007F).
+f-2-syntax	MUST NOT	; sep = sep-char , { sep-char } ; sep-char = ( ";" | "," | space ) ; assign = [ space ], "=", [ space ] ; space = #x20 ; The only restriction on property names and values is that they MUST NOT contain separator characters or the assignment character .
+f-2-syntax	MAY	EPUB creators MAY include any whitespace characters [ xml ] in the authored tag so long as the result is valid to this definition.
+x1-3-conformance	MAY	The key words MAY , MUST , MUST NOT , OPTIONAL , RECOMMENDED , SHOULD , and SHOULD NOT in this document are to be interpreted as described in BCP 14 [ RFC2119 ] [ RFC8174 ] when, and only when, they appear in all capitals, as shown here.
+x2-1-requirements	MUST	To be conformant with this specification, reading systems MUST support all required features as well as all applicable conditionally-required features (e.g., to support image rendering if the reading system has a viewport ) as defined in their respective sections.
+x2-1-requirements	MUST	When supporting recommended and optional features, reading systems MUST meet all normative requirements as defined in their respective sections.
+x2-1-requirements	MUST	Reading systems MUST meet these alternative requirements when not supporting a feature.
+x3-publication-resource-processing	MUST	Reading systems MUST process publication resources [ epub-33 ].
+x3-1-core-media-types	MUST	If a reading system has a viewport , it MUST support the image core media type resources [ epub-33 ].
+x3-1-core-media-types	MUST	If it has the capability to render prerecorded audio, it MUST support the audio core media type resources [ epub-33 ].
+x3-2-foreign-resources	MAY	Reading systems MAY support an arbitrary set of foreign resource types, and if a foreign resource is not supported, MUST process fallbacks as defined in foreign resources [ epub-33 ].
+x3-3-resource-locations	SHOULD	Reading systems SHOULD support remote resources , as defined in Resource locations [ epub-33 ].
+x3-3-resource-locations	SHOULD	To limit the risk of network attacks, reading systems SHOULD only load remote resources referenced via the https URI scheme [ rfc9110 ].
+x3-4-data-urls	MUST	Reading systems MUST prevent data URLs [ rfc2397 ] from opening in top-level browsing contexts &nbsp;[ html ], except when initiated through a reading system affordance such as a context menu.
+x3-4-data-urls	MUST	If a reading system does not use a top-level browsing context for top-level content documents , for example if the top-level content document is an SVG, it MUST also prevent data URLs from opening as though they are top-level content documents.
+x3-5-file-urls	MUST	Reading Systems MUST prevent access to resources referenced via file URLs&nbsp;[ rfc8089 ].
+x3-6-xml-processing	MUST	A reading system MUST use a non-validating XML processor&nbsp;[ xml ] that: does not read external DTD subsets&nbsp;[ xml ]; conforms to [ xml-names ].
+x3-7-internationalization	MUST	Furthermore, a reading system MUST also process the dir attribute&nbsp;[ epub-33 ] for the package document , where the base direction specified by dir applies to the element where it is specified, and to all elements in its content unless overridden with another instance of dir .
+x3-7-internationalization	MUST NOT	(See also 5.1 Base direction for further details.) In the absence of this information in a publication resource , reading systems MUST NOT assume either the language or the base direction of that resource from information expressed in the package document (i.e., in xml:lang and dir attributes, in hreflang attributes on link elements, or from dc:language elements [ epub-33 ]).
+x3-8-network-access	MAY	Reading systems MAY support network access to retrieve remote resources and to allow scripted content documents to communicate with web-hosted APIs and retrieve resources .
+x3-8-network-access	RECOMMENDED	If reading system developers allow network access, it is RECOMMENDED both that they: notify users when network activity occurs; and let users block access to the network (e.g., disable network access for the reading system globally or for a particular EPUB publication).
+x3-9-external-links	SHOULD	When a link has an http or https scheme [ url ], reading systems: SHOULD obtain the user's consent before opening the link.
+x3-9-external-links	SHOULD	SHOULD open the link in a new browser instance to ensure that the browser's security and privacy controls are available to users.
+x3-9-external-links	SHOULD	For links that have schemes that require a helper application to load, reading systems SHOULD obtain the user's consent and follow platform guidance for opening the helper application.
+x4-open-container-format-ocf-processing	MUST	Reading systems MUST process the EPUB container [ epub-33 ].
+x4-1-1-url-of-the-root-directory	MUST	Reading systems MUST assign a URL&nbsp;[ url ] to the root directory of the OCF abstract container .
+x4-1-1-url-of-the-root-directory	MUST	It is implementation specific, but the implementation MUST have the following properties: The result of parsing &nbsp;[ url ] " / " with the container root URL as base is the container root URL .
+x4-1-2-file-names	SHOULD	Although EPUB creators are required to follow various file name and file path restrictions [ epub-33 ] for maximum interoperability, reading systems SHOULD attempt to process file names and paths that do not adhere to these requirements.
+x4-1-3-meta-inf-directory	MUST	Container file ( container.xml ) A reading system MUST , by default, use the package document referenced the from first rootfile element [ epub-33 ] to render the EPUB publication .
+x4-1-3-meta-inf-directory	MAY	If the reading system recognizes a means of selecting from the other available options, it MAY choose a more appropriate package document.
+x4-1-3-meta-inf-directory	SHOULD	Metadata file ( metadata.xml ) Reading systems SHOULD ignore metadata.xml files [ epub-33 ] with unrecognized root elements.
+x4-1-3-meta-inf-directory	MUST NOT	Manifest file ( manifest.xml ) Reading systems MUST NOT use ancillary manifest information contained in the ZIP archive or in the manifest.xml file [ epub-33 ] for processing an EPUB publication .
+x4-1-3-meta-inf-directory	MUST	Signature file ( signatures.xml ) Before computing the digest used to validate the signature in the signatures.xml file [ epub-33 ], reading systems MUST decrypt any data encrypted after signing — data encrypted before signing MUST NOT be decrypted.
+x4-1-3-meta-inf-directory	MUST NOT	Other files Reading systems MUST NOT fail when encountering configuration files in the META-INF directory not listed in Reserved files [ epub-33 ].
+x4-2-ocf-zip-container	MUST	A reading system: MUST treat any OCF ZIP container that splits the content into segments&nbsp;[ zip ] as in error.
+x4-2-ocf-zip-container	MUST	MUST treat any OCF ZIP container that uses compression techniques other than Deflate [ rfc1951 ] as in error.
+x4-2-ocf-zip-container	MUST	MUST support the ZIP64 extensions defined as "Version 1" [ zip ].
+x4-2-ocf-zip-container	MUST	MUST treat an OCF ZIP container that uses [ zip ] encryption features as in error.
+x4-2-ocf-zip-container	MAY	MAY generate a physical directory for the root directory of the OCF abstract container if it unzips the contents.
+x4-2-ocf-zip-container	MUST	With respect to specific fields in the OCF ZIP container archive, the reading system: MUST treat version needed to extract field values other than 10 , 20 or 45 in the local file header table [ zip ] as being in error.
+x4-2-ocf-zip-container	MUST	MUST treat compression method field values other than 0 or 8 in the local file header table [ zip ] as being in error.
+x4-2-ocf-zip-container	MUST	MUST treat OCF ZIP containers with an Archive decryption header or an Archive extra data record [ zip ] as being in error.
+x4-3-font-obfuscation	SHOULD	Reading systems SHOULD support deobfuscation of fonts as defined in Font obfuscation [ epub-33 ].
+x5-package-document-processing	MUST	Reading systems MUST process the package document [ epub-33 ].
+x5-1-base-direction	MUST	If the dir attribute [ epub-33 ] is set and indicates a base direction of ltr or rtl , reading systems MUST override the bidi algorithm per the higher-level protocols defined in [ bidi ], setting the paragraph embedding level to 0 if the base direction is ltr , or 1 if the base direction is rtl .
+x5-1-base-direction	MUST	Otherwise the base direction is auto , in which case reading systems MUST determine the text's direction by applying the Unicode Bidi Algorithm, beginning with Rule P2 of [ bidi ].
+x5-2-unique-identifier	SHOULD NOT	Reading systems SHOULD NOT depend on the unique identifier being unique to one and only one EPUB publication .
+x5-3-metadata	MUST	Whitespace Reading systems MUST strip and collapse ASCII whitespace &nbsp;[ infra ] from Dublin Core [ dcterms ] and meta element values [ epub-33 ] before processing.
+x5-3-metadata	SHOULD	The dc:identifier element To determine whether the value of a dc:identifier element [ epub-33 ] conforms to an established system or has been granted by an issuing authority, reading systems SHOULD check for an identifier-type property [ epub-33 ].
+x5-3-metadata	MUST	The dc:title element Reading systems MUST recognize the first dc:title element [ epub-33 ] in document order as the main title of the EPUB publication and present it to users before other title elements.
+x5-3-metadata	MUST	The dc:creator element When determining display priority, reading systems MUST use the document order of dc:creator elements [ epub-33 ] in the metadata section, where the first creator element encountered is the primary creator.
+x5-3-metadata	SHOULD	If a reading system exposes creator metadata to the user, it SHOULD include all the creators listed in the metadata section whenever possible (e.g., when not constrained by display considerations).
+x5-3-metadata	SHOULD	The meta element Reading systems SHOULD ignore all meta elements whose property attributes [ epub-33 ] define expressions they do not recognize.
+x5-3-metadata	MUST NOT	A reading system MUST NOT fail when encountering unknown expressions.
+x5-3-metadata	SHOULD	If a reading system does not recognize the scheme attribute [ epub-33 ] value, it SHOULD treat the value of the element as a string.
+x5-3-metadata	OPTIONAL	The link element Retrieval and support of linked resources is OPTIONAL .
+x5-4-manifest	MUST	Reading systems MUST ignore values of the properties attribute [ epub-33 ] they do not recognize.
+x5-4-manifest	SHOULD NOT	Reading systems SHOULD NOT use linked resources in the rendering of an EPUB publication due to the inherent limitations and risks involved (e.g., lack of information about the resource and how to process it, security risks from remotely-hosted sources, lack of fallbacks, etc.).
+x5-4-manifest	MUST	A reading system that does not support the MIME media type [ rfc2046 ] of a given publication resource MUST traverse the manifest fallback chain [ epub-33 ] until it identifies a supported publication resource to use in place of the unsupported resource.
+x5-4-manifest	MAY	If the reading system supports multiple publication resources in the fallback chain, it MAY select the resource to use based on the resource's properties attribute [ epub-33 ] values, otherwise it SHOULD honor the EPUB creator's preferred fallback order.
+x5-4-manifest	MUST	If a reading system does not support any resource in the fallback chain, it MUST alert the user that it could not display the content.
+x5-4-manifest	MAY	When manifest fallbacks [ epub-33 ] are provided for top-level content documents , reading systems MAY choose from the available options to find the optimal version to render in a given context (e.g., by inspecting the properties attribute for each).
+x5-4-manifest	MUST	A reading system MUST terminate the fallback chain at the first reference to a manifest item it has already encountered.
+x5-5-spine	MUST	Reading systems MUST provide a means of rendering an EPUB publication in the order defined in the spine element [ epub-33 ], which includes: recognizing the first primary (linear) itemref [ epub-33 ] as the beginning of the default reading order; and, rendering successive primary items in the order given in the spine .
+x5-5-spine	MAY	When a user traverses the default reading order defined in the spine element, a reading system MAY automatically skip non-linear itemref elements [ epub-33 ].
+x5-5-spine	MUST	When a user activates a hyperlink to a non-linear resource, however, reading systems MUST render the referenced resource or a designated fallback.
+x5-5-spine	MAY	Reading systems MAY also provide the option for users to skip non-linear content by default or not.
+x5-5-spine	MUST	If the EPUB creator has not specified the page-progression-direction attribute [ epub-33 ], the reading system MUST assume the value of default .
+x5-5-spine	MUST	If the page-progression-direction attribute has a value other than default , the reading system MUST ignore any directionality computed from pre-paginated XHTML content documents .
+x5-5-spine	MUST	Reading systems MUST ignore all values expressed in spine itemref properties attributes [ EPUB-33 ] that they do not recognize.
+x5-5-spine	MUST NOT	Reading systems MUST NOT skip spine references to duplicate manifest items [ EPUB-33 ] when rendering the linear reading order.
+x5-5-spine	MUST	The reading system MUST treat these as distinct items for user interface (UI) purposes (for example, each occurrence could be independently bookmarked or annotated).
+x5-5-spine	MUST	When a reading system follows a hyperlink to a resource referenced multiple times in the spine, the reading system MUST navigate to the first occurrence of the document in the linear reading order.
+x5-5-1-spine-overrides	MUST	When a spine itemref element's properties attribute overrides a global rendering property [ epub-33 ], reading systems MUST follow the requirements for the override's global value to display that spine item.
+x5-5-1-spine-overrides	MUST	If more than one override for the same property is specified in a properties attribute, reading systems MUST use only the first value.
+x5-6-collections	OPTIONAL	In the context of this specification, support for collections [ epub-33 ] in reading systems is OPTIONAL .
+x5-6-collections	MUST	Reading systems MUST ignore collection elements that define unrecognized roles.
+x5-7-legacy-features	MUST NOT	Reading systems MUST NOT support legacy features in content that conforms to this version of EPUB [ epub-33 ].
+x6-epub-content-document-processing	MAY	Unless stated otherwise in this specification, reading systems MAY support these restricted features.
+x6-1-xhtml-content-documents	MUST	Reading systems MUST process XHTML content documents [ epub-33 ].
+x6-1-xhtml-content-documents	MUST	Unless explicitly defined in this section as overridden, reading systems MUST process XHTML content documents using semantics defined by the [ html ] specification and honor any applicable user agent conformance constraints expressed therein.
+x6-1-1-1-rdfa	OPTIONAL	Reading system support for the attribute processing model [ rdfa-core ] is OPTIONAL .
+x6-1-1-4-custom-attributes	MAY	Reading systems MAY support custom attributes provided the attributes do not modify the requirements of this specification.
+x6-1-2-1-microdata	OPTIONAL	Reading system support for the attribute processing model is OPTIONAL , as is the conversion to JSON [ html ].
+x6-1-2-2-mathml	MUST	To support MathML [ mathml3 ] embedded in XHTML content documents , a reading system: MUST be an input-compliant processor for Presentation MathML , as defined in the [ mathml3 ] specification.
+x6-1-2-2-mathml	MUST	MUST , if it has a viewport , support visual rendering of Presentation MathML.
+x6-1-2-2-mathml	MAY	MAY support rendering of Content MathML found in annotation-xml elements [ mathml3 ].
+x6-1-2-3-embedded-svg	MUST	Reading systems MUST process SVG embedded in XHTML content documents as defined in 6.2 SVG content documents .
+x6-1-2-3-1-embedded-svg-and-css	MUST NOT	For the purposes of styling SVG embedded in XHTML content documents by reference , reading systems MUST NOT apply CSS style rules of the containing document to the referenced SVG document.
+x6-1-2-3-1-embedded-svg-and-css	MUST	For the purposes of styling SVG embedded in XHTML content documents by inclusion , reading systems MUST apply applicable CSS rules of the containing document to the included SVG elements.
+x6-1-2-4-form-submission	OPTIONAL	Reading system support for the submission of [ html ] form elements is OPTIONAL .
+x6-2-svg-content-documents	MUST	Reading systems MUST process SVG content documents [ epub-33 ].
+x6-2-svg-content-documents	MUST	To process SVG content documents and SVG embedded in XHTML content documents , a reading system: MUST process SVG content documents using semantics defined by the [ svg ] specification, and honor any applicable user agent conformance constraints expressed therein, unless explicitly defined by this specification as overridden.
+x6-2-svg-content-documents	MUST	MUST meet the conformance criteria defined in 6.4 Scripting .
+x6-2-svg-content-documents	MUST	MUST , if it has a viewport , support the visual rendering of SVG using CSS as defined in Styling [ svg ] and it SHOULD support all properties defined in the Property Index [ svg ].
+x6-2-svg-content-documents	MUST	In the case of embedded SVG, a reading system MUST also conform to the constraints defined in 6.1.2.3.1 Embedded SVG and CSS .
+x6-3-cascading-style-sheets-css	MUST	If a reading system has a viewport , it MUST support the visual rendering of XHTML content documents via CSS [ epub-33 ].
+x6-3-cascading-style-sheets-css	MUST	To support CSS, a reading system: MUST support the official definition of CSS as described in the [ csssnapshot ].
+x6-3-cascading-style-sheets-css	SHOULD	SHOULD support all applicable modules in [ csssnapshot ] that have reached at least Candidate Recommendation status [ w3cprocess ] (and are widely implemented).
+x6-3-cascading-style-sheets-css	MUST	MUST support [ truetype ], [ opentype ], [ woff ], and [ woff2 ] font resources referenced from @font-face rules [ css-fonts-4 ].
+x6-3-cascading-style-sheets-css	SHOULD	SHOULD support all prefixed properties defined in CSS Style Sheets — Prefixed properties [ epub-33 ].
+x6-3-cascading-style-sheets-css	SHOULD	SHOULD apply EPUB creator style sheets as written to EPUB content documents .
+x6-3-cascading-style-sheets-css	SHOULD NOT	SHOULD NOT override the EPUB creator's style sheets, but SHOULD do so in a way that preserves the Cascade when necessary: through a user agent style sheet, or [ html ] style attributes.
+x6-3-cascading-style-sheets-css	MAY	It MAY override parts of the EPUB creator's style sheet because of user interaction.
+x6-3-cascading-style-sheets-css	SHOULD	In addition to supporting CSS properties as defined above, a reading system's user agent style sheet SHOULD support the [ html ] suggested default rendering .
+x6-4-scripting	SHOULD	Reading systems SHOULD support scripting [ epub-33 ].
+x6-4-scripting	SHOULD	Reading system support for scripting depends on its usage context: Reading systems SHOULD support container-constrained scripting [ epub-33 ] in reflowable EPUB content documents .
+x6-4-scripting	SHOULD	Reading systems SHOULD support spine-level scripting [ epub-33 ] in fixed-layout documents [ epub-33 ].
+x6-4-scripting	SHOULD	Reading systems SHOULD support spine-level scripting in reflowable EPUB content documents that use the " scrolled-doc " or " scrolled-continuous " [ epub-33 ] presentation modes defined by the rendition:flow property .
+x6-4-scripting	MUST	Similarly, if it supports spine-level scripting in reflowable EPUB content documents, it MUST implement the " scrolled-doc " presentation mode and SHOULD implement the " scrolled-continuous " presentation mode.
+x6-4-scripting	MAY	Reading systems MAY support scripting in other contexts, but this specification does not address such scripting.
+x6-4-scripting	MAY	If a reading system supports scripting: It MAY render scripted content documents as an interactive, scripted user agent according to [ html ].
+x6-4-scripting	MUST	It MUST assign a unique origin &nbsp;[ html ], shared by all spine-level scripts of the EPUB publication .
+x6-4-scripting	MUST	That origin &nbsp;[ html ] MUST be unique for each user-specific instance of an EPUB publication in a reading system.
+x6-4-scripting	MUST NOT	It MUST NOT allow a container-constrained script to modify the [ dom ] of the host EPUB content document or other contents in the EPUB publication and MUST NOT allow it to manipulate the size of its containing rectangle .
+x6-4-scripting	MAY	See the dom-manipulation feature .) It MAY place additional limitations on the capabilities provided to scripts during execution (e.g., limiting networking).
+x6-4-scripting	MUST	It MUST extend the navigator object [ html ] with the epubReadingSystem interface defined in B.
+x6-4-scripting	MUST	It also MUST support the dom-manipulation and layout-change features defined in B.4.1.2 Features in container-constrained scripting contexts.
+x6-4-scripting	MUST	If a reading system does not support scripting, it MUST process fallbacks for scripted content as defined in Fallbacks for scripted content documents [ epub-33 ].
+x6-4-1-local-storage	MAY	Reading systems MAY block scripts from saving persistent data through cookies and web storage [ html ].
+x6-4-1-local-storage	SHOULD	Reading systems that allow local storage &nbsp;[ html ] SHOULD provide methods for users to inspect or delete that data.
+x6-4-2-event-model	SHOULD	Reading systems SHOULD follow the DOM Event model as per [ html ] and pass UI events to the scripting environment before performing any default action associated with these events.
+x7-navigation-document-processing	MUST	Reading systems MUST process EPUB navigation documents [ epub-33 ].
+x7-navigation-document-processing	MUST	To process the EPUB navigation document, a reading system: MUST provide users access to the links and headings in the toc nav element [ epub-33 ].
+x7-navigation-document-processing	SHOULD	SHOULD , when generating non-HTML based navigation widgets, replace unsupported non-text elements in headings and labels with their alternative text [ epub-33 ].
+x7-navigation-document-processing	SHOULD	If both alt and title attributes are present on an element, preference SHOULD be given to the alt attribute.
+x7-navigation-document-processing	MAY	If neither attribute is present, reading systems MAY provide their own text or ignore the element.
+x7-navigation-document-processing	SHOULD	SHOULD provide a method to navigate to the listed page breaks when a page-list nav element [ epub-33 ] is present.
+x7-navigation-document-processing	MAY	MAY provide users access to the links in the landmarks nav element [ epub-33 ] and MAY use the links to enable functionality in the application.
+x7-navigation-document-processing	MAY	MAY provide access to nav elements that do not specify an epub:type attribute or that declare an unknown value [ epub-33 ].
+x7-navigation-document-processing	MUST	MUST relocate the current reading position to the destination identified by an activated link when the link is to a publication resource .
+x7-navigation-document-processing	MUST NOT	MUST NOT show list item numbering on nav elements when presenting them outside of the spine, regardless of support for CSS, as the default display style of list items is equivalent to the list-style: none property [ csssnapshot ].).
+x7-navigation-document-processing	MUST	Reading systems MUST honor the above requirements irrespective of whether the EPUB navigation document is part of the spine .
+x8-1-fixed-layout-documents	MUST	Reading systems MUST support the rendering of fixed-layout documents [ epub-33 ].
+x8-1-1-1-the-rendition-layout-property	MUST	The default value reflowable MUST be assumed by EPUB reading systems as the global value if no meta element carrying the rendition:layout property occurs in the package document metadata [ epub-33 ].
+x8-1-1-1-the-rendition-layout-property	MUST NOT	When the rendition:layout property is set to pre-paginated , reading systems MUST NOT include space between the adjacent content slots when rendering synthetic spreads .
+x8-1-1-1-the-rendition-layout-property	MAY	The rendition:layout property values have the following processing requirements: reflowable Reading systems MAY apply dynamic pagination when rendering.
+x8-1-1-1-the-rendition-layout-property	MUST	pre-paginated Reading systems MUST produce exactly one page per spine itemref [ epub-33 ] when rendering.
+x8-1-1-2-the-rendition-orientation-property	MUST	The default value auto MUST be assumed by EPUB reading systems as the global value if no meta element carrying the rendition:orientation property occurs in the package document metadata [ epub-33 ].
+x8-1-1-2-the-rendition-orientation-property	SHOULD	landscape Reading systems that support multiple orientations SHOULD render EPUB content documents in landscape orientation.
+x8-1-1-2-the-rendition-orientation-property	SHOULD	portrait Reading systems that support multiple orientations SHOULD render EPUB content documents in portrait orientation.
+x8-1-1-3-the-rendition-spread-property	MUST NOT	The rendition:spread property values have the following processing requirements: none Reading systems MUST NOT incorporate spine items in a synthetic spread .
+x8-1-1-3-the-rendition-spread-property	SHOULD	Reading systems SHOULD create a single viewport positioned at the center of the screen.
+x8-1-1-3-the-rendition-spread-property	SHOULD	landscape Reading systems SHOULD render a synthetic spread for spine items only when the device is in landscape orientation.
+x8-1-1-3-the-rendition-spread-property	SHOULD	portrait (deprecated) Reading systems SHOULD treat the value " portrait " as a synonym of " both " and create spreads regardless of orientation.
+x8-1-1-3-the-rendition-spread-property	SHOULD	both Reading systems SHOULD render a synthetic spread regardless of device orientation.
+x8-1-1-3-the-rendition-spread-property	MAY	auto Reading systems MAY use synthetic spreads in specific or all device orientations as part of a content display area utilization optimization process.
+x8-1-1-4-the-rendition-page-spread-properties	SHOULD	The rendition:page-spread-left property [ epub-33 ] indicates that the given spine item SHOULD be rendered in the left-hand slot of a spread.
+x8-1-1-4-the-rendition-page-spread-properties	SHOULD	The rendition:page-spread-right property [ epub-33 ] indicates that the given spine item SHOULD be rendered in the right-hand slot of a spread.
+x8-1-1-4-the-rendition-page-spread-properties	MUST	The rendition:page-spread-* properties MUST take precedence over whatever value of the page-break-before property [ csssnapshot ] has been set for an XHTML content document .
+x8-1-1-4-the-rendition-page-spread-properties	SHOULD	When a reflowable spine item follows a pre-paginated one, the reflowable one SHOULD start on the next page — as defined by the page-progression-direction attribute [ epub-33 ] — when it lacks a rendition:page-spread-* property value.
+x8-1-1-4-the-rendition-page-spread-properties	MUST	Reading systems MUST honor rendition:page-spread-* properties on both reflowable and pre-paginated spine items (e.g., by inserting a blank page).
+x8-1-1-4-the-rendition-page-spread-properties	SHOULD	When a pre-paginated spine item follows a reflowable one, the pre-paginated one SHOULD start on the next page (as defined by the page-progression-direction attribute) when it lacks a rendition:page-spread-* property value.
+x8-1-1-4-the-rendition-page-spread-properties	SHOULD	When a reading system encounters two spine items that represent a true spread (i.e., two adjacent spine items with the rendition:page-spread-left and rendition:page-spread-right properties), it SHOULD create the spread with no space between the adjacent pages.
+x8-1-2-initial-containing-block-dimensions	MUST	XHTML Reading systems MUST create the initial containing block (ICB) using the width and height expressions declared in the viewport meta tag for XHTML content documents , as defined in Expressing in HTML &nbsp;[ epub-33 ].
+x8-1-2-initial-containing-block-dimensions	MUST	They MUST clip content positioned outside of the ICB.
+x8-1-2-initial-containing-block-dimensions	SHOULD	If the width or height values in the viewport meta tag contain a non-numeric character but start with a number (e.g., the value includes a unit of length declaration such as "500px"), the number prefix SHOULD be used as the pixel value, otherwise the value MUST be treated as invalid.
+x8-1-2-initial-containing-block-dimensions	SHOULD	Reading systems SHOULD attempt to extract width and height values from a viewport meta tag even if its syntax is invalid.
+x8-1-2-initial-containing-block-dimensions	MUST	Reading systems MUST use the first declaration of a width and height property in a viewport meta tag (i.e., ignore repeated declarations).
+x8-1-2-initial-containing-block-dimensions	MAY	If the viewport meta does not contain a width or a height value, or if these values are invalid, reading systems MAY supply the values.
+x8-1-2-initial-containing-block-dimensions	MUST	If an XHTML content document contains more than one viewport meta tags, reading systems MUST use the first in document order to obtain the height and width dimensions.
+x8-1-2-initial-containing-block-dimensions	MUST	Subsequent declarations MUST be ignored.
+x8-1-2-initial-containing-block-dimensions	MAY	When the ICB aspect ratio does not match the aspect ratio of the reading system content display area , reading systems MAY position the ICB inside the area to accommodate the user interface; in other words, added letter-boxing space MAY appear on either side (or both) of the content.
+x8-1-2-initial-containing-block-dimensions	MUST	SVG Reading systems MUST create the initial containing block (ICB) using the dimensions as defined in Expressing the ICB in SVG [ epub-33 ] to render SVG content documents .
+x8-1-3-viewport-rendering	SHOULD	When rendering fixed-layout documents , the default intent is that the content display area SHOULD occupy as much of the available viewport area as possible.
+x8-1-3-viewport-rendering	SHOULD NOT	Reading systems SHOULD NOT inject additional content such as border, margins, headers, or footers into the viewport.
+x8-2-reflowable-layouts	SHOULD	Reading systems SHOULD process the reflowable layout properties [ epub-33 ].
+x8-2-1-the-rendition-flow-property	SHOULD	If a reading system supports the specified rendering, it SHOULD use that method to handle overflow content, but MAY provide the option for users to override the requested rendering.
+x8-2-1-the-rendition-flow-property	MAY	Reading systems MAY support only this default value.
+x8-2-1-the-rendition-flow-property	SHOULD	The rendition:flow property values have the following processing requirements: paginated The reading system SHOULD dynamically paginate all overflow content.
+x8-2-1-the-rendition-flow-property	SHOULD	scrolled-continuous The reading system SHOULD render all EPUB content documents such that overflow content is scrollable, and SHOULD present the EPUB publication as one continuous scroll from spine item to spine item (except where locally overridden [ epub-33 ]).
+x8-2-1-the-rendition-flow-property	SHOULD	scrolled-doc The reading system SHOULD render all EPUB content documents such that users can scroll overflow content, and SHOULD present each spine item as a separate scrollable document.
+x8-2-1-the-rendition-flow-property	MAY	auto The reading system MAY render overflow content using its default method or a user preference, whichever is applicable.
+x8-2-1-the-rendition-flow-property	MUST	For the rendition:flow-scrolled-continuous property, the scroll direction MUST be defined relative to the block flow direction of the root element of the XHTML content document referenced by the itemref element [ epub-33 ].
+x8-2-1-the-rendition-flow-property	MUST	The scroll direction MUST be vertical if the block flow direction is downward (top-to-bottom).
+x8-2-1-the-rendition-flow-property	MUST	It MUST be horizontal if the block flow direction of the root element is rightward (left-to-right) or leftward (right-to-left).
+x8-2-1-the-rendition-flow-property	MUST	Reading systems MUST ignore the rendition:flow property and its overrides when processing pre-paginated spine items [ epub-33 ].
+x8-2-2-the-rendition-align-x-center-property	SHOULD	When the rendition:align-x-center property is set on a spine item, reading systems SHOULD render the content centered horizontally within the viewport or spread, as applicable.
+x8-2-2-the-rendition-align-x-center-property	MUST	For reflowable content, reading systems that support this property MUST center each virtual page.
+x8-2-2-the-rendition-align-x-center-property	MAY	Reading systems MAY render spine items by their own design.
+x8-3-the-viewport-meta-tag	MUST	Except when obtaining the initial containing block dimensions for fixed-layout documents , reading systems MUST ignore rendering instructions in viewport meta declarations .
+x8-4-custom-properties	MAY	Reading systems MAY support custom properties provided they do not introduce expressions that conflict behaviorally with the properties defined in the Package rendering vocabulary [ epub-33 ].
+x9-media-overlays-processing	SHOULD	Reading systems with the capability to render prerecorded audio SHOULD support media overlays [ epub-33 ].
+x9-media-overlays-processing	MUST	If a reading system does not support media overlays, it MUST ignore both: the media-overlay attribute on manifest item elements [ epub-33 ]; and item elements where the media-type attribute value equals application/smil+xml .
+x9-1-loading-the-media-overlay	MUST	When a reading system loads a package document , it MUST refer to the manifest item elements' [ epub-33 ] media-overlay attributes to discover the corresponding media overlays for EPUB content documents .
+x9-1-loading-the-media-overlay	MUST	Reading systems MUST support playback for XHTML content documents , and MAY support SVG content documents .
+x9-1-loading-the-media-overlay	MUST	Playback MUST start at the media overlay element which corresponds to the desired EPUB content document starting point.
+x9-1-loading-the-media-overlay	SHOULD	When the media overlay document finishes playing, the reading system SHOULD load the next EPUB content document (as specified in the package document spine ) and also load its corresponding media overlay document, provided that one is given.
+x9-2-1-timing-and-synchronization	MUST	Reading systems MUST render immediate children of the body element [ epub-33 ] in a sequence.
+x9-2-1-timing-and-synchronization	MUST	A seq element's [ epub-33 ] children MUST be rendered in sequence, and playback completes when the last child finishes playing.
+x9-2-1-timing-and-synchronization	MUST	Reading system MUST render a par element's [ epub-33 ] children in parallel (with each starting at the same time), and playback completes when all the children finish playing.
+x9-2-2-rendering-audio	MUST	When presented with a media overlay audio element [ EPUB-33 ], reading systems MUST play the audio resource referenced by the src attribute, starting at the clip offset time given by the clipBegin attribute and ending at the clip offset time given by the clipEnd attribute [ epub-33 ].
+x9-2-2-rendering-audio	MUST	In addition: If the EPUB creator has not specified a clipBegin attribute, reading systems MUST assume the value " 0 ".
+x9-2-2-rendering-audio	MUST	If the EPUB creator has not specified a clipEnd attribute, reading systems MUST assume the value to be the full duration of the physical media.
+x9-2-2-rendering-audio	MUST	If the value of clipEnd exceeds the full duration of the physical media, reading systems MUST assume its value to be the full duration of the physical media.
+x9-2-2-rendering-audio	SHOULD	User-controllable audio playback options SHOULD include timescale modification, in which the user can alter the playback rate without distorting the pitch.
+x9-2-3-rendering-epub-content-document-elements	SHOULD	When presented with a media overlay text element [ epub-33 ] whose src attribute contains a URL-fragment string referencing a specific part of an EPUB content document, reading systems SHOULD ensure the referenced portion is visible in the viewport .
+x9-2-3-rendering-epub-content-document-elements	MAY	In addition to [ html ] element ID references and SVG Fragment Identifiers [ svg ], reading systems MAY support other fragment identifier schemes.
+x9-2-3-rendering-epub-content-document-elements	SHOULD	During media overlays playback, reading systems with a viewport SHOULD add the class names given by the metadata properties active-class and playback-active-class [ epub-33 ] to the appropriate elements, when specified, in the EPUB content document .
+x9-2-3-rendering-epub-content-document-elements	SHOULD	Conversely, the class names SHOULD be removed when the playback state changes, as described in Associating style information [ epub-33 ].
+x9-2-3-rendering-epub-content-document-elements	OPTIONAL	The active-class and playback-active-class metadata properties are OPTIONAL , and if omitted, reading system behavior is implementation-specific.
+x9-3-1-navigation	MUST	If the user pauses synchronized playback and navigates to a different part of the EPUB publication , synchronized playback MUST resume at that point.
+x9-3-3-text-to-speech	SHOULD	When a media overlay text element with no audio [ epub-33 ] sibling element references text within the target EPUB content document , reading systems capable of text-to-speech (TTS) playback SHOULD render the referenced text using TTS.
+x9-3-3-text-to-speech	SHOULD	Reading systems SHOULD use the speech-related information provided in the target EPUB content document to play the audio stream as part of the media overlay rendering.
+x9-4-1-skippability	SHOULD	Reading systems SHOULD use the semantic information provided by media overlay elements' epub:type attribute to offer users the option of skipping content.
+x9-4-1-skippability	MUST	When skipping of content is enabled, reading systems MUST suppress playback of any par and seq elements whose epub:type attribute contains a semantic that matches a skippable structure.
+x9-4-2-escapability	SHOULD	While playing media overlays, reading systems SHOULD offer users the option to leave ("escape") escapable structures [ epub-33 ], which are determined by the presence of an epub:type attribute [ epub-33 ] with a value from the escapable structures list.
+x9-4-2-escapability	MUST	If a user opts to escape from an escapable structure, then the reading system MUST continue playback with the next sequential element after the structure.
+x10-processing-structural-semantics	MAY	Reading systems MAY support structural semantics [ epub-33 ] in EPUB content documents .
+x10-processing-structural-semantics	MAY	When processing the epub:type attribute, a reading system: MAY obtain an expanded URL for each value.
+x10-processing-structural-semantics	MUST	MUST ignore the terms if used on an element whose usage is not allowed in the definition of epub:type &nbsp;[ epub-33 ].
+x10-processing-structural-semantics	MAY	MAY associate behaviors with none, some, or all of the terms defined in the default vocabulary [ epub-33 ].
+x10-processing-structural-semantics	MAY	MAY associate behaviors with terms from other vocabularies.
+x11-processing-property-values	MAY	Reading systems MAY support the vocabulary association mechanisms for processing property data type values [ epub-33 ].
+x11-processing-property-values	MAY	Reading systems that do not support the [ epub-33 ] vocabulary association mechanisms MAY process property values as plain string values [ infra ].
+x12-backward-compatibility	MUST	Reading systems MUST attempt to process an EPUB publication whose package document version attribute [ epub-33 ] is less than " 3.0 ".
+x12-backward-compatibility	SHOULD	Reading systems SHOULD support such EPUB publications as defined by those specifications.
+x13-forward-compatibility	SHOULD	Reading systems SHOULD attempt to process an EPUB publication whose package document version attribute [ epub-33 ] is greater than " 3.0 ".
+x15-3-recommendations	SHOULD	They SHOULD also allow personalization and control over this information.
+x15-3-recommendations	SHOULD	If a reading system allows users to store persistent data, especially personally identifiable information, it SHOULD treat that data as sensitive and not allow access to it by third parties.
+x15-3-recommendations	SHOULD	In these cases, the reading system SHOULD identify the data being collected, how it is used, and allow for user opt-outs (retailers may choose to inform users by other means, however, such as when a user creates an account on their web site).
+x15-3-recommendations	RECOMMENDED	Anonymization of any collected data is RECOMMENDED for the privacy and the security of the user and reading system.
+x15-3-recommendations	RECOMMENDED	In these cases, anonymization is also RECOMMENDED .
+x15-3-recommendations	SHOULD	Reading systems also SHOULD inform users of what data is needed, what it is to be used for, and to provide methods to opt-out.
+x15-3-recommendations	SHOULD	Reading systems SHOULD treat content from any new source, including from an integrated bookstore, as insecure (e.g., prompt users to allow scripting and network access the first time the source is accessed).
+x15-3-recommendations	SHOULD	If a reading system allows users to load their own content (e.g., through the process of "sideloading"), each instance SHOULD be treated as insecure.
+x15-3-recommendations	SHOULD NOT	When processing XML documents, a reading system SHOULD NOT resolve external identifiers in DOCTYPE, ENTITY and NOTATION declarations&nbsp;[ xml ].
+x15-3-recommendations	SHOULD	Reading systems SHOULD also consider security risks related to internal or external XML entities like, for example, DoS attacks also known as "Billion laughs attacks" or "XML external entity attacks" .
+a-unsupported-features	MAY	reading systems MAY support deprecated features [ epub-33 ].
+b-2-description	MUST	Reading systems MUST expose the epubReadingSystem object on the navigator object of all loaded scripted content documents, including any nested container-constrained scripting contexts [ epub-33 ].
+b-2-description	MUST	Reading systems MUST ensure that the epubReadingSystem object is available no later than when the DOMContentLoaded event is triggered [ html ].
+b-4-1-1-description	MUST	If a reading system supports a feature defined in this specification, it MUST ignore any supplied version parameter and return a true value.
+b-4-1-2-features	MUST	The following table lists the set of features that reading systems that support the epubReadingSystem object MUST recognize.
+b-4-1-2-features	MUST	When the features are queried from the hasFeature method, reading systems MUST return a boolean value indicating their support.
+b-4-1-2-features	MAY	Reading system developers MAY add additional features, but future versions of this specification could append to this list in ways that might conflict or be incompatible with any such custom additions.

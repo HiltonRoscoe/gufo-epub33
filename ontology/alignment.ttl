@@ -1,0 +1,23 @@
+@prefix epub:   <https://hiltonroscoe.com/ns/gufo/epub33#> .
+@prefix html:   <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix smil:   <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix uri:    <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix bcp47:  <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc:     <http://purl.org/dc/elements/1.1/> .
+
+# T2 alignments. This module does not import the other ontologies.
+# markup:alignsWith is the only alignment property, declared by markup.
+
+<https://hiltonroscoe.com/ns/gufo/epub33#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/epub33#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-EPUB 3.3 alignment"@en ;
+    rdfs:comment "Same-idea alignments whose owner axioms are not all true of the EPUB class. No subclass. No import of the other ontology."@en .
+
+epub:XhtmlContentDocument markup:alignsWith html:HtmlDocument .
+epub:MediaOverlay markup:alignsWith smil:SmilDocument .
+epub:ContentUrl markup:alignsWith uri:URI .
+epub:LanguageTag markup:alignsWith bcp47:LanguageTag .

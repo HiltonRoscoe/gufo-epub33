@@ -1,0 +1,3505 @@
+@prefix epub: <https://hiltonroscoe.com/ns/gufo/epub33#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/epub33#clauses> a owl:Ontology ;
+    dc:title "gUFO-EPUB 3.3 clause manifest"@en ;
+    rdfs:comment "Heading manifest for the two pinned recommendations. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+epub:Clause_epub33_title a cov:Clause ;
+    cov:clauseNumber "epub33:title" ;
+    cov:clauseTitle "EPUB 3.3" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false .
+
+epub:Clause_epub33_abstract a cov:Clause ;
+    cov:clauseNumber "epub33:abstract" ;
+    cov:clauseTitle "Abstract" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_epub33_sotd a cov:Clause ;
+    cov:clauseNumber "epub33:sotd" ;
+    cov:clauseTitle "Status of This Document" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_epub33_table_of_contents a cov:Clause ;
+    cov:clauseNumber "epub33:table-of-contents" ;
+    cov:clauseTitle "Table of Contents" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_epub33_x1_introduction a cov:Clause ;
+    cov:clauseNumber "epub33:x1-introduction" ;
+    cov:clauseTitle "1. Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_epub33_x1_1_overview a cov:Clause ;
+    cov:clauseNumber "epub33:x1-1-overview" ;
+    cov:clauseTitle "1.1 Overview" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_x1_introduction .
+
+epub:Clause_x1_2_organization a cov:Clause ;
+    cov:clauseNumber "x1-2-organization" ;
+    cov:clauseTitle "1.2 Organization" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_x1_introduction .
+
+epub:Clause_x1_3_relationship_to_other_specifications a cov:Clause ;
+    cov:clauseNumber "x1-3-relationship-to-other-specifications" ;
+    cov:clauseTitle "1.3 Relationship to other specifications" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_x1_introduction .
+
+epub:Clause_x1_3_1_relationship_to_html a cov:Clause ;
+    cov:clauseNumber "x1-3-1-relationship-to-html" ;
+    cov:clauseTitle "1.3.1 Relationship to HTML" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x1_3_relationship_to_other_specifications .
+
+epub:Clause_x1_3_2_relationship_to_svg a cov:Clause ;
+    cov:clauseNumber "x1-3-2-relationship-to-svg" ;
+    cov:clauseTitle "1.3.2 Relationship to SVG" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x1_3_relationship_to_other_specifications .
+
+epub:Clause_x1_3_3_relationship_to_css a cov:Clause ;
+    cov:clauseNumber "x1-3-3-relationship-to-css" ;
+    cov:clauseTitle "1.3.3 Relationship to CSS" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x1_3_relationship_to_other_specifications .
+
+epub:Clause_x1_3_4_relationship_to_mathml a cov:Clause ;
+    cov:clauseNumber "x1-3-4-relationship-to-mathml" ;
+    cov:clauseTitle "1.3.4 Relationship to MathML" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x1_3_relationship_to_other_specifications .
+
+epub:Clause_x1_3_5_relationship_to_smil a cov:Clause ;
+    cov:clauseNumber "x1-3-5-relationship-to-smil" ;
+    cov:clauseTitle "1.3.5 Relationship to SMIL" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x1_3_relationship_to_other_specifications .
+
+epub:Clause_x1_3_6_relationship_to_url a cov:Clause ;
+    cov:clauseNumber "x1-3-6-relationship-to-url" ;
+    cov:clauseTitle "1.3.6 Relationship to URL" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x1_3_relationship_to_other_specifications .
+
+epub:Clause_x1_4_terminology a cov:Clause ;
+    cov:clauseNumber "x1-4-terminology" ;
+    cov:clauseTitle "1.4 Terminology" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_x1_introduction .
+
+epub:Clause_x1_5_conformance a cov:Clause ;
+    cov:clauseNumber "x1-5-conformance" ;
+    cov:clauseTitle "1.5 Conformance" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_x1_introduction .
+
+epub:Clause_x1_6_authoring_shorthands a cov:Clause ;
+    cov:clauseNumber "x1-6-authoring-shorthands" ;
+    cov:clauseTitle "1.6 Authoring shorthands" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_x1_introduction .
+
+epub:Clause_x2_epub_publication_conformance a cov:Clause ;
+    cov:clauseNumber "x2-epub-publication-conformance" ;
+    cov:clauseTitle "2. EPUB publication conformance" ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_x2_1_conformance_checking a cov:Clause ;
+    cov:clauseNumber "x2-1-conformance-checking" ;
+    cov:clauseTitle "2.1 Conformance checking" ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x2_epub_publication_conformance .
+
+epub:Clause_x3_publication_resources a cov:Clause ;
+    cov:clauseNumber "x3-publication-resources" ;
+    cov:clauseTitle "3. Publication resources" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_x3_1_introduction a cov:Clause ;
+    cov:clauseNumber "x3-1-introduction" ;
+    cov:clauseTitle "3.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x3_publication_resources .
+
+epub:Clause_x3_1_1_the_manifest_plane a cov:Clause ;
+    cov:clauseNumber "x3-1-1-the-manifest-plane" ;
+    cov:clauseTitle "3.1.1 The manifest plane" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_1_introduction .
+
+epub:Clause_x3_1_2_the_spine_plane a cov:Clause ;
+    cov:clauseNumber "x3-1-2-the-spine-plane" ;
+    cov:clauseTitle "3.1.2 The spine plane" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_1_introduction .
+
+epub:Clause_x3_1_3_the_content_plane a cov:Clause ;
+    cov:clauseNumber "x3-1-3-the-content-plane" ;
+    cov:clauseTitle "3.1.3 The content plane" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_1_introduction .
+
+epub:Clause_x3_2_core_media_types a cov:Clause ;
+    cov:clauseNumber "x3-2-core-media-types" ;
+    cov:clauseTitle "3.2 Core media types" ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resources .
+
+epub:Clause_x3_3_foreign_resources a cov:Clause ;
+    cov:clauseNumber "x3-3-foreign-resources" ;
+    cov:clauseTitle "3.3 Foreign resources" ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resources .
+
+epub:Clause_x3_4_exempt_resources a cov:Clause ;
+    cov:clauseNumber "x3-4-exempt-resources" ;
+    cov:clauseTitle "3.4 Exempt resources" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resources .
+
+epub:Clause_x3_5_resource_fallbacks a cov:Clause ;
+    cov:clauseNumber "x3-5-resource-fallbacks" ;
+    cov:clauseTitle "3.5 Resource fallbacks" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x3_publication_resources .
+
+epub:Clause_x3_5_1_manifest_fallbacks a cov:Clause ;
+    cov:clauseNumber "x3-5-1-manifest-fallbacks" ;
+    cov:clauseTitle "3.5.1 Manifest fallbacks" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_5_resource_fallbacks .
+
+epub:Clause_x3_5_2_intrinsic_fallbacks a cov:Clause ;
+    cov:clauseNumber "x3-5-2-intrinsic-fallbacks" ;
+    cov:clauseTitle "3.5.2 Intrinsic fallbacks" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x3_5_resource_fallbacks .
+
+epub:Clause_x3_5_2_1_html_audio_and_video_fallbacks a cov:Clause ;
+    cov:clauseNumber "x3-5-2-1-html-audio-and-video-fallbacks" ;
+    cov:clauseTitle "3.5.2.1 HTML audio and video fallbacks" ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_5_2_intrinsic_fallbacks .
+
+epub:Clause_x3_5_2_2_html_img_fallbacks a cov:Clause ;
+    cov:clauseNumber "x3-5-2-2-html-img-fallbacks" ;
+    cov:clauseTitle "3.5.2.2 HTML img fallbacks" ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_5_2_intrinsic_fallbacks .
+
+epub:Clause_x3_5_2_3_html_script_element a cov:Clause ;
+    cov:clauseNumber "x3-5-2-3-html-script-element" ;
+    cov:clauseTitle "3.5.2.3 HTML script element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_5_2_intrinsic_fallbacks .
+
+epub:Clause_x3_6_resource_locations a cov:Clause ;
+    cov:clauseNumber "x3-6-resource-locations" ;
+    cov:clauseTitle "3.6 Resource locations" ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resources .
+
+epub:Clause_x3_7_data_urls a cov:Clause ;
+    cov:clauseNumber "x3-7-data-urls" ;
+    cov:clauseTitle "3.7 Data URLs" ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resources .
+
+epub:Clause_x3_8_file_urls a cov:Clause ;
+    cov:clauseNumber "x3-8-file-urls" ;
+    cov:clauseTitle "3.8 File URLs" ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resources .
+
+epub:Clause_x3_9_xml_conformance a cov:Clause ;
+    cov:clauseNumber "x3-9-xml-conformance" ;
+    cov:clauseTitle "3.9 XML conformance" ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resources .
+
+epub:Clause_x4_open_container_format_ocf a cov:Clause ;
+    cov:clauseNumber "x4-open-container-format-ocf" ;
+    cov:clauseTitle "4. Open Container Format (OCF)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_x4_1_introduction a cov:Clause ;
+    cov:clauseNumber "x4-1-introduction" ;
+    cov:clauseTitle "4.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_open_container_format_ocf .
+
+epub:Clause_x4_2_ocf_abstract_container a cov:Clause ;
+    cov:clauseNumber "x4-2-ocf-abstract-container" ;
+    cov:clauseTitle "4.2 OCF abstract container" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x4_open_container_format_ocf .
+
+epub:Clause_x4_2_1_introduction a cov:Clause ;
+    cov:clauseNumber "x4-2-1-introduction" ;
+    cov:clauseTitle "4.2.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_ocf_abstract_container .
+
+epub:Clause_x4_2_2_file_and_directory_structure a cov:Clause ;
+    cov:clauseNumber "x4-2-2-file-and-directory-structure" ;
+    cov:clauseTitle "4.2.2 File and directory structure" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_ocf_abstract_container .
+
+epub:Clause_x4_2_3_file_paths_and_file_names a cov:Clause ;
+    cov:clauseNumber "x4-2-3-file-paths-and-file-names" ;
+    cov:clauseTitle "4.2.3 File paths and file names" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_ocf_abstract_container .
+
+epub:Clause_x4_2_4_deriving_file_paths a cov:Clause ;
+    cov:clauseNumber "x4-2-4-deriving-file-paths" ;
+    cov:clauseTitle "4.2.4 Deriving file paths" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_ocf_abstract_container .
+
+epub:Clause_x4_2_5_urls_in_the_ocf_abstract_container a cov:Clause ;
+    cov:clauseNumber "x4-2-5-urls-in-the-ocf-abstract-container" ;
+    cov:clauseTitle "4.2.5 URLs in the OCF abstract container" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_ocf_abstract_container .
+
+epub:Clause_x4_2_6_meta_inf_directory a cov:Clause ;
+    cov:clauseNumber "x4-2-6-meta-inf-directory" ;
+    cov:clauseTitle "4.2.6 META-INF directory" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x4_2_ocf_abstract_container .
+
+epub:Clause_x4_2_6_1_inclusion_in_ocf_abstract_container a cov:Clause ;
+    cov:clauseNumber "x4-2-6-1-inclusion-in-ocf-abstract-container" ;
+    cov:clauseTitle "4.2.6.1 Inclusion in OCF abstract container" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_meta_inf_directory .
+
+epub:Clause_x4_2_6_2_parsing_urls_in_the_meta_inf_directory a cov:Clause ;
+    cov:clauseNumber "x4-2-6-2-parsing-urls-in-the-meta-inf-directory" ;
+    cov:clauseTitle "4.2.6.2 Parsing URLs in the META-INF directory" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_meta_inf_directory .
+
+epub:Clause_x4_2_6_3_reserved_files a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-reserved-files" ;
+    cov:clauseTitle "4.2.6.3 Reserved files" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x4_2_6_meta_inf_directory .
+
+epub:Clause_x4_2_6_3_1_container_file_container_xml a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-1-container-file-container-xml" ;
+    cov:clauseTitle "4.2.6.3.1 Container file ( container.xml )" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_1_1_the_container_element a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-1-1-the-container-element" ;
+    cov:clauseTitle "4.2.6.3.1.1 The container element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_1_2_the_rootfiles_element a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-1-2-the-rootfiles-element" ;
+    cov:clauseTitle "4.2.6.3.1.2 The rootfiles element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_1_3_the_rootfile_element a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-1-3-the-rootfile-element" ;
+    cov:clauseTitle "4.2.6.3.1.3 The rootfile element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_1_4_the_links_element a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-1-4-the-links-element" ;
+    cov:clauseTitle "4.2.6.3.1.4 The links element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_1_5_the_link_element a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-1-5-the-link-element" ;
+    cov:clauseTitle "4.2.6.3.1.5 The link element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_1_6_examples a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-1-6-examples" ;
+    cov:clauseTitle "4.2.6.3.1.6 Examples" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_2_encryption_file_encryption_xml a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-2-encryption-file-encryption-xml" ;
+    cov:clauseTitle "4.2.6.3.2 Encryption file ( encryption.xml )" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_2_1_the_encryption_element a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-2-1-the-encryption-element" ;
+    cov:clauseTitle "4.2.6.3.2.1 The encryption element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_2_2_order_of_compression_and_encryption a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-2-2-order-of-compression-and-encryption" ;
+    cov:clauseTitle "4.2.6.3.2.2 Order of compression and encryption" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_3_manifest_file_manifest_xml a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-3-manifest-file-manifest-xml" ;
+    cov:clauseTitle "4.2.6.3.3 Manifest file ( manifest.xml )" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_4_metadata_file_metadata_xml a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-4-metadata-file-metadata-xml" ;
+    cov:clauseTitle "4.2.6.3.4 Metadata file ( metadata.xml )" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_5_rights_management_file_rights_xml a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-5-rights-management-file-rights-xml" ;
+    cov:clauseTitle "4.2.6.3.5 Rights management file ( rights.xml )" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_6_digital_signatures_file_signatures_xml a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-6-digital-signatures-file-signatures-xml" ;
+    cov:clauseTitle "4.2.6.3.6 Digital signatures file ( signatures.xml )" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_2_6_3_6_1_the_signatures_element a cov:Clause ;
+    cov:clauseNumber "x4-2-6-3-6-1-the-signatures-element" ;
+    cov:clauseTitle "4.2.6.3.6.1 The signatures element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_2_6_3_reserved_files .
+
+epub:Clause_x4_3_ocf_zip_container a cov:Clause ;
+    cov:clauseNumber "x4-3-ocf-zip-container" ;
+    cov:clauseTitle "4.3 OCF ZIP container" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x4_open_container_format_ocf .
+
+epub:Clause_x4_3_1_introduction a cov:Clause ;
+    cov:clauseNumber "x4-3-1-introduction" ;
+    cov:clauseTitle "4.3.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_3_ocf_zip_container .
+
+epub:Clause_x4_3_2_zip_file_requirements a cov:Clause ;
+    cov:clauseNumber "x4-3-2-zip-file-requirements" ;
+    cov:clauseTitle "4.3.2 ZIP file requirements" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_3_ocf_zip_container .
+
+epub:Clause_x4_3_3_ocf_zip_container_media_type_identification a cov:Clause ;
+    cov:clauseNumber "x4-3-3-ocf-zip-container-media-type-identification" ;
+    cov:clauseTitle "4.3.3 OCF ZIP container media type identification" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_3_ocf_zip_container .
+
+epub:Clause_x4_4_font_obfuscation a cov:Clause ;
+    cov:clauseNumber "x4-4-font-obfuscation" ;
+    cov:clauseTitle "4.4 Font obfuscation" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x4_open_container_format_ocf .
+
+epub:Clause_x4_4_1_introduction a cov:Clause ;
+    cov:clauseNumber "x4-4-1-introduction" ;
+    cov:clauseTitle "4.4.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_4_font_obfuscation .
+
+epub:Clause_x4_4_2_limitations a cov:Clause ;
+    cov:clauseNumber "x4-4-2-limitations" ;
+    cov:clauseTitle "4.4.2 Limitations" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_4_font_obfuscation .
+
+epub:Clause_x4_4_3_obfuscation_key a cov:Clause ;
+    cov:clauseNumber "x4-4-3-obfuscation-key" ;
+    cov:clauseTitle "4.4.3 Obfuscation key" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_4_font_obfuscation .
+
+epub:Clause_x4_4_4_obfuscation_algorithm a cov:Clause ;
+    cov:clauseNumber "x4-4-4-obfuscation-algorithm" ;
+    cov:clauseTitle "4.4.4 Obfuscation algorithm" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_4_font_obfuscation .
+
+epub:Clause_x4_4_5_specifying_obfuscated_fonts a cov:Clause ;
+    cov:clauseNumber "x4-4-5-specifying-obfuscated-fonts" ;
+    cov:clauseTitle "4.4.5 Specifying obfuscated fonts" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_4_font_obfuscation .
+
+epub:Clause_x5_package_document a cov:Clause ;
+    cov:clauseNumber "x5-package-document" ;
+    cov:clauseTitle "5. Package document" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_x5_1_introduction a cov:Clause ;
+    cov:clauseNumber "x5-1-introduction" ;
+    cov:clauseTitle "5.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_package_document .
+
+epub:Clause_x5_2_parsing_urls_in_the_package_document a cov:Clause ;
+    cov:clauseNumber "x5-2-parsing-urls-in-the-package-document" ;
+    cov:clauseTitle "5.2 Parsing URLs in the package document" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_package_document .
+
+epub:Clause_x5_3_shared_attributes a cov:Clause ;
+    cov:clauseNumber "x5-3-shared-attributes" ;
+    cov:clauseTitle "5.3 Shared attributes" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x5_package_document .
+
+epub:Clause_x5_3_1_the_dir_attribute_under_implemented a cov:Clause ;
+    cov:clauseNumber "x5-3-1-the-dir-attribute-under-implemented" ;
+    cov:clauseTitle "5.3.1 The dir attribute (under-implemented)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_3_shared_attributes .
+
+epub:Clause_x5_3_2_the_href_attribute a cov:Clause ;
+    cov:clauseNumber "x5-3-2-the-href-attribute" ;
+    cov:clauseTitle "5.3.2 The href attribute" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_3_shared_attributes .
+
+epub:Clause_x5_3_3_the_id_attribute a cov:Clause ;
+    cov:clauseNumber "x5-3-3-the-id-attribute" ;
+    cov:clauseTitle "5.3.3 The id attribute" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_3_shared_attributes .
+
+epub:Clause_x5_3_4_the_media_type_attribute a cov:Clause ;
+    cov:clauseNumber "x5-3-4-the-media-type-attribute" ;
+    cov:clauseTitle "5.3.4 The media-type attribute" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_3_shared_attributes .
+
+epub:Clause_x5_3_5_the_properties_attribute a cov:Clause ;
+    cov:clauseNumber "x5-3-5-the-properties-attribute" ;
+    cov:clauseTitle "5.3.5 The properties attribute" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_3_shared_attributes .
+
+epub:Clause_x5_3_6_the_refines_attribute a cov:Clause ;
+    cov:clauseNumber "x5-3-6-the-refines-attribute" ;
+    cov:clauseTitle "5.3.6 The refines attribute" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_3_shared_attributes .
+
+epub:Clause_x5_3_7_the_xml_lang_attribute a cov:Clause ;
+    cov:clauseNumber "x5-3-7-the-xml-lang-attribute" ;
+    cov:clauseTitle "5.3.7 The xml:lang attribute" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_3_shared_attributes .
+
+epub:Clause_x5_4_the_package_element a cov:Clause ;
+    cov:clauseNumber "x5-4-the-package-element" ;
+    cov:clauseTitle "5.4 The package element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_package_document .
+
+epub:Clause_x5_5_metadata_section a cov:Clause ;
+    cov:clauseNumber "x5-5-metadata-section" ;
+    cov:clauseTitle "5.5 Metadata section" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x5_package_document .
+
+epub:Clause_x5_5_1_the_metadata_element a cov:Clause ;
+    cov:clauseNumber "x5-5-1-the-metadata-element" ;
+    cov:clauseTitle "5.5.1 The metadata element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_5_metadata_section .
+
+epub:Clause_x5_5_2_metadata_values a cov:Clause ;
+    cov:clauseNumber "x5-5-2-metadata-values" ;
+    cov:clauseTitle "5.5.2 Metadata values" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_5_metadata_section .
+
+epub:Clause_sec_opf_dcmes_hd a cov:Clause ;
+    cov:clauseNumber "sec-opf-dcmes-hd" ;
+    cov:clauseTitle "5.5.3 Dublin Core" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x5_5_metadata_section .
+
+epub:Clause_sec_opf_dcmes_required_hd a cov:Clause ;
+    cov:clauseNumber "sec-opf-dcmes-required-hd" ;
+    cov:clauseTitle "5.5.3.1 Required elements" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_sec_opf_dcmes_hd .
+
+epub:Clause_x5_5_3_1_1_the_dc_identifier_element a cov:Clause ;
+    cov:clauseNumber "x5-5-3-1-1-the-dc-identifier-element" ;
+    cov:clauseTitle "5.5.3.1.1 The dc:identifier element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_sec_opf_dcmes_required_hd .
+
+epub:Clause_x5_5_3_1_2_the_dc_title_element a cov:Clause ;
+    cov:clauseNumber "x5-5-3-1-2-the-dc-title-element" ;
+    cov:clauseTitle "5.5.3.1.2 The dc:title element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_sec_opf_dcmes_required_hd .
+
+epub:Clause_x5_5_3_1_3_the_dc_language_element a cov:Clause ;
+    cov:clauseNumber "x5-5-3-1-3-the-dc-language-element" ;
+    cov:clauseTitle "5.5.3.1.3 The dc:language element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_sec_opf_dcmes_required_hd .
+
+epub:Clause_sec_opf_dcmes_optional_hd a cov:Clause ;
+    cov:clauseNumber "sec-opf-dcmes-optional-hd" ;
+    cov:clauseTitle "5.5.3.2 Optional elements" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_sec_opf_dcmes_hd .
+
+epub:Clause_x5_5_3_2_1_general_definition a cov:Clause ;
+    cov:clauseNumber "x5-5-3-2-1-general-definition" ;
+    cov:clauseTitle "5.5.3.2.1 General definition" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_sec_opf_dcmes_optional_hd .
+
+epub:Clause_x5_5_3_2_2_the_dc_contributor_element a cov:Clause ;
+    cov:clauseNumber "x5-5-3-2-2-the-dc-contributor-element" ;
+    cov:clauseTitle "5.5.3.2.2 The dc:contributor element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_sec_opf_dcmes_optional_hd .
+
+epub:Clause_x5_5_3_2_3_the_dc_creator_element a cov:Clause ;
+    cov:clauseNumber "x5-5-3-2-3-the-dc-creator-element" ;
+    cov:clauseTitle "5.5.3.2.3 The dc:creator element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_sec_opf_dcmes_optional_hd .
+
+epub:Clause_x5_5_3_2_4_the_dc_date_element a cov:Clause ;
+    cov:clauseNumber "x5-5-3-2-4-the-dc-date-element" ;
+    cov:clauseTitle "5.5.3.2.4 The dc:date element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_sec_opf_dcmes_optional_hd .
+
+epub:Clause_x5_5_3_2_5_the_dc_subject_element a cov:Clause ;
+    cov:clauseNumber "x5-5-3-2-5-the-dc-subject-element" ;
+    cov:clauseTitle "5.5.3.2.5 The dc:subject element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_sec_opf_dcmes_optional_hd .
+
+epub:Clause_x5_5_3_2_6_the_dc_type_element a cov:Clause ;
+    cov:clauseNumber "x5-5-3-2-6-the-dc-type-element" ;
+    cov:clauseTitle "5.5.3.2.6 The dc:type element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_sec_opf_dcmes_optional_hd .
+
+epub:Clause_x5_5_4_the_meta_element a cov:Clause ;
+    cov:clauseNumber "x5-5-4-the-meta-element" ;
+    cov:clauseTitle "5.5.4 The meta element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_5_metadata_section .
+
+epub:Clause_x5_5_5_last_modified_date a cov:Clause ;
+    cov:clauseNumber "x5-5-5-last-modified-date" ;
+    cov:clauseTitle "5.5.5 Last modified date" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_5_metadata_section .
+
+epub:Clause_x5_5_6_the_link_element a cov:Clause ;
+    cov:clauseNumber "x5-5-6-the-link-element" ;
+    cov:clauseTitle "5.5.6 The link element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_5_metadata_section .
+
+epub:Clause_x5_6_manifest_section a cov:Clause ;
+    cov:clauseNumber "x5-6-manifest-section" ;
+    cov:clauseTitle "5.6 Manifest section" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x5_package_document .
+
+epub:Clause_x5_6_1_the_manifest_element a cov:Clause ;
+    cov:clauseNumber "x5-6-1-the-manifest-element" ;
+    cov:clauseTitle "5.6.1 The manifest element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_6_manifest_section .
+
+epub:Clause_x5_6_2_the_item_element a cov:Clause ;
+    cov:clauseNumber "x5-6-2-the-item-element" ;
+    cov:clauseTitle "5.6.2 The item element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_6_manifest_section .
+
+epub:Clause_x5_6_2_1_resource_properties a cov:Clause ;
+    cov:clauseNumber "x5-6-2-1-resource-properties" ;
+    cov:clauseTitle "5.6.2.1 Resource properties" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_6_2_the_item_element .
+
+epub:Clause_x5_6_2_2_examples a cov:Clause ;
+    cov:clauseNumber "x5-6-2-2-examples" ;
+    cov:clauseTitle "5.6.2.2 Examples" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_6_2_the_item_element .
+
+epub:Clause_x5_6_3_the_bindings_element_deprecated a cov:Clause ;
+    cov:clauseNumber "x5-6-3-the-bindings-element-deprecated" ;
+    cov:clauseTitle "5.6.3 The bindings element (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_6_manifest_section .
+
+epub:Clause_x5_7_spine_section a cov:Clause ;
+    cov:clauseNumber "x5-7-spine-section" ;
+    cov:clauseTitle "5.7 Spine section" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x5_package_document .
+
+epub:Clause_x5_7_1_the_spine_element a cov:Clause ;
+    cov:clauseNumber "x5-7-1-the-spine-element" ;
+    cov:clauseTitle "5.7.1 The spine element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_7_spine_section .
+
+epub:Clause_x5_7_2_the_itemref_element a cov:Clause ;
+    cov:clauseNumber "x5-7-2-the-itemref-element" ;
+    cov:clauseTitle "5.7.2 The itemref element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_7_spine_section .
+
+epub:Clause_x5_8_collections a cov:Clause ;
+    cov:clauseNumber "x5-8-collections" ;
+    cov:clauseTitle "5.8 Collections" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x5_package_document .
+
+epub:Clause_x5_8_1_the_collection_element a cov:Clause ;
+    cov:clauseNumber "x5-8-1-the-collection-element" ;
+    cov:clauseTitle "5.8.1 The collection element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_8_collections .
+
+epub:Clause_x5_8_2_defining_collection_types_deprecated a cov:Clause ;
+    cov:clauseNumber "x5-8-2-defining-collection-types-deprecated" ;
+    cov:clauseTitle "5.8.2 Defining collection types (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_8_collections .
+
+epub:Clause_x5_9_legacy_features a cov:Clause ;
+    cov:clauseNumber "x5-9-legacy-features" ;
+    cov:clauseTitle "5.9 Legacy features" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x5_package_document .
+
+epub:Clause_x5_9_1_introduction a cov:Clause ;
+    cov:clauseNumber "x5-9-1-introduction" ;
+    cov:clauseTitle "5.9.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_9_legacy_features .
+
+epub:Clause_x5_9_2_support a cov:Clause ;
+    cov:clauseNumber "x5-9-2-support" ;
+    cov:clauseTitle "5.9.2 Support" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_9_legacy_features .
+
+epub:Clause_x5_9_3_the_meta_element a cov:Clause ;
+    cov:clauseNumber "x5-9-3-the-meta-element" ;
+    cov:clauseTitle "5.9.3 The meta element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_9_legacy_features .
+
+epub:Clause_x5_9_4_the_guide_element a cov:Clause ;
+    cov:clauseNumber "x5-9-4-the-guide-element" ;
+    cov:clauseTitle "5.9.4 The guide element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_9_legacy_features .
+
+epub:Clause_x5_9_5_ncx a cov:Clause ;
+    cov:clauseNumber "x5-9-5-ncx" ;
+    cov:clauseTitle "5.9.5 NCX" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_9_legacy_features .
+
+epub:Clause_x6_epub_content_documents a cov:Clause ;
+    cov:clauseNumber "x6-epub-content-documents" ;
+    cov:clauseTitle "6. EPUB content documents" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_epub33_x6_1_xhtml_content_documents a cov:Clause ;
+    cov:clauseNumber "epub33:x6-1-xhtml-content-documents" ;
+    cov:clauseTitle "6.1 XHTML content documents" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x6_epub_content_documents .
+
+epub:Clause_x6_1_1_introduction a cov:Clause ;
+    cov:clauseNumber "x6-1-1-introduction" ;
+    cov:clauseTitle "6.1.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_x6_1_xhtml_content_documents .
+
+epub:Clause_x6_1_2_xhtml_requirements a cov:Clause ;
+    cov:clauseNumber "x6-1-2-xhtml-requirements" ;
+    cov:clauseTitle "6.1.2 XHTML requirements" ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_x6_1_xhtml_content_documents .
+
+epub:Clause_x6_1_3_html_extensions a cov:Clause ;
+    cov:clauseNumber "x6-1-3-html-extensions" ;
+    cov:clauseTitle "6.1.3 HTML extensions" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_x6_1_xhtml_content_documents .
+
+epub:Clause_x6_1_3_1_structural_semantics a cov:Clause ;
+    cov:clauseNumber "x6-1-3-1-structural-semantics" ;
+    cov:clauseTitle "6.1.3.1 Structural semantics" ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_3_html_extensions .
+
+epub:Clause_x6_1_3_2_rdfa a cov:Clause ;
+    cov:clauseNumber "x6-1-3-2-rdfa" ;
+    cov:clauseTitle "6.1.3.2 RDFa" ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_3_html_extensions .
+
+epub:Clause_x6_1_3_3_content_switching_deprecated a cov:Clause ;
+    cov:clauseNumber "x6-1-3-3-content-switching-deprecated" ;
+    cov:clauseTitle "6.1.3.3 Content switching (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_3_html_extensions .
+
+epub:Clause_x6_1_3_4_the_epub_trigger_element_deprecated a cov:Clause ;
+    cov:clauseNumber "x6-1-3-4-the-epub-trigger-element-deprecated" ;
+    cov:clauseTitle "6.1.3.4 The epub:trigger element (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_3_html_extensions .
+
+epub:Clause_x6_1_3_5_custom_attributes a cov:Clause ;
+    cov:clauseNumber "x6-1-3-5-custom-attributes" ;
+    cov:clauseTitle "6.1.3.5 Custom attributes" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_3_html_extensions .
+
+epub:Clause_x6_1_4_html_deviations_and_constraints a cov:Clause ;
+    cov:clauseNumber "x6-1-4-html-deviations-and-constraints" ;
+    cov:clauseTitle "6.1.4 HTML deviations and constraints" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_x6_1_xhtml_content_documents .
+
+epub:Clause_x6_1_4_1_embedded_mathml a cov:Clause ;
+    cov:clauseNumber "x6-1-4-1-embedded-mathml" ;
+    cov:clauseTitle "6.1.4.1 Embedded MathML" ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_4_html_deviations_and_constraints .
+
+epub:Clause_x6_1_4_2_embedded_svg a cov:Clause ;
+    cov:clauseNumber "x6-1-4-2-embedded-svg" ;
+    cov:clauseTitle "6.1.4.2 Embedded SVG" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_4_html_deviations_and_constraints .
+
+epub:Clause_x6_1_4_3_discouraged_constructs a cov:Clause ;
+    cov:clauseNumber "x6-1-4-3-discouraged-constructs" ;
+    cov:clauseTitle "6.1.4.3 Discouraged constructs" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x6_1_4_html_deviations_and_constraints .
+
+epub:Clause_x6_1_4_3_1_the_base_element a cov:Clause ;
+    cov:clauseNumber "x6-1-4-3-1-the-base-element" ;
+    cov:clauseTitle "6.1.4.3.1 The base element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_4_3_discouraged_constructs .
+
+epub:Clause_x6_1_4_3_2_the_rp_element a cov:Clause ;
+    cov:clauseNumber "x6-1-4-3-2-the-rp-element" ;
+    cov:clauseTitle "6.1.4.3.2 The rp element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_4_3_discouraged_constructs .
+
+epub:Clause_x6_1_4_3_3_the_embed_element a cov:Clause ;
+    cov:clauseNumber "x6-1-4-3-3-the-embed-element" ;
+    cov:clauseTitle "6.1.4.3.3 The embed element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_4_3_discouraged_constructs .
+
+epub:Clause_epub33_x6_2_svg_content_documents a cov:Clause ;
+    cov:clauseNumber "epub33:x6-2-svg-content-documents" ;
+    cov:clauseTitle "6.2 SVG content documents" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x6_epub_content_documents .
+
+epub:Clause_x6_2_1_introduction a cov:Clause ;
+    cov:clauseNumber "x6-2-1-introduction" ;
+    cov:clauseTitle "6.2.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_x6_2_svg_content_documents .
+
+epub:Clause_x6_2_2_svg_requirements a cov:Clause ;
+    cov:clauseNumber "x6-2-2-svg-requirements" ;
+    cov:clauseTitle "6.2.2 SVG requirements" ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_x6_2_svg_content_documents .
+
+epub:Clause_x6_2_3_restrictions_on_svg a cov:Clause ;
+    cov:clauseNumber "x6-2-3-restrictions-on-svg" ;
+    cov:clauseTitle "6.2.3 Restrictions on SVG" ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_x6_2_svg_content_documents .
+
+epub:Clause_x6_3_common_resource_requirements a cov:Clause ;
+    cov:clauseNumber "x6-3-common-resource-requirements" ;
+    cov:clauseTitle "6.3 Common resource requirements" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x6_epub_content_documents .
+
+epub:Clause_x6_3_1_cascading_style_sheets_css a cov:Clause ;
+    cov:clauseNumber "x6-3-1-cascading-style-sheets-css" ;
+    cov:clauseTitle "6.3.1 Cascading Style Sheets (CSS)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x6_3_common_resource_requirements .
+
+epub:Clause_x6_3_1_1_introduction a cov:Clause ;
+    cov:clauseNumber "x6-3-1-1-introduction" ;
+    cov:clauseTitle "6.3.1.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_3_1_cascading_style_sheets_css .
+
+epub:Clause_x6_3_1_2_css_requirements a cov:Clause ;
+    cov:clauseNumber "x6-3-1-2-css-requirements" ;
+    cov:clauseTitle "6.3.1.2 CSS requirements" ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_3_1_cascading_style_sheets_css .
+
+epub:Clause_x6_3_1_3_prefixed_properties a cov:Clause ;
+    cov:clauseNumber "x6-3-1-3-prefixed-properties" ;
+    cov:clauseTitle "6.3.1.3 Prefixed properties" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_3_1_cascading_style_sheets_css .
+
+epub:Clause_x6_3_2_scripting a cov:Clause ;
+    cov:clauseNumber "x6-3-2-scripting" ;
+    cov:clauseTitle "6.3.2 Scripting" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x6_3_common_resource_requirements .
+
+epub:Clause_x6_3_2_1_script_inclusion a cov:Clause ;
+    cov:clauseNumber "x6-3-2-1-script-inclusion" ;
+    cov:clauseTitle "6.3.2.1 Script inclusion" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_3_2_scripting .
+
+epub:Clause_x6_3_2_2_scripting_contexts a cov:Clause ;
+    cov:clauseNumber "x6-3-2-2-scripting-contexts" ;
+    cov:clauseTitle "6.3.2.2 Scripting contexts" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x6_3_2_scripting .
+
+epub:Clause_x6_3_2_2_1_container_constrained_scripts a cov:Clause ;
+    cov:clauseNumber "x6-3-2-2-1-container-constrained-scripts" ;
+    cov:clauseTitle "6.3.2.2.1 Container-constrained scripts" ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_3_2_2_scripting_contexts .
+
+epub:Clause_x6_3_2_2_2_spine_level_scripts a cov:Clause ;
+    cov:clauseNumber "x6-3-2-2-2-spine-level-scripts" ;
+    cov:clauseTitle "6.3.2.2.2 Spine-level scripts" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_3_2_2_scripting_contexts .
+
+epub:Clause_x6_3_2_3_event_model a cov:Clause ;
+    cov:clauseNumber "x6-3-2-3-event-model" ;
+    cov:clauseTitle "6.3.2.3 Event model" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_3_2_scripting .
+
+epub:Clause_x6_3_2_4_scripting_accessibility a cov:Clause ;
+    cov:clauseNumber "x6-3-2-4-scripting-accessibility" ;
+    cov:clauseTitle "6.3.2.4 Scripting accessibility" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_3_2_scripting .
+
+epub:Clause_confreq_cd_scripted_flbk a cov:Clause ;
+    cov:clauseNumber "confreq-cd-scripted-flbk" ;
+    cov:clauseTitle "6.3.2.5 Scripting fallbacks" ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_3_2_scripting .
+
+epub:Clause_x7_epub_navigation_document a cov:Clause ;
+    cov:clauseNumber "x7-epub-navigation-document" ;
+    cov:clauseTitle "7. EPUB navigation document" ;
+    cov:isNormative false ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_x7_1_introduction a cov:Clause ;
+    cov:clauseNumber "x7-1-introduction" ;
+    cov:clauseTitle "7.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x7_epub_navigation_document .
+
+epub:Clause_x7_2_navigation_document_requirements a cov:Clause ;
+    cov:clauseNumber "x7-2-navigation-document-requirements" ;
+    cov:clauseTitle "7.2 Navigation document requirements" ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x7_epub_navigation_document .
+
+epub:Clause_x7_3_the_nav_element_restrictions a cov:Clause ;
+    cov:clauseNumber "x7-3-the-nav-element-restrictions" ;
+    cov:clauseTitle "7.3 The nav element: restrictions" ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x7_epub_navigation_document .
+
+epub:Clause_x7_4_the_nav_element_types a cov:Clause ;
+    cov:clauseNumber "x7-4-the-nav-element-types" ;
+    cov:clauseTitle "7.4 The nav element: types" ;
+    cov:isNormative false ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x7_epub_navigation_document .
+
+epub:Clause_x7_4_1_introduction a cov:Clause ;
+    cov:clauseNumber "x7-4-1-introduction" ;
+    cov:clauseTitle "7.4.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x7_4_the_nav_element_types .
+
+epub:Clause_x7_4_2_the_toc_nav_element a cov:Clause ;
+    cov:clauseNumber "x7-4-2-the-toc-nav-element" ;
+    cov:clauseTitle "7.4.2 The toc nav element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x7_4_the_nav_element_types .
+
+epub:Clause_x7_4_3_the_page_list_nav_element a cov:Clause ;
+    cov:clauseNumber "x7-4-3-the-page-list-nav-element" ;
+    cov:clauseTitle "7.4.3 The page-list nav element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x7_4_the_nav_element_types .
+
+epub:Clause_x7_4_4_the_landmarks_nav_element a cov:Clause ;
+    cov:clauseNumber "x7-4-4-the-landmarks-nav-element" ;
+    cov:clauseTitle "7.4.4 The landmarks nav element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x7_4_the_nav_element_types .
+
+epub:Clause_x7_4_5_other_nav_elements a cov:Clause ;
+    cov:clauseNumber "x7-4-5-other-nav-elements" ;
+    cov:clauseTitle "7.4.5 Other nav elements" ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x7_4_the_nav_element_types .
+
+epub:Clause_x7_5_using_in_the_spine a cov:Clause ;
+    cov:clauseNumber "x7-5-using-in-the-spine" ;
+    cov:clauseTitle "7.5 Using in the spine" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x7_epub_navigation_document .
+
+epub:Clause_x8_layout_rendering_control a cov:Clause ;
+    cov:clauseNumber "x8-layout-rendering-control" ;
+    cov:clauseTitle "8. Layout rendering control" ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_x8_1_introduction a cov:Clause ;
+    cov:clauseNumber "x8-1-introduction" ;
+    cov:clauseTitle "8.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_layout_rendering_control .
+
+epub:Clause_x8_2_fixed_layouts a cov:Clause ;
+    cov:clauseNumber "x8-2-fixed-layouts" ;
+    cov:clauseTitle "8.2 Fixed layouts" ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x8_layout_rendering_control .
+
+epub:Clause_x8_2_1_introduction a cov:Clause ;
+    cov:clauseNumber "x8-2-1-introduction" ;
+    cov:clauseTitle "8.2.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_2_fixed_layouts .
+
+epub:Clause_x8_2_2_fixed_layout_package_settings a cov:Clause ;
+    cov:clauseNumber "x8-2-2-fixed-layout-package-settings" ;
+    cov:clauseTitle "8.2.2 Fixed-layout package settings" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x8_2_fixed_layouts .
+
+epub:Clause_x8_2_2_1_layout a cov:Clause ;
+    cov:clauseNumber "x8-2-2-1-layout" ;
+    cov:clauseTitle "8.2.2.1 Layout" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_2_2_fixed_layout_package_settings .
+
+epub:Clause_x8_2_2_1_1_layout_overrides a cov:Clause ;
+    cov:clauseNumber "x8-2-2-1-1-layout-overrides" ;
+    cov:clauseTitle "8.2.2.1.1 Layout overrides" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_2_2_1_layout .
+
+epub:Clause_x8_2_2_2_orientation a cov:Clause ;
+    cov:clauseNumber "x8-2-2-2-orientation" ;
+    cov:clauseTitle "8.2.2.2 Orientation" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_2_2_fixed_layout_package_settings .
+
+epub:Clause_x8_2_2_2_1_orientation_overrides a cov:Clause ;
+    cov:clauseNumber "x8-2-2-2-1-orientation-overrides" ;
+    cov:clauseTitle "8.2.2.2.1 Orientation overrides" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_2_2_2_orientation .
+
+epub:Clause_x8_2_2_3_synthetic_spreads a cov:Clause ;
+    cov:clauseNumber "x8-2-2-3-synthetic-spreads" ;
+    cov:clauseTitle "8.2.2.3 Synthetic spreads" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_2_2_fixed_layout_package_settings .
+
+epub:Clause_x8_2_2_3_1_synthetic_spread_overrides a cov:Clause ;
+    cov:clauseNumber "x8-2-2-3-1-synthetic-spread-overrides" ;
+    cov:clauseTitle "8.2.2.3.1 Synthetic spread overrides" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_2_2_3_synthetic_spreads .
+
+epub:Clause_x8_2_2_4_spread_placement a cov:Clause ;
+    cov:clauseNumber "x8-2-2-4-spread-placement" ;
+    cov:clauseTitle "8.2.2.4 Spread placement" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_2_2_fixed_layout_package_settings .
+
+epub:Clause_x8_2_2_5_viewport_dimensions_deprecated a cov:Clause ;
+    cov:clauseNumber "x8-2-2-5-viewport-dimensions-deprecated" ;
+    cov:clauseTitle "8.2.2.5 Viewport dimensions (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_2_2_fixed_layout_package_settings .
+
+epub:Clause_x8_2_2_6_content_document_dimensions a cov:Clause ;
+    cov:clauseNumber "x8-2-2-6-content-document-dimensions" ;
+    cov:clauseTitle "8.2.2.6 Content document dimensions" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_2_2_fixed_layout_package_settings .
+
+epub:Clause_x8_3_reflowable_layouts a cov:Clause ;
+    cov:clauseNumber "x8-3-reflowable-layouts" ;
+    cov:clauseTitle "8.3 Reflowable layouts" ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x8_layout_rendering_control .
+
+epub:Clause_x8_3_1_the_rendition_flow_property a cov:Clause ;
+    cov:clauseNumber "x8-3-1-the-rendition-flow-property" ;
+    cov:clauseTitle "8.3.1 The rendition:flow property" ;
+    cov:isNormative true ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_3_reflowable_layouts .
+
+epub:Clause_x8_3_1_1_spine_overrides a cov:Clause ;
+    cov:clauseNumber "x8-3-1-1-spine-overrides" ;
+    cov:clauseTitle "8.3.1.1 Spine overrides" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_3_1_the_rendition_flow_property .
+
+epub:Clause_x8_3_2_the_rendition_align_x_center_property a cov:Clause ;
+    cov:clauseNumber "x8-3-2-the-rendition-align-x-center-property" ;
+    cov:clauseTitle "8.3.2 The rendition:align-x-center property" ;
+    cov:isNormative true ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_3_reflowable_layouts .
+
+epub:Clause_x9_media_overlays a cov:Clause ;
+    cov:clauseNumber "x9-media-overlays" ;
+    cov:clauseTitle "9. Media overlays" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_x9_1_introduction a cov:Clause ;
+    cov:clauseNumber "x9-1-introduction" ;
+    cov:clauseTitle "9.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_media_overlays .
+
+epub:Clause_x9_2_media_overlay_documents a cov:Clause ;
+    cov:clauseNumber "x9-2-media-overlay-documents" ;
+    cov:clauseTitle "9.2 Media overlay documents" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x9_media_overlays .
+
+epub:Clause_x9_2_1_media_overlay_document_requirements a cov:Clause ;
+    cov:clauseNumber "x9-2-1-media-overlay-document-requirements" ;
+    cov:clauseTitle "9.2.1 Media overlay document requirements" ;
+    cov:isNormative true ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_2_media_overlay_documents .
+
+epub:Clause_x9_2_2_media_overlay_document_definition a cov:Clause ;
+    cov:clauseNumber "x9-2-2-media-overlay-document-definition" ;
+    cov:clauseTitle "9.2.2 Media overlay document definition" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x9_2_media_overlay_documents .
+
+epub:Clause_x9_2_2_1_the_smil_element a cov:Clause ;
+    cov:clauseNumber "x9-2-2-1-the-smil-element" ;
+    cov:clauseTitle "9.2.2.1 The smil element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_2_2_media_overlay_document_definition .
+
+epub:Clause_x9_2_2_2_the_head_element a cov:Clause ;
+    cov:clauseNumber "x9-2-2-2-the-head-element" ;
+    cov:clauseTitle "9.2.2.2 The head element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_2_2_media_overlay_document_definition .
+
+epub:Clause_x9_2_2_3_the_metadata_element a cov:Clause ;
+    cov:clauseNumber "x9-2-2-3-the-metadata-element" ;
+    cov:clauseTitle "9.2.2.3 The metadata element" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_2_2_media_overlay_document_definition .
+
+epub:Clause_x9_2_2_4_the_body_element a cov:Clause ;
+    cov:clauseNumber "x9-2-2-4-the-body-element" ;
+    cov:clauseTitle "9.2.2.4 The body element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_2_2_media_overlay_document_definition .
+
+epub:Clause_x9_2_2_5_the_seq_element a cov:Clause ;
+    cov:clauseNumber "x9-2-2-5-the-seq-element" ;
+    cov:clauseTitle "9.2.2.5 The seq element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_2_2_media_overlay_document_definition .
+
+epub:Clause_x9_2_2_6_the_par_element a cov:Clause ;
+    cov:clauseNumber "x9-2-2-6-the-par-element" ;
+    cov:clauseTitle "9.2.2.6 The par element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_2_2_media_overlay_document_definition .
+
+epub:Clause_x9_2_2_7_the_text_element a cov:Clause ;
+    cov:clauseNumber "x9-2-2-7-the-text-element" ;
+    cov:clauseTitle "9.2.2.7 The text element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_2_2_media_overlay_document_definition .
+
+epub:Clause_x9_2_2_8_the_audio_element a cov:Clause ;
+    cov:clauseNumber "x9-2-2-8-the-audio-element" ;
+    cov:clauseTitle "9.2.2.8 The audio element" ;
+    cov:isNormative true ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_2_2_media_overlay_document_definition .
+
+epub:Clause_x9_3_creating_media_overlays a cov:Clause ;
+    cov:clauseNumber "x9-3-creating-media-overlays" ;
+    cov:clauseTitle "9.3 Creating media overlays" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x9_media_overlays .
+
+epub:Clause_x9_3_1_introduction a cov:Clause ;
+    cov:clauseNumber "x9-3-1-introduction" ;
+    cov:clauseTitle "9.3.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_3_creating_media_overlays .
+
+epub:Clause_x9_3_2_relationship_to_the_epub_content_document a cov:Clause ;
+    cov:clauseNumber "x9-3-2-relationship-to-the-epub-content-document" ;
+    cov:clauseTitle "9.3.2 Relationship to the EPUB content document" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x9_3_creating_media_overlays .
+
+epub:Clause_x9_3_2_1_overlay_structure a cov:Clause ;
+    cov:clauseNumber "x9-3-2-1-overlay-structure" ;
+    cov:clauseTitle "9.3.2.1 Overlay structure" ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_3_2_relationship_to_the_epub_content_document .
+
+epub:Clause_x9_3_2_2_referencing_document_fragments a cov:Clause ;
+    cov:clauseNumber "x9-3-2-2-referencing-document-fragments" ;
+    cov:clauseTitle "9.3.2.2 Referencing document fragments" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_3_2_relationship_to_the_epub_content_document .
+
+epub:Clause_x9_3_2_3_overlay_granularity a cov:Clause ;
+    cov:clauseNumber "x9-3-2-3-overlay-granularity" ;
+    cov:clauseTitle "9.3.2.3 Overlay granularity" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_3_2_relationship_to_the_epub_content_document .
+
+epub:Clause_x9_3_2_4_text_to_speech_rendering a cov:Clause ;
+    cov:clauseNumber "x9-3-2-4-text-to-speech-rendering" ;
+    cov:clauseTitle "9.3.2.4 Text-to-speech rendering" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_3_2_relationship_to_the_epub_content_document .
+
+epub:Clause_x9_3_3_structural_semantics_in_overlays a cov:Clause ;
+    cov:clauseNumber "x9-3-3-structural-semantics-in-overlays" ;
+    cov:clauseTitle "9.3.3 Structural semantics in overlays" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_3_creating_media_overlays .
+
+epub:Clause_x9_3_4_associating_style_information a cov:Clause ;
+    cov:clauseNumber "x9-3-4-associating-style-information" ;
+    cov:clauseTitle "9.3.4 Associating style information" ;
+    cov:isNormative true ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_3_creating_media_overlays .
+
+epub:Clause_x9_3_5_media_overlays_packaging a cov:Clause ;
+    cov:clauseNumber "x9-3-5-media-overlays-packaging" ;
+    cov:clauseTitle "9.3.5 Media overlays packaging" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x9_3_creating_media_overlays .
+
+epub:Clause_x9_3_5_1_including_media_overlays a cov:Clause ;
+    cov:clauseNumber "x9-3-5-1-including-media-overlays" ;
+    cov:clauseTitle "9.3.5.1 Including media overlays" ;
+    cov:isNormative true ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_3_5_media_overlays_packaging .
+
+epub:Clause_x9_3_5_2_overlays_package_metadata a cov:Clause ;
+    cov:clauseNumber "x9-3-5-2-overlays-package-metadata" ;
+    cov:clauseTitle "9.3.5.2 Overlays package metadata" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_3_5_media_overlays_packaging .
+
+epub:Clause_epub33_x9_4_skippability_and_escapability a cov:Clause ;
+    cov:clauseNumber "epub33:x9-4-skippability-and-escapability" ;
+    cov:clauseTitle "9.4 Skippability and escapability" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x9_media_overlays .
+
+epub:Clause_epub33_x9_4_1_skippability a cov:Clause ;
+    cov:clauseNumber "epub33:x9-4-1-skippability" ;
+    cov:clauseTitle "9.4.1 Skippability" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_x9_4_skippability_and_escapability .
+
+epub:Clause_epub33_x9_4_2_escapability a cov:Clause ;
+    cov:clauseNumber "epub33:x9-4-2-escapability" ;
+    cov:clauseTitle "9.4.2 Escapability" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_x9_4_skippability_and_escapability .
+
+epub:Clause_x9_5_navigation_document_overlays a cov:Clause ;
+    cov:clauseNumber "x9-5-navigation-document-overlays" ;
+    cov:clauseTitle "9.5 Navigation document overlays" ;
+    cov:isNormative false ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_media_overlays .
+
+epub:Clause_x10_accessibility a cov:Clause ;
+    cov:clauseNumber "x10-accessibility" ;
+    cov:clauseTitle "10. Accessibility" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_x11_security_and_privacy a cov:Clause ;
+    cov:clauseNumber "x11-security-and-privacy" ;
+    cov:clauseTitle "11. Security and privacy" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_x11_1_overview a cov:Clause ;
+    cov:clauseNumber "x11-1-overview" ;
+    cov:clauseTitle "11.1 Overview" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x11_security_and_privacy .
+
+epub:Clause_x11_2_threat_model a cov:Clause ;
+    cov:clauseNumber "x11-2-threat-model" ;
+    cov:clauseTitle "11.2 Threat model" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x11_security_and_privacy .
+
+epub:Clause_x11_2_1_epub_specific_features a cov:Clause ;
+    cov:clauseNumber "x11-2-1-epub-specific-features" ;
+    cov:clauseTitle "11.2.1 EPUB-specific features" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x11_2_threat_model .
+
+epub:Clause_x11_3_recommendations a cov:Clause ;
+    cov:clauseNumber "x11-3-recommendations" ;
+    cov:clauseTitle "11.3 Recommendations" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x11_security_and_privacy .
+
+epub:Clause_epub33_a_unsupported_features a cov:Clause ;
+    cov:clauseNumber "epub33:a-unsupported-features" ;
+    cov:clauseTitle "A. Unsupported features" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_a_1_under_implemented_features a cov:Clause ;
+    cov:clauseNumber "a-1-under-implemented-features" ;
+    cov:clauseTitle "A.1 Under-implemented features" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_a_unsupported_features .
+
+epub:Clause_a_2_deprecated_features a cov:Clause ;
+    cov:clauseNumber "a-2-deprecated-features" ;
+    cov:clauseTitle "A.2 Deprecated features" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_a_unsupported_features .
+
+epub:Clause_b_allowed_external_identifiers a cov:Clause ;
+    cov:clauseNumber "b-allowed-external-identifiers" ;
+    cov:clauseTitle "B. Allowed external identifiers" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_c_expressing_structural_semantics a cov:Clause ;
+    cov:clauseNumber "c-expressing-structural-semantics" ;
+    cov:clauseTitle "C. Expressing structural semantics" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_c_1_introduction a cov:Clause ;
+    cov:clauseNumber "c-1-introduction" ;
+    cov:clauseTitle "C.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_c_expressing_structural_semantics .
+
+epub:Clause_c_2_the_epub_type_attribute a cov:Clause ;
+    cov:clauseNumber "c-2-the-epub-type-attribute" ;
+    cov:clauseTitle "C.2 The epub:type attribute" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_c_expressing_structural_semantics .
+
+epub:Clause_d_vocabularies a cov:Clause ;
+    cov:clauseNumber "d-vocabularies" ;
+    cov:clauseTitle "D. Vocabularies" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_d_1_vocabulary_association_mechanisms a cov:Clause ;
+    cov:clauseNumber "d-1-vocabulary-association-mechanisms" ;
+    cov:clauseTitle "D.1 Vocabulary association mechanisms" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_d_vocabularies .
+
+epub:Clause_d_1_1_introduction a cov:Clause ;
+    cov:clauseNumber "d-1-1-introduction" ;
+    cov:clauseTitle "D.1.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_1_vocabulary_association_mechanisms .
+
+epub:Clause_d_1_2_the_property_data_type a cov:Clause ;
+    cov:clauseNumber "d-1-2-the-property-data-type" ;
+    cov:clauseTitle "D.1.2 The property data type" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_1_vocabulary_association_mechanisms .
+
+epub:Clause_d_1_3_default_vocabularies a cov:Clause ;
+    cov:clauseNumber "d-1-3-default-vocabularies" ;
+    cov:clauseTitle "D.1.3 Default vocabularies" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_1_vocabulary_association_mechanisms .
+
+epub:Clause_d_1_4_the_prefix_attribute a cov:Clause ;
+    cov:clauseNumber "d-1-4-the-prefix-attribute" ;
+    cov:clauseTitle "D.1.4 The prefix attribute" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_1_vocabulary_association_mechanisms .
+
+epub:Clause_d_1_5_reserved_prefixes a cov:Clause ;
+    cov:clauseNumber "d-1-5-reserved-prefixes" ;
+    cov:clauseTitle "D.1.5 Reserved prefixes" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_1_vocabulary_association_mechanisms .
+
+epub:Clause_d_2_property_field_definitions a cov:Clause ;
+    cov:clauseNumber "d-2-property-field-definitions" ;
+    cov:clauseTitle "D.2 Property field definitions" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_vocabularies .
+
+epub:Clause_d_3_meta_properties_vocabulary a cov:Clause ;
+    cov:clauseNumber "d-3-meta-properties-vocabulary" ;
+    cov:clauseTitle "D.3 Meta properties vocabulary" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_vocabularies .
+
+epub:Clause_d_3_1_alternate_script a cov:Clause ;
+    cov:clauseNumber "d-3-1-alternate-script" ;
+    cov:clauseTitle "D.3.1 alternate-script" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_2_authority a cov:Clause ;
+    cov:clauseNumber "d-3-2-authority" ;
+    cov:clauseTitle "D.3.2 authority" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_3_belongs_to_collection a cov:Clause ;
+    cov:clauseNumber "d-3-3-belongs-to-collection" ;
+    cov:clauseTitle "D.3.3 belongs-to-collection" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_4_collection_type a cov:Clause ;
+    cov:clauseNumber "d-3-4-collection-type" ;
+    cov:clauseTitle "D.3.4 collection-type" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_5_display_seq a cov:Clause ;
+    cov:clauseNumber "d-3-5-display-seq" ;
+    cov:clauseTitle "D.3.5 display-seq" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_6_file_as a cov:Clause ;
+    cov:clauseNumber "d-3-6-file-as" ;
+    cov:clauseTitle "D.3.6 file-as" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_7_group_position a cov:Clause ;
+    cov:clauseNumber "d-3-7-group-position" ;
+    cov:clauseTitle "D.3.7 group-position" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_8_identifier_type a cov:Clause ;
+    cov:clauseNumber "d-3-8-identifier-type" ;
+    cov:clauseTitle "D.3.8 identifier-type" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_9_meta_auth_deprecated a cov:Clause ;
+    cov:clauseNumber "d-3-9-meta-auth-deprecated" ;
+    cov:clauseTitle "D.3.9 meta-auth (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_10_role a cov:Clause ;
+    cov:clauseNumber "d-3-10-role" ;
+    cov:clauseTitle "D.3.10 role" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_11_source_of a cov:Clause ;
+    cov:clauseNumber "d-3-11-source-of" ;
+    cov:clauseTitle "D.3.11 source-of" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_12_term a cov:Clause ;
+    cov:clauseNumber "d-3-12-term" ;
+    cov:clauseTitle "D.3.12 term" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_13_title_type a cov:Clause ;
+    cov:clauseNumber "d-3-13-title-type" ;
+    cov:clauseTitle "D.3.13 title-type" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_3_14_examples a cov:Clause ;
+    cov:clauseNumber "d-3-14-examples" ;
+    cov:clauseTitle "D.3.14 Examples" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_3_meta_properties_vocabulary .
+
+epub:Clause_d_4_metadata_link_vocabulary a cov:Clause ;
+    cov:clauseNumber "d-4-metadata-link-vocabulary" ;
+    cov:clauseTitle "D.4 Metadata link vocabulary" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_d_vocabularies .
+
+epub:Clause_d_4_1_link_relationships a cov:Clause ;
+    cov:clauseNumber "d-4-1-link-relationships" ;
+    cov:clauseTitle "D.4.1 Link relationships" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_d_4_metadata_link_vocabulary .
+
+epub:Clause_d_4_1_1_alternate a cov:Clause ;
+    cov:clauseNumber "d-4-1-1-alternate" ;
+    cov:clauseTitle "D.4.1.1 alternate" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_4_1_link_relationships .
+
+epub:Clause_d_4_1_2_marc21xml_record_deprecated a cov:Clause ;
+    cov:clauseNumber "d-4-1-2-marc21xml-record-deprecated" ;
+    cov:clauseTitle "D.4.1.2 marc21xml-record (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_4_1_link_relationships .
+
+epub:Clause_d_4_1_3_mods_record_deprecated a cov:Clause ;
+    cov:clauseNumber "d-4-1-3-mods-record-deprecated" ;
+    cov:clauseTitle "D.4.1.3 mods-record (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_4_1_link_relationships .
+
+epub:Clause_d_4_1_4_onix_record_deprecated a cov:Clause ;
+    cov:clauseNumber "d-4-1-4-onix-record-deprecated" ;
+    cov:clauseTitle "D.4.1.4 onix-record (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_4_1_link_relationships .
+
+epub:Clause_d_4_1_5_record a cov:Clause ;
+    cov:clauseNumber "d-4-1-5-record" ;
+    cov:clauseTitle "D.4.1.5 record" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_4_1_link_relationships .
+
+epub:Clause_d_4_1_6_voicing a cov:Clause ;
+    cov:clauseNumber "d-4-1-6-voicing" ;
+    cov:clauseTitle "D.4.1.6 voicing" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_4_1_link_relationships .
+
+epub:Clause_d_4_1_7_xml_signature_deprecated a cov:Clause ;
+    cov:clauseNumber "d-4-1-7-xml-signature-deprecated" ;
+    cov:clauseTitle "D.4.1.7 xml-signature (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_4_1_link_relationships .
+
+epub:Clause_d_4_1_8_xmp_record_deprecated a cov:Clause ;
+    cov:clauseNumber "d-4-1-8-xmp-record-deprecated" ;
+    cov:clauseTitle "D.4.1.8 xmp-record (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_4_1_link_relationships .
+
+epub:Clause_d_4_2_link_properties a cov:Clause ;
+    cov:clauseNumber "d-4-2-link-properties" ;
+    cov:clauseTitle "D.4.2 Link properties" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_d_4_metadata_link_vocabulary .
+
+epub:Clause_d_4_2_1_onix a cov:Clause ;
+    cov:clauseNumber "d-4-2-1-onix" ;
+    cov:clauseTitle "D.4.2.1 onix" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_4_2_link_properties .
+
+epub:Clause_d_5_package_rendering_vocabulary a cov:Clause ;
+    cov:clauseNumber "d-5-package-rendering-vocabulary" ;
+    cov:clauseTitle "D.5 Package rendering vocabulary" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_d_vocabularies .
+
+epub:Clause_d_5_1_custom_rendering_properties a cov:Clause ;
+    cov:clauseNumber "d-5-1-custom-rendering-properties" ;
+    cov:clauseTitle "D.5.1 Custom rendering properties" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_5_package_rendering_vocabulary .
+
+epub:Clause_d_6_manifest_properties_vocabulary a cov:Clause ;
+    cov:clauseNumber "d-6-manifest-properties-vocabulary" ;
+    cov:clauseTitle "D.6 Manifest properties vocabulary" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_d_vocabularies .
+
+epub:Clause_d_6_1_cover_image a cov:Clause ;
+    cov:clauseNumber "d-6-1-cover-image" ;
+    cov:clauseTitle "D.6.1 cover-image" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_6_manifest_properties_vocabulary .
+
+epub:Clause_d_6_2_mathml a cov:Clause ;
+    cov:clauseNumber "d-6-2-mathml" ;
+    cov:clauseTitle "D.6.2 mathml" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_6_manifest_properties_vocabulary .
+
+epub:Clause_d_6_3_nav a cov:Clause ;
+    cov:clauseNumber "d-6-3-nav" ;
+    cov:clauseTitle "D.6.3 nav" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_6_manifest_properties_vocabulary .
+
+epub:Clause_d_6_4_remote_resources a cov:Clause ;
+    cov:clauseNumber "d-6-4-remote-resources" ;
+    cov:clauseTitle "D.6.4 remote-resources" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_6_manifest_properties_vocabulary .
+
+epub:Clause_d_6_5_scripted a cov:Clause ;
+    cov:clauseNumber "d-6-5-scripted" ;
+    cov:clauseTitle "D.6.5 scripted" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_6_manifest_properties_vocabulary .
+
+epub:Clause_d_6_6_svg a cov:Clause ;
+    cov:clauseNumber "d-6-6-svg" ;
+    cov:clauseTitle "D.6.6 svg" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_6_manifest_properties_vocabulary .
+
+epub:Clause_d_6_7_switch a cov:Clause ;
+    cov:clauseNumber "d-6-7-switch" ;
+    cov:clauseTitle "D.6.7 switch" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_6_manifest_properties_vocabulary .
+
+epub:Clause_d_7_spine_properties_vocabulary a cov:Clause ;
+    cov:clauseNumber "d-7-spine-properties-vocabulary" ;
+    cov:clauseTitle "D.7 Spine properties vocabulary" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_d_vocabularies .
+
+epub:Clause_d_7_1_page_spread_left a cov:Clause ;
+    cov:clauseNumber "d-7-1-page-spread-left" ;
+    cov:clauseTitle "D.7.1 page-spread-left" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_7_spine_properties_vocabulary .
+
+epub:Clause_d_7_2_page_spread_right a cov:Clause ;
+    cov:clauseNumber "d-7-2-page-spread-right" ;
+    cov:clauseTitle "D.7.2 page-spread-right" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_7_spine_properties_vocabulary .
+
+epub:Clause_d_7_3_examples a cov:Clause ;
+    cov:clauseNumber "d-7-3-examples" ;
+    cov:clauseTitle "D.7.3 Examples" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_7_spine_properties_vocabulary .
+
+epub:Clause_d_8_media_overlays_vocabulary a cov:Clause ;
+    cov:clauseNumber "d-8-media-overlays-vocabulary" ;
+    cov:clauseTitle "D.8 Media overlays vocabulary" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_d_vocabularies .
+
+epub:Clause_d_8_1_active_class a cov:Clause ;
+    cov:clauseNumber "d-8-1-active-class" ;
+    cov:clauseTitle "D.8.1 active-class" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_8_media_overlays_vocabulary .
+
+epub:Clause_d_8_2_duration a cov:Clause ;
+    cov:clauseNumber "d-8-2-duration" ;
+    cov:clauseTitle "D.8.2 duration" ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_8_media_overlays_vocabulary .
+
+epub:Clause_d_8_3_narrator a cov:Clause ;
+    cov:clauseNumber "d-8-3-narrator" ;
+    cov:clauseTitle "D.8.3 narrator" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_8_media_overlays_vocabulary .
+
+epub:Clause_d_8_4_playback_active_class a cov:Clause ;
+    cov:clauseNumber "d-8-4-playback-active-class" ;
+    cov:clauseTitle "D.8.4 playback-active-class" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_d_8_media_overlays_vocabulary .
+
+epub:Clause_e_prefixed_css_properties a cov:Clause ;
+    cov:clauseNumber "e-prefixed-css-properties" ;
+    cov:clauseTitle "E. Prefixed CSS properties" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_e_1_css_writing_modes a cov:Clause ;
+    cov:clauseNumber "e-1-css-writing-modes" ;
+    cov:clauseTitle "E.1 CSS writing modes" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_e_prefixed_css_properties .
+
+epub:Clause_e_1_1_the_epub_text_orientation_property a cov:Clause ;
+    cov:clauseNumber "e-1-1-the-epub-text-orientation-property" ;
+    cov:clauseTitle "E.1.1 The -epub-text-orientation property" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_e_1_css_writing_modes .
+
+epub:Clause_e_1_2_the_epub_writing_mode_property a cov:Clause ;
+    cov:clauseNumber "e-1-2-the-epub-writing-mode-property" ;
+    cov:clauseTitle "E.1.2 The -epub-writing-mode property" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_e_1_css_writing_modes .
+
+epub:Clause_e_1_3_the_epub_text_combine_horizontal_and_epub_text_combine_properties a cov:Clause ;
+    cov:clauseNumber "e-1-3-the-epub-text-combine-horizontal-and-epub-text-combine-properties" ;
+    cov:clauseTitle "E.1.3 The -epub-text-combine-horizontal and -epub-text-combine properties" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_e_1_css_writing_modes .
+
+epub:Clause_e_2_css_text_level_3 a cov:Clause ;
+    cov:clauseNumber "e-2-css-text-level-3" ;
+    cov:clauseTitle "E.2 CSS text level 3" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_e_prefixed_css_properties .
+
+epub:Clause_e_2_1_the_epub_hyphens_property a cov:Clause ;
+    cov:clauseNumber "e-2-1-the-epub-hyphens-property" ;
+    cov:clauseTitle "E.2.1 The -epub-hyphens property" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_e_2_css_text_level_3 .
+
+epub:Clause_e_2_2_the_epub_line_break_property a cov:Clause ;
+    cov:clauseNumber "e-2-2-the-epub-line-break-property" ;
+    cov:clauseTitle "E.2.2 The -epub-line-break property" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_e_2_css_text_level_3 .
+
+epub:Clause_e_2_3_the_epub_text_align_last_property a cov:Clause ;
+    cov:clauseNumber "e-2-3-the-epub-text-align-last-property" ;
+    cov:clauseTitle "E.2.3 The -epub-text-align-last property" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_e_2_css_text_level_3 .
+
+epub:Clause_e_2_4_the_epub_word_break_property a cov:Clause ;
+    cov:clauseNumber "e-2-4-the-epub-word-break-property" ;
+    cov:clauseTitle "E.2.4 The -epub-word-break property" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_e_2_css_text_level_3 .
+
+epub:Clause_e_2_5_the_text_transform_property a cov:Clause ;
+    cov:clauseNumber "e-2-5-the-text-transform-property" ;
+    cov:clauseTitle "E.2.5 The text-transform property" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_e_2_css_text_level_3 .
+
+epub:Clause_e_3_css_text_decoration_level_3 a cov:Clause ;
+    cov:clauseNumber "e-3-css-text-decoration-level-3" ;
+    cov:clauseTitle "E.3 CSS text decoration level 3" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_e_prefixed_css_properties .
+
+epub:Clause_e_3_1_the_epub_text_emphasis_color_property a cov:Clause ;
+    cov:clauseNumber "e-3-1-the-epub-text-emphasis-color-property" ;
+    cov:clauseTitle "E.3.1 The -epub-text-emphasis-color Property" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_e_3_css_text_decoration_level_3 .
+
+epub:Clause_e_3_2_the_epub_text_emphasis_position_property a cov:Clause ;
+    cov:clauseNumber "e-3-2-the-epub-text-emphasis-position-property" ;
+    cov:clauseTitle "E.3.2 The -epub-text-emphasis-position property" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_e_3_css_text_decoration_level_3 .
+
+epub:Clause_e_3_3_the_epub_text_emphasis_style_property a cov:Clause ;
+    cov:clauseNumber "e-3-3-the-epub-text-emphasis-style-property" ;
+    cov:clauseTitle "E.3.3 The -epub-text-emphasis-style property" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_e_3_css_text_decoration_level_3 .
+
+epub:Clause_e_3_4_the_epub_text_underline_position_property a cov:Clause ;
+    cov:clauseNumber "e-3-4-the-epub-text-underline-position-property" ;
+    cov:clauseTitle "E.3.4 The -epub-text-underline-position property" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_e_3_css_text_decoration_level_3 .
+
+epub:Clause_f_the_viewport_meta_tag a cov:Clause ;
+    cov:clauseNumber "f-the-viewport-meta-tag" ;
+    cov:clauseTitle "F. The viewport meta tag" ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_f_1_introduction a cov:Clause ;
+    cov:clauseNumber "f-1-introduction" ;
+    cov:clauseTitle "F.1 Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_f_the_viewport_meta_tag .
+
+epub:Clause_f_2_syntax a cov:Clause ;
+    cov:clauseNumber "f-2-syntax" ;
+    cov:clauseTitle "F.2 Syntax" ;
+    cov:isNormative true ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_f_the_viewport_meta_tag .
+
+epub:Clause_g_schemas a cov:Clause ;
+    cov:clauseNumber "g-schemas" ;
+    cov:clauseTitle "G. Schemas" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_g_1_package_document_schema a cov:Clause ;
+    cov:clauseNumber "g-1-package-document-schema" ;
+    cov:clauseTitle "G.1 Package document schema" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_g_schemas .
+
+epub:Clause_g_2_ocf_schemas a cov:Clause ;
+    cov:clauseNumber "g-2-ocf-schemas" ;
+    cov:clauseTitle "G.2 OCF schemas" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_g_schemas .
+
+epub:Clause_g_2_1_schema_for_container_xml a cov:Clause ;
+    cov:clauseNumber "g-2-1-schema-for-container-xml" ;
+    cov:clauseTitle "G.2.1 Schema for container.xml" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_g_2_ocf_schemas .
+
+epub:Clause_g_2_2_schema_for_encryption_xml a cov:Clause ;
+    cov:clauseNumber "g-2-2-schema-for-encryption-xml" ;
+    cov:clauseTitle "G.2.2 Schema for encryption.xml" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_g_2_ocf_schemas .
+
+epub:Clause_g_2_3_schema_for_signatures_xml a cov:Clause ;
+    cov:clauseNumber "g-2-3-schema-for-signatures-xml" ;
+    cov:clauseTitle "G.2.3 Schema for signatures.xml" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_g_2_ocf_schemas .
+
+epub:Clause_g_3_media_overlays_schema a cov:Clause ;
+    cov:clauseNumber "g-3-media-overlays-schema" ;
+    cov:clauseTitle "G.3 Media overlays schema" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_g_schemas .
+
+epub:Clause_h_detailed_examples a cov:Clause ;
+    cov:clauseNumber "h-detailed-examples" ;
+    cov:clauseTitle "H. Detailed examples" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_h_1_resources a cov:Clause ;
+    cov:clauseNumber "h-1-resources" ;
+    cov:clauseTitle "H.1 Resources" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_h_detailed_examples .
+
+epub:Clause_h_2_scripting_contexts a cov:Clause ;
+    cov:clauseNumber "h-2-scripting-contexts" ;
+    cov:clauseTitle "H.2 Scripting contexts" ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_h_detailed_examples .
+
+epub:Clause_h_3_packaged_epub a cov:Clause ;
+    cov:clauseNumber "h-3-packaged-epub" ;
+    cov:clauseTitle "H.3 Packaged EPUB" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_h_detailed_examples .
+
+epub:Clause_h_4_clock_values a cov:Clause ;
+    cov:clauseNumber "h-4-clock-values" ;
+    cov:clauseTitle "H.4 Clock values" ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_h_detailed_examples .
+
+epub:Clause_i_media_type_registrations a cov:Clause ;
+    cov:clauseNumber "i-media-type-registrations" ;
+    cov:clauseTitle "I. Media type registrations" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_i_1_the_application_oebps_package_xml_media_type a cov:Clause ;
+    cov:clauseNumber "i-1-the-application-oebps-package-xml-media-type" ;
+    cov:clauseTitle "I.1 The application/oebps-package+xml media type" ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_i_media_type_registrations .
+
+epub:Clause_i_2_the_application_epub_zip_media_type a cov:Clause ;
+    cov:clauseNumber "i-2-the-application-epub-zip-media-type" ;
+    cov:clauseTitle "I.2 The application/epub+zip media type" ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_i_media_type_registrations .
+
+epub:Clause_j_index a cov:Clause ;
+    cov:clauseNumber "j-index" ;
+    cov:clauseTitle "J. Index" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_j_1_terms_defined_by_this_specification a cov:Clause ;
+    cov:clauseNumber "j-1-terms-defined-by-this-specification" ;
+    cov:clauseTitle "J.1 Terms defined by this specification" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_j_index .
+
+epub:Clause_j_2_terms_defined_by_reference a cov:Clause ;
+    cov:clauseNumber "j-2-terms-defined-by-reference" ;
+    cov:clauseTitle "J.2 Terms defined by reference" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_j_index .
+
+epub:Clause_k_change_log a cov:Clause ;
+    cov:clauseNumber "k-change-log" ;
+    cov:clauseTitle "K. Change log" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_l_acknowledgements a cov:Clause ;
+    cov:clauseNumber "l-acknowledgements" ;
+    cov:clauseTitle "L. Acknowledgements" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_m_references a cov:Clause ;
+    cov:clauseNumber "m-references" ;
+    cov:clauseTitle "M. References" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_epub33_title .
+
+epub:Clause_m_1_normative_references a cov:Clause ;
+    cov:clauseNumber "m-1-normative-references" ;
+    cov:clauseTitle "M.1 Normative references" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_m_references .
+
+epub:Clause_m_2_informative_references a cov:Clause ;
+    cov:clauseNumber "m-2-informative-references" ;
+    cov:clauseTitle "M.2 Informative references" ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_m_references .
+
+epub:Clause_rs33_title a cov:Clause ;
+    cov:clauseNumber "rs33:title" ;
+    cov:clauseTitle "EPUB Reading Systems 3.3" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false .
+
+epub:Clause_rs33_abstract a cov:Clause ;
+    cov:clauseNumber "rs33:abstract" ;
+    cov:clauseTitle "Abstract" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_rs33_sotd a cov:Clause ;
+    cov:clauseNumber "rs33:sotd" ;
+    cov:clauseTitle "Status of This Document" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_rs33_table_of_contents a cov:Clause ;
+    cov:clauseNumber "rs33:table-of-contents" ;
+    cov:clauseTitle "Table of Contents" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_rs33_x1_introduction a cov:Clause ;
+    cov:clauseNumber "rs33:x1-introduction" ;
+    cov:clauseTitle "1. Introduction" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_rs33_x1_1_overview a cov:Clause ;
+    cov:clauseNumber "rs33:x1-1-overview" ;
+    cov:clauseTitle "1.1 Overview" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_x1_introduction .
+
+epub:Clause_x1_2_terminology a cov:Clause ;
+    cov:clauseNumber "x1-2-terminology" ;
+    cov:clauseTitle "1.2 Terminology" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_x1_introduction .
+
+epub:Clause_x1_3_conformance a cov:Clause ;
+    cov:clauseNumber "x1-3-conformance" ;
+    cov:clauseTitle "1.3 Conformance" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_x1_introduction .
+
+epub:Clause_x1_4_relationship_to_other_specifications a cov:Clause ;
+    cov:clauseNumber "x1-4-relationship-to-other-specifications" ;
+    cov:clauseTitle "1.4 Relationship to other specifications" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_rs33_x1_introduction .
+
+epub:Clause_x1_4_1_relationship_to_html a cov:Clause ;
+    cov:clauseNumber "x1-4-1-relationship-to-html" ;
+    cov:clauseTitle "1.4.1 Relationship to HTML" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x1_4_relationship_to_other_specifications .
+
+epub:Clause_x1_4_2_relationship_to_svg a cov:Clause ;
+    cov:clauseNumber "x1-4-2-relationship-to-svg" ;
+    cov:clauseTitle "1.4.2 Relationship to SVG" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x1_4_relationship_to_other_specifications .
+
+epub:Clause_x2_reading_system_conformance a cov:Clause ;
+    cov:clauseNumber "x2-reading-system-conformance" ;
+    cov:clauseTitle "2. Reading system conformance" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x2_1_requirements a cov:Clause ;
+    cov:clauseNumber "x2-1-requirements" ;
+    cov:clauseTitle "2.1 Requirements" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x2_reading_system_conformance .
+
+epub:Clause_x2_2_error_handling a cov:Clause ;
+    cov:clauseNumber "x2-2-error-handling" ;
+    cov:clauseTitle "2.2 Error handling" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x2_reading_system_conformance .
+
+epub:Clause_x2_3_error_reporting a cov:Clause ;
+    cov:clauseNumber "x2-3-error-reporting" ;
+    cov:clauseTitle "2.3 Error reporting" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x2_reading_system_conformance .
+
+epub:Clause_x3_publication_resource_processing a cov:Clause ;
+    cov:clauseNumber "x3-publication-resource-processing" ;
+    cov:clauseTitle "3. Publication resource processing" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x3_1_core_media_types a cov:Clause ;
+    cov:clauseNumber "x3-1-core-media-types" ;
+    cov:clauseTitle "3.1 Core Media types" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resource_processing .
+
+epub:Clause_x3_2_foreign_resources a cov:Clause ;
+    cov:clauseNumber "x3-2-foreign-resources" ;
+    cov:clauseTitle "3.2 Foreign resources" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resource_processing .
+
+epub:Clause_x3_3_resource_locations a cov:Clause ;
+    cov:clauseNumber "x3-3-resource-locations" ;
+    cov:clauseTitle "3.3 Resource locations" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resource_processing .
+
+epub:Clause_x3_4_data_urls a cov:Clause ;
+    cov:clauseNumber "x3-4-data-urls" ;
+    cov:clauseTitle "3.4 Data URLs" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resource_processing .
+
+epub:Clause_x3_5_file_urls a cov:Clause ;
+    cov:clauseNumber "x3-5-file-urls" ;
+    cov:clauseTitle "3.5 File URLs" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resource_processing .
+
+epub:Clause_x3_6_xml_processing a cov:Clause ;
+    cov:clauseNumber "x3-6-xml-processing" ;
+    cov:clauseTitle "3.6 XML processing" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resource_processing .
+
+epub:Clause_x3_7_internationalization a cov:Clause ;
+    cov:clauseNumber "x3-7-internationalization" ;
+    cov:clauseTitle "3.7 Internationalization" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resource_processing .
+
+epub:Clause_x3_8_network_access a cov:Clause ;
+    cov:clauseNumber "x3-8-network-access" ;
+    cov:clauseTitle "3.8 Network access" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resource_processing .
+
+epub:Clause_x3_9_external_links a cov:Clause ;
+    cov:clauseNumber "x3-9-external-links" ;
+    cov:clauseTitle "3.9 External links" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x3_publication_resource_processing .
+
+epub:Clause_x4_open_container_format_ocf_processing a cov:Clause ;
+    cov:clauseNumber "x4-open-container-format-ocf-processing" ;
+    cov:clauseTitle "4. Open Container Format (OCF) processing" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x4_1_ocf_abstract_container a cov:Clause ;
+    cov:clauseNumber "x4-1-ocf-abstract-container" ;
+    cov:clauseTitle "4.1 OCF abstract container" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x4_open_container_format_ocf_processing .
+
+epub:Clause_x4_1_1_url_of_the_root_directory a cov:Clause ;
+    cov:clauseNumber "x4-1-1-url-of-the-root-directory" ;
+    cov:clauseTitle "4.1.1 URL of the root directory" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_1_ocf_abstract_container .
+
+epub:Clause_x4_1_2_file_names a cov:Clause ;
+    cov:clauseNumber "x4-1-2-file-names" ;
+    cov:clauseTitle "4.1.2 File names" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_1_ocf_abstract_container .
+
+epub:Clause_x4_1_3_meta_inf_directory a cov:Clause ;
+    cov:clauseNumber "x4-1-3-meta-inf-directory" ;
+    cov:clauseTitle "4.1.3 META-INF directory" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_1_ocf_abstract_container .
+
+epub:Clause_x4_2_ocf_zip_container a cov:Clause ;
+    cov:clauseNumber "x4-2-ocf-zip-container" ;
+    cov:clauseTitle "4.2 OCF ZIP container" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_open_container_format_ocf_processing .
+
+epub:Clause_x4_3_font_obfuscation a cov:Clause ;
+    cov:clauseNumber "x4-3-font-obfuscation" ;
+    cov:clauseTitle "4.3 Font obfuscation" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x4_open_container_format_ocf_processing .
+
+epub:Clause_x5_package_document_processing a cov:Clause ;
+    cov:clauseNumber "x5-package-document-processing" ;
+    cov:clauseTitle "5. Package document processing" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x5_1_base_direction a cov:Clause ;
+    cov:clauseNumber "x5-1-base-direction" ;
+    cov:clauseTitle "5.1 Base direction" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_package_document_processing .
+
+epub:Clause_x5_2_unique_identifier a cov:Clause ;
+    cov:clauseNumber "x5-2-unique-identifier" ;
+    cov:clauseTitle "5.2 Unique identifier" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_package_document_processing .
+
+epub:Clause_x5_3_metadata a cov:Clause ;
+    cov:clauseNumber "x5-3-metadata" ;
+    cov:clauseTitle "5.3 Metadata" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_package_document_processing .
+
+epub:Clause_x5_4_manifest a cov:Clause ;
+    cov:clauseNumber "x5-4-manifest" ;
+    cov:clauseTitle "5.4 Manifest" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_package_document_processing .
+
+epub:Clause_x5_5_spine a cov:Clause ;
+    cov:clauseNumber "x5-5-spine" ;
+    cov:clauseTitle "5.5 Spine" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_package_document_processing .
+
+epub:Clause_x5_5_1_spine_overrides a cov:Clause ;
+    cov:clauseNumber "x5-5-1-spine-overrides" ;
+    cov:clauseTitle "5.5.1 Spine overrides" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_5_spine .
+
+epub:Clause_x5_6_collections a cov:Clause ;
+    cov:clauseNumber "x5-6-collections" ;
+    cov:clauseTitle "5.6 Collections" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_package_document_processing .
+
+epub:Clause_x5_7_legacy_features a cov:Clause ;
+    cov:clauseNumber "x5-7-legacy-features" ;
+    cov:clauseTitle "5.7 Legacy features" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x5_package_document_processing .
+
+epub:Clause_x6_epub_content_document_processing a cov:Clause ;
+    cov:clauseNumber "x6-epub-content-document-processing" ;
+    cov:clauseTitle "6. EPUB content document processing" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_rs33_x6_1_xhtml_content_documents a cov:Clause ;
+    cov:clauseNumber "rs33:x6-1-xhtml-content-documents" ;
+    cov:clauseTitle "6.1 XHTML content documents" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_epub_content_document_processing .
+
+epub:Clause_x6_1_1_html_extensions a cov:Clause ;
+    cov:clauseNumber "x6-1-1-html-extensions" ;
+    cov:clauseTitle "6.1.1 HTML extensions" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_rs33_x6_1_xhtml_content_documents .
+
+epub:Clause_x6_1_1_1_rdfa a cov:Clause ;
+    cov:clauseNumber "x6-1-1-1-rdfa" ;
+    cov:clauseTitle "6.1.1.1 RDFa" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_1_html_extensions .
+
+epub:Clause_x6_1_1_2_content_switching_deprecated a cov:Clause ;
+    cov:clauseNumber "x6-1-1-2-content-switching-deprecated" ;
+    cov:clauseTitle "6.1.1.2 Content switching (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_1_html_extensions .
+
+epub:Clause_x6_1_1_3_the_epub_trigger_element_deprecated a cov:Clause ;
+    cov:clauseNumber "x6-1-1-3-the-epub-trigger-element-deprecated" ;
+    cov:clauseTitle "6.1.1.3 The epub:trigger element (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_1_html_extensions .
+
+epub:Clause_x6_1_1_4_custom_attributes a cov:Clause ;
+    cov:clauseNumber "x6-1-1-4-custom-attributes" ;
+    cov:clauseTitle "6.1.1.4 Custom attributes" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_1_html_extensions .
+
+epub:Clause_x6_1_2_html_deviations_and_constraints a cov:Clause ;
+    cov:clauseNumber "x6-1-2-html-deviations-and-constraints" ;
+    cov:clauseTitle "6.1.2 HTML deviations and constraints" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_rs33_x6_1_xhtml_content_documents .
+
+epub:Clause_x6_1_2_1_microdata a cov:Clause ;
+    cov:clauseNumber "x6-1-2-1-microdata" ;
+    cov:clauseTitle "6.1.2.1 Microdata" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_2_html_deviations_and_constraints .
+
+epub:Clause_x6_1_2_2_mathml a cov:Clause ;
+    cov:clauseNumber "x6-1-2-2-mathml" ;
+    cov:clauseTitle "6.1.2.2 MathML" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_2_html_deviations_and_constraints .
+
+epub:Clause_x6_1_2_3_embedded_svg a cov:Clause ;
+    cov:clauseNumber "x6-1-2-3-embedded-svg" ;
+    cov:clauseTitle "6.1.2.3 Embedded SVG" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_2_html_deviations_and_constraints .
+
+epub:Clause_x6_1_2_3_1_embedded_svg_and_css a cov:Clause ;
+    cov:clauseNumber "x6-1-2-3-1-embedded-svg-and-css" ;
+    cov:clauseTitle "6.1.2.3.1 Embedded SVG and CSS" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_2_3_embedded_svg .
+
+epub:Clause_x6_1_2_4_form_submission a cov:Clause ;
+    cov:clauseNumber "x6-1-2-4-form-submission" ;
+    cov:clauseTitle "6.1.2.4 Form submission" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_1_2_html_deviations_and_constraints .
+
+epub:Clause_rs33_x6_2_svg_content_documents a cov:Clause ;
+    cov:clauseNumber "rs33:x6-2-svg-content-documents" ;
+    cov:clauseTitle "6.2 SVG content documents" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_epub_content_document_processing .
+
+epub:Clause_x6_3_cascading_style_sheets_css a cov:Clause ;
+    cov:clauseNumber "x6-3-cascading-style-sheets-css" ;
+    cov:clauseTitle "6.3 Cascading Style Sheets (CSS)" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_epub_content_document_processing .
+
+epub:Clause_x6_4_scripting a cov:Clause ;
+    cov:clauseNumber "x6-4-scripting" ;
+    cov:clauseTitle "6.4 Scripting" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_epub_content_document_processing .
+
+epub:Clause_x6_4_1_local_storage a cov:Clause ;
+    cov:clauseNumber "x6-4-1-local-storage" ;
+    cov:clauseTitle "6.4.1 Local storage" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_4_scripting .
+
+epub:Clause_x6_4_2_event_model a cov:Clause ;
+    cov:clauseNumber "x6-4-2-event-model" ;
+    cov:clauseTitle "6.4.2 Event model" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_4_scripting .
+
+epub:Clause_x6_4_3_security_considerations a cov:Clause ;
+    cov:clauseNumber "x6-4-3-security-considerations" ;
+    cov:clauseTitle "6.4.3 Security considerations" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x6_4_scripting .
+
+epub:Clause_x7_navigation_document_processing a cov:Clause ;
+    cov:clauseNumber "x7-navigation-document-processing" ;
+    cov:clauseTitle "7. Navigation document processing" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x8_layout_rendering_control_processing a cov:Clause ;
+    cov:clauseNumber "x8-layout-rendering-control-processing" ;
+    cov:clauseTitle "8. Layout rendering control processing" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x8_1_fixed_layout_documents a cov:Clause ;
+    cov:clauseNumber "x8-1-fixed-layout-documents" ;
+    cov:clauseTitle "8.1 Fixed-layout documents" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_layout_rendering_control_processing .
+
+epub:Clause_x8_1_1_fixed_layout_properties a cov:Clause ;
+    cov:clauseNumber "x8-1-1-fixed-layout-properties" ;
+    cov:clauseTitle "8.1.1 Fixed-layout properties" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x8_1_fixed_layout_documents .
+
+epub:Clause_x8_1_1_1_the_rendition_layout_property a cov:Clause ;
+    cov:clauseNumber "x8-1-1-1-the-rendition-layout-property" ;
+    cov:clauseTitle "8.1.1.1 The rendition:layout property" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_1_1_fixed_layout_properties .
+
+epub:Clause_x8_1_1_2_the_rendition_orientation_property a cov:Clause ;
+    cov:clauseNumber "x8-1-1-2-the-rendition-orientation-property" ;
+    cov:clauseTitle "8.1.1.2 The rendition:orientation property" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_1_1_fixed_layout_properties .
+
+epub:Clause_x8_1_1_3_the_rendition_spread_property a cov:Clause ;
+    cov:clauseNumber "x8-1-1-3-the-rendition-spread-property" ;
+    cov:clauseTitle "8.1.1.3 The rendition:spread property" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_1_1_fixed_layout_properties .
+
+epub:Clause_x8_1_1_4_the_rendition_page_spread_properties a cov:Clause ;
+    cov:clauseNumber "x8-1-1-4-the-rendition-page-spread-properties" ;
+    cov:clauseTitle "8.1.1.4 The rendition:page-spread-* properties" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_1_1_fixed_layout_properties .
+
+epub:Clause_x8_1_2_initial_containing_block_dimensions a cov:Clause ;
+    cov:clauseNumber "x8-1-2-initial-containing-block-dimensions" ;
+    cov:clauseTitle "8.1.2 Initial containing block dimensions" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_1_fixed_layout_documents .
+
+epub:Clause_x8_1_3_viewport_rendering a cov:Clause ;
+    cov:clauseNumber "x8-1-3-viewport-rendering" ;
+    cov:clauseTitle "8.1.3 Viewport rendering" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_1_fixed_layout_documents .
+
+epub:Clause_x8_2_reflowable_layouts a cov:Clause ;
+    cov:clauseNumber "x8-2-reflowable-layouts" ;
+    cov:clauseTitle "8.2 Reflowable layouts" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x8_layout_rendering_control_processing .
+
+epub:Clause_x8_2_1_the_rendition_flow_property a cov:Clause ;
+    cov:clauseNumber "x8-2-1-the-rendition-flow-property" ;
+    cov:clauseTitle "8.2.1 The rendition:flow property" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_2_reflowable_layouts .
+
+epub:Clause_x8_2_2_the_rendition_align_x_center_property a cov:Clause ;
+    cov:clauseNumber "x8-2-2-the-rendition-align-x-center-property" ;
+    cov:clauseTitle "8.2.2 The rendition:align-x-center property" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_2_reflowable_layouts .
+
+epub:Clause_x8_3_the_viewport_meta_tag a cov:Clause ;
+    cov:clauseNumber "x8-3-the-viewport-meta-tag" ;
+    cov:clauseTitle "8.3 The viewport meta tag" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_layout_rendering_control_processing .
+
+epub:Clause_x8_4_custom_properties a cov:Clause ;
+    cov:clauseNumber "x8-4-custom-properties" ;
+    cov:clauseTitle "8.4 Custom properties" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x8_layout_rendering_control_processing .
+
+epub:Clause_x9_media_overlays_processing a cov:Clause ;
+    cov:clauseNumber "x9-media-overlays-processing" ;
+    cov:clauseTitle "9. Media overlays processing" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x9_1_loading_the_media_overlay a cov:Clause ;
+    cov:clauseNumber "x9-1-loading-the-media-overlay" ;
+    cov:clauseTitle "9.1 Loading the media overlay" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_media_overlays_processing .
+
+epub:Clause_x9_2_basic_playback a cov:Clause ;
+    cov:clauseNumber "x9-2-basic-playback" ;
+    cov:clauseTitle "9.2 Basic playback" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x9_media_overlays_processing .
+
+epub:Clause_x9_2_1_timing_and_synchronization a cov:Clause ;
+    cov:clauseNumber "x9-2-1-timing-and-synchronization" ;
+    cov:clauseTitle "9.2.1 Timing and synchronization" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_2_basic_playback .
+
+epub:Clause_x9_2_2_rendering_audio a cov:Clause ;
+    cov:clauseNumber "x9-2-2-rendering-audio" ;
+    cov:clauseTitle "9.2.2 Rendering audio" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_2_basic_playback .
+
+epub:Clause_x9_2_3_rendering_epub_content_document_elements a cov:Clause ;
+    cov:clauseNumber "x9-2-3-rendering-epub-content-document-elements" ;
+    cov:clauseTitle "9.2.3 Rendering EPUB content document elements" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_2_basic_playback .
+
+epub:Clause_x9_3_interacting_with_the_epub_content_document a cov:Clause ;
+    cov:clauseNumber "x9-3-interacting-with-the-epub-content-document" ;
+    cov:clauseTitle "9.3 Interacting with the EPUB content document" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x9_media_overlays_processing .
+
+epub:Clause_x9_3_1_navigation a cov:Clause ;
+    cov:clauseNumber "x9-3-1-navigation" ;
+    cov:clauseTitle "9.3.1 Navigation" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_3_interacting_with_the_epub_content_document .
+
+epub:Clause_x9_3_2_embedded_audio_and_video_deprecated a cov:Clause ;
+    cov:clauseNumber "x9-3-2-embedded-audio-and-video-deprecated" ;
+    cov:clauseTitle "9.3.2 Embedded audio and video (deprecated)" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_3_interacting_with_the_epub_content_document .
+
+epub:Clause_x9_3_3_text_to_speech a cov:Clause ;
+    cov:clauseNumber "x9-3-3-text-to-speech" ;
+    cov:clauseTitle "9.3.3 Text-to-speech" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x9_3_interacting_with_the_epub_content_document .
+
+epub:Clause_rs33_x9_4_skippability_and_escapability a cov:Clause ;
+    cov:clauseNumber "rs33:x9-4-skippability-and-escapability" ;
+    cov:clauseTitle "9.4 Skippability and escapability" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_x9_media_overlays_processing .
+
+epub:Clause_rs33_x9_4_1_skippability a cov:Clause ;
+    cov:clauseNumber "rs33:x9-4-1-skippability" ;
+    cov:clauseTitle "9.4.1 Skippability" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_x9_4_skippability_and_escapability .
+
+epub:Clause_rs33_x9_4_2_escapability a cov:Clause ;
+    cov:clauseNumber "rs33:x9-4-2-escapability" ;
+    cov:clauseTitle "9.4.2 Escapability" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_x9_4_skippability_and_escapability .
+
+epub:Clause_x10_processing_structural_semantics a cov:Clause ;
+    cov:clauseNumber "x10-processing-structural-semantics" ;
+    cov:clauseTitle "10. Processing structural semantics" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x11_processing_property_values a cov:Clause ;
+    cov:clauseNumber "x11-processing-property-values" ;
+    cov:clauseTitle "11. Processing property values" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x12_backward_compatibility a cov:Clause ;
+    cov:clauseNumber "x12-backward-compatibility" ;
+    cov:clauseTitle "12. Backward compatibility" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x13_forward_compatibility a cov:Clause ;
+    cov:clauseNumber "x13-forward-compatibility" ;
+    cov:clauseTitle "13. Forward compatibility" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x14_accessibility a cov:Clause ;
+    cov:clauseNumber "x14-accessibility" ;
+    cov:clauseTitle "14. Accessibility" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x15_security_and_privacy a cov:Clause ;
+    cov:clauseNumber "x15-security-and-privacy" ;
+    cov:clauseTitle "15. Security and privacy" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_x15_1_overview a cov:Clause ;
+    cov:clauseNumber "x15-1-overview" ;
+    cov:clauseTitle "15.1 Overview" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x15_security_and_privacy .
+
+epub:Clause_x15_2_threat_model a cov:Clause ;
+    cov:clauseNumber "x15-2-threat-model" ;
+    cov:clauseTitle "15.2 Threat model" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x15_security_and_privacy .
+
+epub:Clause_x15_3_recommendations a cov:Clause ;
+    cov:clauseNumber "x15-3-recommendations" ;
+    cov:clauseTitle "15.3 Recommendations" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_x15_security_and_privacy .
+
+epub:Clause_rs33_a_unsupported_features a cov:Clause ;
+    cov:clauseNumber "rs33:a-unsupported-features" ;
+    cov:clauseTitle "A. Unsupported features" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_b_epubreadingsystem_object a cov:Clause ;
+    cov:clauseNumber "b-epubreadingsystem-object" ;
+    cov:clauseTitle "B. epubReadingSystem object" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_b_1_interface_definition a cov:Clause ;
+    cov:clauseNumber "b-1-interface-definition" ;
+    cov:clauseTitle "B.1 Interface definition" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_b_epubreadingsystem_object .
+
+epub:Clause_b_2_description a cov:Clause ;
+    cov:clauseNumber "b-2-description" ;
+    cov:clauseTitle "B.2 Description" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_b_epubreadingsystem_object .
+
+epub:Clause_b_3_properties a cov:Clause ;
+    cov:clauseNumber "b-3-properties" ;
+    cov:clauseTitle "B.3 Properties" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_b_epubreadingsystem_object .
+
+epub:Clause_b_4_methods a cov:Clause ;
+    cov:clauseNumber "b-4-methods" ;
+    cov:clauseTitle "B.4 Methods" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_b_epubreadingsystem_object .
+
+epub:Clause_b_4_1_hasfeature a cov:Clause ;
+    cov:clauseNumber "b-4-1-hasfeature" ;
+    cov:clauseTitle "B.4.1 hasFeature" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_b_4_methods .
+
+epub:Clause_b_4_1_1_description a cov:Clause ;
+    cov:clauseNumber "b-4-1-1-description" ;
+    cov:clauseTitle "B.4.1.1 Description" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_b_4_1_hasfeature .
+
+epub:Clause_b_4_1_2_features a cov:Clause ;
+    cov:clauseNumber "b-4-1-2-features" ;
+    cov:clauseTitle "B.4.1.2 Features" ;
+    cov:isNormative true ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_b_4_1_hasfeature .
+
+epub:Clause_c_index a cov:Clause ;
+    cov:clauseNumber "c-index" ;
+    cov:clauseTitle "C. Index" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_c_1_terms_defined_by_this_specification a cov:Clause ;
+    cov:clauseNumber "c-1-terms-defined-by-this-specification" ;
+    cov:clauseTitle "C.1 Terms defined by this specification" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_c_index .
+
+epub:Clause_c_2_terms_defined_by_reference a cov:Clause ;
+    cov:clauseNumber "c-2-terms-defined-by-reference" ;
+    cov:clauseTitle "C.2 Terms defined by reference" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_c_index .
+
+epub:Clause_d_change_log a cov:Clause ;
+    cov:clauseNumber "d-change-log" ;
+    cov:clauseTitle "D. Change log" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_e_acknowledgements a cov:Clause ;
+    cov:clauseNumber "e-acknowledgements" ;
+    cov:clauseTitle "E. Acknowledgements" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_f_references a cov:Clause ;
+    cov:clauseNumber "f-references" ;
+    cov:clauseTitle "F. References" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf false ;
+    cov:parentClause epub:Clause_rs33_title .
+
+epub:Clause_f_1_normative_references a cov:Clause ;
+    cov:clauseNumber "f-1-normative-references" ;
+    cov:clauseTitle "F.1 Normative references" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_f_references .
+
+epub:Clause_f_2_informative_references a cov:Clause ;
+    cov:clauseNumber "f-2-informative-references" ;
+    cov:clauseTitle "F.2 Informative references" ;
+    cov:isNormative false ;
+    cov:owningPhase "P8" ;
+    cov:isLeaf true ;
+    cov:parentClause epub:Clause_f_references .
+

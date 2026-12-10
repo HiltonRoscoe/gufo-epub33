@@ -1,0 +1,56 @@
+@prefix epub:   <https://hiltonroscoe.com/ns/gufo/epub33#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc:     <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/epub33#abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/epub33#> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-EPUB 3.3 examples"@en ;
+    rdfs:comment "One consistent publication, its container, package, content document, and a reading system. The recommendations are not the publication."@en .
+
+epub:Epub33 a markup:Recommendation ;
+    rdfs:label "EPUB 3.3"@en ;
+    rdfs:comment "W3C Recommendation, 13 January 2026."@en ;
+    markup:defines epub:epubLanguage .
+
+epub:EpubRs33 a markup:Recommendation ;
+    rdfs:label "EPUB Reading Systems 3.3"@en ;
+    rdfs:comment "W3C Recommendation, 17 October 2024."@en ;
+    markup:defines epub:epubLanguage .
+
+epub:epubLanguage a epub:EpubLanguage ;
+    rdfs:label "EPUB 3.3 language"@en .
+
+epub:samplePublication a epub:EpubPublication ;
+    rdfs:label "sample publication"@en ;
+    epub:packagedIn epub:sampleContainer ;
+    epub:hasPackageDocument epub:samplePackage .
+
+epub:sampleContainer a epub:EpubContainer ;
+    rdfs:label "sample container"@en .
+
+epub:samplePackage a epub:PackageDocument ;
+    rdfs:label "sample package document"@en ;
+    epub:hasCharacterEncoding epub:encodingUtf8 ;
+    epub:hasMediaType epub:mt_package .
+
+epub:mt_package a epub:MediaType ;
+    rdfs:label "application/oebps-package+xml"@en .
+
+epub:sampleContent a epub:XhtmlContentDocument ;
+    rdfs:label "sample content document"@en ;
+    epub:hasCharacterEncoding epub:encodingUtf8 ;
+    epub:hasMediaType epub:mt_application_xhtml_xml .
+
+epub:sampleReadingSystem a epub:ReadingSystem ;
+    rdfs:label "sample reading system"@en ;
+    epub:hasViewport epub:sampleViewport .
+
+epub:sampleViewport a epub:Viewport ;
+    rdfs:label "sample viewport"@en .
+
+epub:samplePlayback a epub:Playback ;
+    rdfs:label "sample playback"@en ;
+    epub:performedBy epub:sampleReadingSystem .

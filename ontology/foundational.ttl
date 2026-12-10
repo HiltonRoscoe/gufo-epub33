@@ -1,0 +1,492 @@
+@prefix epub:   <https://hiltonroscoe.com/ns/gufo/epub33#> .
+@prefix xml1:   <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov:    <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo:   <http://purl.org/nemo/gufo#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix dc:     <http://purl.org/dc/elements/1.1/> .
+
+# Reference decisions are fixed in this comment before the axioms.
+# The table in docs/clause-map.md is the same record.
+#
+# Tracked editions, from the formalize-everything TIER3 shortnames epub-33
+# and epub-rs-33, resolved to the newest W3C Recommendation of each:
+# EPUB 3.3, Recommendation, 13 January 2026, and
+# EPUB Reading Systems 3.3, Recommendation, 17 October 2024.
+# One namespace. Reading Systems is not a second ontology.
+# The Reading Systems bibliography still names EPUB 3.3 as 25 May 2023.
+# This ontology models the 13 January 2026 Recommendation beside the
+# 17 October 2024 Reading Systems Recommendation.
+#
+# gUFO and markup are imported. Publication, formal language, constraint,
+# violation, amends, and alignsWith stay in the markup namespace.
+# BCP 14 (RFC 2119, March 1997, and RFC 8174, May 2017) is the same
+# requirement-level construct as markup#requirement-levels. T5. Imported.
+# This module does not declare a second requirement-level class.
+#
+# XML 1.0 (Fifth Edition), 26 November 2008, is the same document, edition,
+# and date as https://hiltonroscoe.com/ns/gufo/xml#. T5. Imported.
+# An XML publication resource is an xml1:Document. No owner axiom is false
+# of that class: it is still one well-formed document, with one root element
+# and one document type. EPUB bans on external entity declarations and on
+# XInclude are narrowing constraints, not a rejection of those axioms.
+# This module does not subclass xml1:Element for an XHTML or SVG content
+# document element.
+#
+# Namespaces in XML 1.0 (Third Edition), 8 December 2009, is the same
+# document, edition, and date as gufo-xmlns. The owner class of a
+# namespace-well-formed document is xmlns:NamespaceWellFormedDocument in
+# https://hiltonroscoe.com/ns/gufo/xmlns#conformance. This spine does not
+# import that module: its closure pulls the XML grammar modules into the
+# reasoner. epub:NamespaceWellFormedness records the EPUB requirement on
+# epub:XmlPublicationResource. It is not a subclass of the owner class.
+#
+# HTML Living Standard (undated) is not the HTML5 Recommendation of
+# 28 October 2014 modeled by https://hiltonroscoe.com/ns/gufo/html#.
+# T2. No import. epub:XhtmlContentDocument alignsWith html:HtmlDocument.
+# SVG, cited as the latest recommended specification, is not the SVG 2
+# Candidate Recommendation of 6 October 2026, and that ontology declares
+# no document class. T2. No import and no alignment triple.
+# SMIL 3.0, 1 December 2008, matches the document modeled by
+# https://hiltonroscoe.com/ns/gufo/smil#. smil:SmilDocument is not an
+# XML 1.0 document class. An EPUB media overlay is an XML 1.0 document
+# with a closed element set. T2. alignsWith, no import, no subclass.
+# The URL Standard is not RFC 3986. T2. epub:ContentUrl alignsWith uri:URI.
+# BCP 47 as cited (RFC 5646, September 2009) is not the pair of RFC 5646
+# and RFC 4647 modeled by https://hiltonroscoe.com/ns/gufo/bcp47#.
+# T2. epub:LanguageTag alignsWith bcp47:LanguageTag.
+# MathML 3.0 2nd Edition is not MathML Core. CSS Snapshot, UAX #9, UAX #15,
+# Unicode "latest", and the other bibliography entries are citations.
+# No import. Grove, XDM, XPath functions, and serialization are not
+# incorporated. EPUB Accessibility 1.1 is cited, not a third tracked edition.
+#
+# License of this ontology: CC BY 4.0. The pinned HTML stays under the
+# W3C document license.
+
+<https://hiltonroscoe.com/ns/gufo/epub33#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> ,
+                <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    dc:title "gUFO-EPUB 3.3 spine"@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Spine for EPUB 3.3 (Recommendation, 13 January 2026) and EPUB Reading Systems 3.3 (Recommendation, 17 October 2024). Reference decisions are in the leading comment and in docs/clause-map.md."@en .
+
+epub:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+cov:clauseNumber a owl:AnnotationProperty ;
+    rdfs:label "clause number"@en ;
+    rdfs:comment "Factual reference to a heading id in the pinned EPUB or Reading Systems edition. Declared here so this module stays OWL 2 DL. This module does not import the coverage vocabulary."@en .
+
+skos:definition a owl:AnnotationProperty .
+dct:license a owl:AnnotationProperty .
+dc:title a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Properties
+# ---------------------------------------------------------------------------
+
+epub:packagedIn a owl:ObjectProperty ;
+    rdfs:label "packaged in"@en ;
+    skos:definition "Relates an EPUB publication to the OCF container that carries it."@en ;
+    rdfs:domain epub:EpubPublication ;
+    rdfs:range epub:EpubContainer .
+
+epub:hasPackageDocument a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has package document"@en ;
+    skos:definition "Relates an EPUB publication to its one package document."@en ;
+    rdfs:domain epub:EpubPublication ;
+    rdfs:range epub:PackageDocument .
+
+epub:hasMediaType a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has media type"@en ;
+    skos:definition "Relates a publication resource to the one media type named for it in the package."@en ;
+    rdfs:domain epub:PublicationResource ;
+    rdfs:range epub:MediaType .
+
+epub:hasCharacterEncoding a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has character encoding"@en ;
+    skos:definition "Relates an XML publication resource to the one encoding, UTF-8 or UTF-16, of its octets."@en ;
+    rdfs:domain epub:XmlPublicationResource ;
+    rdfs:range epub:XmlCharacterEncoding .
+
+epub:hasViewport a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has viewport"@en ;
+    skos:definition "Relates a reading system to the single viewport it presents, when it presents one."@en ;
+    rdfs:domain epub:ReadingSystem ;
+    rdfs:range epub:Viewport .
+
+epub:performedBy a owl:ObjectProperty ;
+    rdfs:label "performed by"@en ;
+    skos:definition "Relates a playback event to the reading system that performs it."@en ;
+    rdfs:domain epub:Playback ;
+    rdfs:range epub:ReadingSystem .
+
+epub:plays a owl:ObjectProperty ;
+    rdfs:label "plays"@en ;
+    skos:definition "Relates a playback event to the media overlay it plays."@en ;
+    rdfs:domain epub:Playback ;
+    rdfs:range epub:MediaOverlay .
+
+# ---------------------------------------------------------------------------
+# Publications, containers, reading systems
+# ---------------------------------------------------------------------------
+
+epub:EpubPublication a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "EPUB publication"@en ;
+    skos:definition "A packaged rendition of content and resources, carried by one OCF container and described by one package document."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex of resources. Not the W3C Recommendation, and not the reading event."@en ;
+    owl:disjointWith epub:EpubContainer , epub:ReadingSystem , epub:EpubLanguage , markup:Recommendation .
+
+epub:EpubContainer a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "EPUB container"@en ;
+    skos:definition "The OCF ZIP archive that carries one EPUB publication, including the mimetype file and the META-INF directory."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. The container is not the publication it carries."@en .
+
+epub:ReadingSystem a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "reading system"@en ;
+    skos:definition "A system that processes an EPUB publication and presents it. It may be distributed across components. It is not the playback event."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex of software and, when present, a viewport. Not an event."@en ;
+    owl:disjointWith epub:Playback .
+
+epub:Viewport a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "viewport"@en ;
+    skos:definition "The region in which a reading system presents a rendition of an EPUB publication."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind."@en .
+
+epub:Playback a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "playback"@en ;
+    skos:definition "An event in which a reading system plays a media overlay."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The reading system is the performer, not this event."@en .
+
+# ---------------------------------------------------------------------------
+# Resources
+# ---------------------------------------------------------------------------
+
+epub:PublicationResource a owl:Class , gufo:Mixin ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "publication resource"@en ;
+    skos:definition "A resource carried in an EPUB container and described from the package. The mixin does not supply identity. An XML resource takes its identity from the XML document kind. A non-XML resource takes its identity from epub:NonXmlPublicationResource."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Mixin. Not a second Kind beside xml1:Document."@en .
+
+epub:NonXmlPublicationResource a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex , epub:PublicationResource ;
+    rdfs:label "non-XML publication resource"@en ;
+    skos:definition "A publication resource that is not an XML document, such as a raster image, a font, an audio clip, a style sheet, or a script."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Identity for resources that are not xml1:Document."@en ;
+    owl:disjointWith epub:XmlPublicationResource .
+
+epub:XmlPublicationResource a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Document , epub:PublicationResource ;
+    rdfs:label "XML publication resource"@en ;
+    skos:definition "A publication resource that is a well-formed XML 1.0 document. EPUB further requires a UTF-8 or UTF-16 encoding and namespace-conforming names, and it forbids external entity declarations and XInclude."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Narrowing of xml1:Document. The XML document kind supplies identity. The namespace-well-formed document class is not subclassed here; see the module comment."@en ;
+    cov:clauseNumber "confreq-xml-wellformed" .
+
+epub:ContentDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:XmlPublicationResource ;
+    rdfs:label "EPUB content document"@en ;
+    skos:definition "An XML publication resource that a reading system renders as content, either XHTML or SVG."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    owl:disjointWith epub:MediaOverlay , epub:PackageDocument .
+
+epub:CoreMediaTypeResource a owl:Class , gufo:Mixin ;
+    rdfs:subClassOf epub:PublicationResource ;
+    rdfs:label "core media type resource"@en ;
+    skos:definition "A publication resource whose media type is one of the core media types. Inclusion in that set does not by itself mean every reading system renders it."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Mixin."@en ;
+    owl:disjointWith epub:ForeignResource .
+
+epub:ForeignResource a owl:Class , gufo:Mixin ;
+    rdfs:subClassOf epub:PublicationResource ;
+    rdfs:label "foreign resource"@en ;
+    skos:definition "A publication resource whose media type is not a core media type. A reading system is not required to render it without a fallback."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Mixin."@en .
+
+epub:XhtmlContentDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:ContentDocument , epub:CoreMediaTypeResource ;
+    rdfs:label "XHTML content document"@en ;
+    skos:definition "An EPUB content document whose root is HTML in the XML syntax and whose media type is application/xhtml+xml."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Not a subclass of an HTML element class. Alignment with html:HtmlDocument is in ontology/alignment.ttl."@en ;
+    owl:disjointWith epub:SvgContentDocument .
+
+epub:SvgContentDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:ContentDocument , epub:CoreMediaTypeResource ;
+    rdfs:label "SVG content document"@en ;
+    skos:definition "An EPUB content document that is an SVG document and whose media type is image/svg+xml."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The cited SVG edition is not the SVG 2 Candidate Recommendation, and that ontology has no document class, so this class is not a subclass of an SVG class."@en .
+
+epub:NavigationDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:XhtmlContentDocument ;
+    rdfs:label "navigation document"@en ;
+    skos:definition "An XHTML content document that provides the navigation for an EPUB publication, including the table of contents."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+epub:ScriptedContentDocument a owl:Class , gufo:Role ;
+    rdfs:subClassOf epub:ContentDocument ;
+    rdfs:label "scripted content document"@en ;
+    skos:definition "A content document in its role of containing executable script. The same document is a content document when scripting is ignored."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role. Not a second kind of document."@en .
+
+epub:MediaOverlay a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:XmlPublicationResource , epub:CoreMediaTypeResource ;
+    rdfs:label "media overlay"@en ;
+    skos:definition "An XML publication resource, media type application/smil+xml, that synchronizes text and audio. It is not itself a content document."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Not a subclass of smil:SmilDocument. That class is not an XML 1.0 document class, and an overlay is."@en .
+
+epub:PackageDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:XmlPublicationResource ;
+    rdfs:label "package document"@en ;
+    skos:definition "The XML publication resource that describes one EPUB publication: its metadata, manifest, and spine. It is not a content document and not the publication itself."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+epub:Ncx a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:XmlPublicationResource , epub:CoreMediaTypeResource ;
+    rdfs:label "NCX"@en ;
+    skos:definition "A legacy navigation control file carried with media type application/x-dtbncx+xml. EPUB 3 reading systems are not required to use it."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Kept as a class because the edition still names the legacy file."@en .
+
+epub:RasterImage a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:NonXmlPublicationResource , epub:CoreMediaTypeResource ;
+    rdfs:label "raster image"@en ;
+    skos:definition "A non-XML publication resource that is a GIF, JPEG, PNG, or WebP image."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. SVG is an XML content document, not a raster image."@en .
+
+epub:AudioResource a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:NonXmlPublicationResource , epub:CoreMediaTypeResource ;
+    rdfs:label "audio resource"@en ;
+    skos:definition "A non-XML publication resource that is MP3, AAC in MP4, or Opus in Ogg."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+epub:FontResource a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:NonXmlPublicationResource , epub:CoreMediaTypeResource ;
+    rdfs:label "font resource"@en ;
+    skos:definition "A non-XML publication resource that is a TrueType, OpenType, WOFF, or WOFF2 font."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+epub:ObfuscatedFont a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:FontResource ;
+    rdfs:label "obfuscated font"@en ;
+    skos:definition "A font resource whose octets have been masked so that the file is not usable outside the publication. The mask procedure is not an OWL axiom."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The XOR procedure is a byte encoding. The class carries the construct. The procedure is recorded on the heading that states it."@en .
+
+epub:StyleSheet a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:NonXmlPublicationResource , epub:CoreMediaTypeResource ;
+    rdfs:label "style sheet"@en ;
+    skos:definition "A non-XML publication resource of type text/css that a content document uses for styling."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. CSS Snapshot is cited, not imported."@en .
+
+epub:ScriptResource a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:NonXmlPublicationResource , epub:CoreMediaTypeResource ;
+    rdfs:label "script resource"@en ;
+    skos:definition "A non-XML publication resource whose media type is one of the script types in the core media type table."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+epub:ManifestItem a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "manifest item"@en ;
+    skos:definition "An element of the package manifest that names one publication resource and its media type."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. An XML element. Not the resource it names."@en .
+
+epub:SpineItem a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf epub:ManifestItem ;
+    rdfs:label "spine item"@en ;
+    skos:definition "A manifest item placed in the spine, which is the default reading order of the publication."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en .
+
+# ---------------------------------------------------------------------------
+# Language, constraints, violations
+# ---------------------------------------------------------------------------
+
+epub:EpubLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "EPUB language"@en ;
+    skos:definition "The rule-set stated by EPUB 3.3 and EPUB Reading Systems 3.3. The publications that state it are objects. This rule-set is not one of those publications."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:EpubConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "EPUB constraint"@en ;
+    skos:definition "A rule stated by EPUB 3.3 or EPUB Reading Systems 3.3. It is the same rule for every subject. It does not itself succeed or fail."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:EpubViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "EPUB violation"@en ;
+    skos:definition "A situation in which an EPUB constraint fails of a publication, a resource, or a reading system."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .
+
+epub:XmlWellFormedness a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty markup:hasRequirementLevel ;
+        owl:hasValue markup:mustLevel
+    ] ;
+    rdfs:label "XML well-formedness requirement"@en ;
+    skos:definition "The requirement that an XML publication resource be a well-formed XML 1.0 document."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Level: MUST."@en .
+
+epub:NamespaceWellFormedness a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty markup:hasRequirementLevel ;
+        owl:hasValue markup:mustLevel
+    ] ;
+    rdfs:label "namespace well-formedness requirement"@en ;
+    skos:definition "The requirement that an XML publication resource satisfy the namespace document rules. The owner class of that document is not subclassed in this spine."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Level: MUST."@en .
+
+epub:ExternalEntityBan a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty markup:hasRequirementLevel ;
+        owl:hasValue markup:mustNotLevel
+    ] ;
+    rdfs:label "external entity ban"@en ;
+    skos:definition "The prohibition on external entity declarations in an XML publication resource."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Level: MUST NOT. Narrowing of XML, which still permits such declarations."@en .
+
+epub:XIncludeBan a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:EpubConstraint ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty markup:hasRequirementLevel ;
+        owl:hasValue markup:mustNotLevel
+    ] ;
+    rdfs:label "XInclude ban"@en ;
+    skos:definition "The prohibition on XInclude in an EPUB publication resource. The cited XInclude recommendation is not imported."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Level: MUST NOT."@en .
+
+epub:LanguageTag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "language tag"@en ;
+    skos:definition "A language tag used by an EPUB publication to name a language. Alignment with the BCP 47 tag class is in the alignment module. This class is not a subclass of that class."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:ContentUrl a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "content URL"@en ;
+    skos:definition "A URL as EPUB uses that term, following the URL Standard. When a cited format forbids IRIs, the fallback is RFC 3986. This class is not a subclass of the RFC 3986 URI class."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:MediaType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "media type"@en ;
+    skos:definition "A media type token that classifies a publication resource."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+epub:CoreMediaType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf epub:MediaType ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            epub:mt_image_gif
+            epub:mt_image_jpeg
+            epub:mt_image_png
+            epub:mt_image_svg_xml
+            epub:mt_image_webp
+            epub:mt_audio_mpeg
+            epub:mt_audio_mp4
+            epub:mt_audio_ogg_opus
+            epub:mt_text_css
+            epub:mt_font_ttf
+            epub:mt_application_font_sfnt
+            epub:mt_font_otf
+            epub:mt_application_vnd_ms_opentype
+            epub:mt_font_woff
+            epub:mt_application_font_woff
+            epub:mt_font_woff2
+            epub:mt_application_xhtml_xml
+            epub:mt_application_javascript
+            epub:mt_application_ecmascript
+            epub:mt_text_javascript
+            epub:mt_application_x_dtbncx_xml
+            epub:mt_application_smil_xml
+        )
+    ] ;
+    rdfs:label "core media type"@en ;
+    skos:definition "One of the media types in the EPUB 3.3 core media type table, including each alternate type the table lists beside a preferred type."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Closed set."@en ;
+    cov:clauseNumber "x3-2-core-media-types" .
+
+epub:mt_image_gif a epub:CoreMediaType ; rdfs:label "image/gif"@en .
+epub:mt_image_jpeg a epub:CoreMediaType ; rdfs:label "image/jpeg"@en .
+epub:mt_image_png a epub:CoreMediaType ; rdfs:label "image/png"@en .
+epub:mt_image_svg_xml a epub:CoreMediaType ; rdfs:label "image/svg+xml"@en .
+epub:mt_image_webp a epub:CoreMediaType ; rdfs:label "image/webp"@en .
+epub:mt_audio_mpeg a epub:CoreMediaType ; rdfs:label "audio/mpeg"@en .
+epub:mt_audio_mp4 a epub:CoreMediaType ; rdfs:label "audio/mp4"@en .
+epub:mt_audio_ogg_opus a epub:CoreMediaType ; rdfs:label "audio/ogg; codecs=opus"@en .
+epub:mt_text_css a epub:CoreMediaType ; rdfs:label "text/css"@en .
+epub:mt_font_ttf a epub:CoreMediaType ; rdfs:label "font/ttf"@en .
+epub:mt_application_font_sfnt a epub:CoreMediaType ; rdfs:label "application/font-sfnt"@en .
+epub:mt_font_otf a epub:CoreMediaType ; rdfs:label "font/otf"@en .
+epub:mt_application_vnd_ms_opentype a epub:CoreMediaType ; rdfs:label "application/vnd.ms-opentype"@en .
+epub:mt_font_woff a epub:CoreMediaType ; rdfs:label "font/woff"@en .
+epub:mt_application_font_woff a epub:CoreMediaType ; rdfs:label "application/font-woff"@en .
+epub:mt_font_woff2 a epub:CoreMediaType ; rdfs:label "font/woff2"@en .
+epub:mt_application_xhtml_xml a epub:CoreMediaType ; rdfs:label "application/xhtml+xml"@en .
+epub:mt_application_javascript a epub:CoreMediaType ; rdfs:label "application/javascript"@en .
+epub:mt_application_ecmascript a epub:CoreMediaType ; rdfs:label "application/ecmascript"@en .
+epub:mt_text_javascript a epub:CoreMediaType ; rdfs:label "text/javascript"@en .
+epub:mt_application_x_dtbncx_xml a epub:CoreMediaType ; rdfs:label "application/x-dtbncx+xml"@en .
+epub:mt_application_smil_xml a epub:CoreMediaType ; rdfs:label "application/smil+xml"@en .
+
+[ a owl:AllDifferent ;
+  owl:distinctMembers (
+    epub:mt_image_gif
+    epub:mt_image_jpeg
+    epub:mt_image_png
+    epub:mt_image_svg_xml
+    epub:mt_image_webp
+    epub:mt_audio_mpeg
+    epub:mt_audio_mp4
+    epub:mt_audio_ogg_opus
+    epub:mt_text_css
+    epub:mt_font_ttf
+    epub:mt_application_font_sfnt
+    epub:mt_font_otf
+    epub:mt_application_vnd_ms_opentype
+    epub:mt_font_woff
+    epub:mt_application_font_woff
+    epub:mt_font_woff2
+    epub:mt_application_xhtml_xml
+    epub:mt_application_javascript
+    epub:mt_application_ecmascript
+    epub:mt_text_javascript
+    epub:mt_application_x_dtbncx_xml
+    epub:mt_application_smil_xml
+  )
+] .
+
+epub:XmlCharacterEncoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( epub:encodingUtf8 epub:encodingUtf16 )
+    ] ;
+    rdfs:label "XML character encoding"@en ;
+    skos:definition "The character encoding of an XML publication resource. The closed set is UTF-8 and UTF-16, with UTF-8 preferred."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Closed set."@en ;
+    cov:clauseNumber "confreq-xml-enc" .
+
+epub:encodingUtf8 a epub:XmlCharacterEncoding ; rdfs:label "UTF-8"@en .
+epub:encodingUtf16 a epub:XmlCharacterEncoding ; rdfs:label "UTF-16"@en .
+
+[ a owl:AllDifferent ;
+  owl:distinctMembers ( epub:encodingUtf8 epub:encodingUtf16 )
+] .

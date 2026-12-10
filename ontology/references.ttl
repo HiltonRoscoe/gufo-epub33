@@ -1,0 +1,58 @@
+@prefix epub: <https://hiltonroscoe.com/ns/gufo/epub33#> .
+@prefix cit:  <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. Not part of the reasoned spine.
+# A cited edition that differs from the modeled edition is not an owl:imports.
+
+<https://hiltonroscoe.com/ns/gufo/epub33#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-EPUB 3.3 citation records"@en ;
+    rdfs:comment "Edition strings for the reference rows in docs/clause-map.md. This module is not loaded by the gate."@en .
+
+epub:citedXml cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fifth Edition), 26 November 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+epub:citedXmlNames cit:citedEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+epub:citedHtml cit:citedEdition "HTML Living Standard, undated" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/html#> .
+
+<https://hiltonroscoe.com/ns/gufo/html#> cit:modeledEdition "HTML5, 28 October 2014" .
+
+epub:citedSvg cit:citedEdition "SVG, latest recommended specification, undated" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/svg2#> .
+
+<https://hiltonroscoe.com/ns/gufo/svg2#> cit:modeledEdition "SVG 2, Candidate Recommendation Snapshot, 6 October 2026" .
+
+epub:citedSmil cit:citedEdition "SMIL 3.0, 1 December 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/smil#> .
+
+<https://hiltonroscoe.com/ns/gufo/smil#> cit:modeledEdition "SMIL 3.0, 1 December 2008" .
+
+epub:citedUrl cit:citedEdition "URL Standard, Living Standard, undated" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uri#> .
+
+<https://hiltonroscoe.com/ns/gufo/uri#> cit:modeledEdition "RFC 3986, STD 66" .
+
+epub:citedBcp47 cit:citedEdition "RFC 5646, September 2009" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#> cit:modeledEdition "RFC 5646 and RFC 4647" .
+
+epub:citedMathml cit:citedEdition "Mathematical Markup Language (MathML) Version 3.0 2nd Edition, 10 April 2014" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/mathml#> .
+
+epub:citedA11y cit:citedEdition "EPUB Accessibility 1.1, 17 October 2024" ;
+    rdfs:comment "Cited. Not a tracked edition of this ontology."@en .
+
+epub:citedEpub2023 cit:citedEdition "EPUB 3.3, 25 May 2023" ;
+    rdfs:comment "The date named in the Reading Systems 3.3 bibliography. This ontology tracks the 13 January 2026 Recommendation instead."@en .
